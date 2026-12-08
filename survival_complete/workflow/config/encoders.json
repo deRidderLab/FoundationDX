@@ -1,0 +1,611 @@
+{
+  "baseline_identity": {
+    "bulkformer": "5b72745df6fa6bf71f8d41b764afcba93742439f188a8fb0c877f038bacd9050",
+    "bulkrnabert": "e88c534e85bc61132ca270babf2cdcb118dfc8854a2c2e5ad6915ca5f9a6d5a4",
+    "penalized_cox": "61a4d7c7ec9a5576b83a766ccdd9fc5f31c291ea4c4910cf5d8f36cdb51ade54"
+  },
+  "epoch0": {
+    "bytes": 17831932,
+    "external_tcga": false,
+    "path": "Pretraining/M1000_128D_epoch0_reconstructed/checkpoint.pt",
+    "sha256": "bc89c87063fd9a54bab50516f898bdad0f9d7fcbb9e0bed1d603e18c099ac390"
+  },
+  "epoch0_audit": {
+    "bytes": 1738,
+    "external_tcga": false,
+    "path": "Pretraining/M1000_128D_epoch0_reconstructed/provenance.json",
+    "sha256": "67692cfaf151dd8906d20d5082186ade5292db033b1d557f2d3c254b771da7f8"
+  },
+  "export_files": [
+    {
+      "bytes": 1519,
+      "external_tcga": false,
+      "path": "Pretraining/M1000_128D_best_validation_step_558000/MODEL_INFO.json",
+      "sha256": "9f75f86c2a6fd1e5180f285c79dc55e00d3907404489772fed8e8c4c3b4e6c5d"
+    },
+    {
+      "bytes": 5856,
+      "external_tcga": false,
+      "path": "Pretraining/M1000_128D_best_validation_step_558000/PROVENANCE.json",
+      "sha256": "b05961e055ca0c732089ff8510989da0d117e6ba14baa5acd7501b50a389003b"
+    },
+    {
+      "bytes": 8933,
+      "external_tcga": false,
+      "path": "Pretraining/M1000_128D_best_validation_step_558000/README.md",
+      "sha256": "35bd67735e512d49cfa15c2886063bea77a2847509edda82ea7f6cdcfe0e8860"
+    },
+    {
+      "bytes": 17814036,
+      "external_tcga": false,
+      "path": "Pretraining/M1000_128D_best_validation_step_558000/checkpoints/M1000_128D_step_558000.pt",
+      "sha256": "70fe0a12c3411c62a5fdd02b771684cb85ab78bb45ff41e42200f4ae3c77674a"
+    },
+    {
+      "bytes": 1040,
+      "external_tcga": false,
+      "path": "Pretraining/M1000_128D_best_validation_step_558000/config.json",
+      "sha256": "76319b52a2462afc8f2e2fad68ec720c25430da0057390ec140197d83967cef3"
+    },
+    {
+      "bytes": 6765,
+      "external_tcga": false,
+      "path": "Pretraining/M1000_128D_best_validation_step_558000/downstream.py",
+      "sha256": "b026d9b1b7e6a7b7505c6690252cac8f8891f5d6c5c93c0bb4e0fac27fd81cc4"
+    },
+    {
+      "bytes": 4517,
+      "external_tcga": false,
+      "path": "Pretraining/M1000_128D_best_validation_step_558000/extract_embeddings.py",
+      "sha256": "1b594ed591f4c74ff942be26efb9c1c1e1fd02de3c9b0725c9178db69531ca49"
+    },
+    {
+      "bytes": 321,
+      "external_tcga": false,
+      "path": "Pretraining/M1000_128D_best_validation_step_558000/load_model.py",
+      "sha256": "42d8026303a592617661f29ddcd992fbec0a9ae5a709621a8e4ac8d5af41f486"
+    },
+    {
+      "bytes": 52,
+      "external_tcga": false,
+      "path": "Pretraining/M1000_128D_best_validation_step_558000/m1000/__init__.py",
+      "sha256": "f87406a70132b7a031588959a0d6b95486b28b2e2c285448630dc9b82eb7e87f"
+    },
+    {
+      "bytes": 6047,
+      "external_tcga": false,
+      "path": "Pretraining/M1000_128D_best_validation_step_558000/m1000/backbone.py",
+      "sha256": "2a3c36bfe42e910cd60c085c2895c27fc7f5420e7bc0b0a29678f44de15541e3"
+    },
+    {
+      "bytes": 815,
+      "external_tcga": false,
+      "path": "Pretraining/M1000_128D_best_validation_step_558000/m1000/fingerprint.py",
+      "sha256": "6060ce27141ecf00c079e9c416dbcc5770d655c3a86d58987ab210cf02879134"
+    },
+    {
+      "bytes": 1122,
+      "external_tcga": false,
+      "path": "Pretraining/M1000_128D_best_validation_step_558000/m1000/io.py",
+      "sha256": "3c7929ecd396254f8e63291606dadafb5e179dffaa7483ea4eba47d9a42ba71d"
+    },
+    {
+      "bytes": 4665,
+      "external_tcga": false,
+      "path": "Pretraining/M1000_128D_best_validation_step_558000/m1000/masks.py",
+      "sha256": "e0fa4cb57fa4f4d773a2c27c2abeea114980d266553822f3440d7f839e26f8b3"
+    },
+    {
+      "bytes": 4446,
+      "external_tcga": false,
+      "path": "Pretraining/M1000_128D_best_validation_step_558000/m1000/model.py",
+      "sha256": "5be1363fbeaceb749e53612d6d3e860eed7c12a745832b0e3b7f903166379f09"
+    },
+    {
+      "bytes": 8149,
+      "external_tcga": false,
+      "path": "Pretraining/M1000_128D_best_validation_step_558000/m1000/native.py",
+      "sha256": "d15b34d948919ed39553bdf3b36ddf4573b2e765861e0a91c9a65570bf75bbd7"
+    },
+    {
+      "bytes": 2855,
+      "external_tcga": false,
+      "path": "Pretraining/M1000_128D_best_validation_step_558000/m1000/objectives.py",
+      "sha256": "5ffafda3bb00768012ff158a85ed22372001ab760d54b78c8b74321fa956880e"
+    },
+    {
+      "bytes": 1719,
+      "external_tcga": false,
+      "path": "Pretraining/M1000_128D_best_validation_step_558000/m1000/order.py",
+      "sha256": "10d46330781681d45e469a292b680ccff575e8d6b364015896291481e0d9b816"
+    },
+    {
+      "bytes": 7533,
+      "external_tcga": false,
+      "path": "Pretraining/M1000_128D_best_validation_step_558000/m1000/preprocessing.py",
+      "sha256": "ff2c760d4faace51f14c684f466b4ffaf708eac875463276bc292b94f4d75893"
+    },
+    {
+      "bytes": 17810,
+      "external_tcga": false,
+      "path": "Pretraining/M1000_128D_best_validation_step_558000/m1000/training.py",
+      "sha256": "a416cab61c9a2e250fb81a5d49c39d487c404959bf5932288e5a29a9bb189806"
+    },
+    {
+      "bytes": 2974,
+      "external_tcga": false,
+      "path": "Pretraining/M1000_128D_best_validation_step_558000/m1000/update.py",
+      "sha256": "5f554119dbd293043f3659d9c7646bb3b2bd14c9229b85e81204b0db5c2662f9"
+    },
+    {
+      "bytes": 123780,
+      "external_tcga": false,
+      "path": "Pretraining/M1000_128D_best_validation_step_558000/metadata/gene_names.txt",
+      "sha256": "defe010530131b1184a4ecc23386a2e222ac5f35abe90ca2371399ae63dc9b9a"
+    },
+    {
+      "bytes": 554430,
+      "external_tcga": false,
+      "path": "Pretraining/M1000_128D_best_validation_step_558000/metadata/genes.csv",
+      "sha256": "7757cdb638b1178ddcffbe233bc493429ee3637fef6913d0fa07c75b5fdd5690"
+    },
+    {
+      "bytes": 993100,
+      "external_tcga": false,
+      "path": "Pretraining/M1000_128D_best_validation_step_558000/metadata/preprocessing.json",
+      "sha256": "1915ae54b6e83d700836a521e06eedf1f8d867a49ef191b78760ff25f12cbb03"
+    },
+    {
+      "bytes": 630,
+      "external_tcga": false,
+      "path": "Pretraining/M1000_128D_best_validation_step_558000/metadata/selection.json",
+      "sha256": "2e4f960c75fe3b2c2fc4980c53103e3383cfb34e1c889f16cd88fa7e3988b473"
+    },
+    {
+      "bytes": 103818,
+      "external_tcga": false,
+      "path": "Pretraining/M1000_128D_best_validation_step_558000/metadata/validation_history.csv",
+      "sha256": "5a2462a88e09a482690d81bb8ffaa18adfebb1ed20238487650fb51bda830f5f"
+    },
+    {
+      "bytes": 299977,
+      "external_tcga": false,
+      "path": "Pretraining/M1000_128D_best_validation_step_558000/reference/synthetic_check.npz",
+      "sha256": "3419ef61c53264b6e32de5e7c9529022dfbe6b6e8d938dcb652d5bf71b36d810"
+    },
+    {
+      "bytes": 512,
+      "external_tcga": false,
+      "path": "Pretraining/M1000_128D_best_validation_step_558000/reference/training_check.json",
+      "sha256": "b6128e1d303fd8dd0603702102095449b9ebbfd07bf03763732f93dc1f833830"
+    },
+    {
+      "bytes": 40,
+      "external_tcga": false,
+      "path": "Pretraining/M1000_128D_best_validation_step_558000/requirements.txt",
+      "sha256": "a58f471ea5db62906ed140de572a68382bab64a39b7e6cf528fbf13c25187339"
+    },
+    {
+      "bytes": 569,
+      "external_tcga": false,
+      "path": "Pretraining/M1000_128D_best_validation_step_558000/run_extract.slurm",
+      "sha256": "4589db703a3cd6f9a227c447c0bd4a4feb7c1a0d335c5f7e9f6e6ac8ec3fb89b"
+    },
+    {
+      "bytes": 447,
+      "external_tcga": false,
+      "path": "Pretraining/M1000_128D_best_validation_step_558000/run_train.slurm",
+      "sha256": "819226351c9d68bf83dd4c7716f565ec2c6ad11bcf3d6041acb98f922caa99cd"
+    },
+    {
+      "bytes": 4270,
+      "external_tcga": false,
+      "path": "Pretraining/M1000_128D_best_validation_step_558000/smoke_test.py",
+      "sha256": "67b6c54b7e342579ea202ff24d8542a71b0f1b3a3e1e73459c6b8b9bc6cd0231"
+    },
+    {
+      "bytes": 2975,
+      "external_tcga": false,
+      "path": "Pretraining/M1000_128D_best_validation_step_558000/train.py",
+      "sha256": "fd31e466738f4e3df5d77a8b750b7fc620af76483c2027480df14bf7b0c2e529"
+    },
+    {
+      "bytes": 184,
+      "external_tcga": false,
+      "path": "Pretraining/M1000_128D_best_validation_step_558000/training/checkpoints/step_558000.json",
+      "sha256": "7c21c5730f3512b7665dfb6b97ddd8ba1543a52e03f94c037ca043feabca4763"
+    },
+    {
+      "bytes": 54148702,
+      "external_tcga": false,
+      "path": "Pretraining/M1000_128D_best_validation_step_558000/training/checkpoints/step_558000.pt",
+      "sha256": "f1e19b1d8f370343186b563572a7528266ce35d62bef164842e9242d001451a8"
+    },
+    {
+      "bytes": 466,
+      "external_tcga": false,
+      "path": "Pretraining/M1000_128D_best_validation_step_558000/training/data_manifest.json",
+      "sha256": "fe0107ac73ee5830c1cb93caf4b426202ec9fab65c897701babaea9d5fd19320"
+    },
+    {
+      "bytes": 476,
+      "external_tcga": false,
+      "path": "Pretraining/M1000_128D_best_validation_step_558000/training/resume.json",
+      "sha256": "eeef6ea1ea841001312a52bf12bd641b9b40402734dd514d4c530037d57acded"
+    },
+    {
+      "bytes": 1689,
+      "external_tcga": false,
+      "path": "Pretraining/M1000_128D_best_validation_step_558000/training_smoke.py",
+      "sha256": "b5240f3cd07ea627d915c0ad7fcd440abe6dde75695f693f7df35639d4de661b"
+    },
+    {
+      "bytes": 4426,
+      "external_tcga": false,
+      "path": "Pretraining/M1000_128D_best_validation_step_558000/EXPORT_MANIFEST.json",
+      "sha256": "e7bd67a0b5b2e11c157870c846ee245cb227f93188b164ee986d7c25437f70a1"
+    },
+    {
+      "bytes": 17831932,
+      "external_tcga": false,
+      "path": "Pretraining/M1000_128D_epoch0_reconstructed/checkpoint.pt",
+      "sha256": "bc89c87063fd9a54bab50516f898bdad0f9d7fcbb9e0bed1d603e18c099ac390"
+    },
+    {
+      "bytes": 1738,
+      "external_tcga": false,
+      "path": "Pretraining/M1000_128D_epoch0_reconstructed/provenance.json",
+      "sha256": "67692cfaf151dd8906d20d5082186ade5292db033b1d557f2d3c254b771da7f8"
+    },
+    {
+      "bytes": 9628,
+      "external_tcga": false,
+      "path": "Pretraining/bulkrnabert/embed_all_tcga_bulkrnabert.py",
+      "sha256": "4f427d504b2fb589eab6154346ccd8b3998e5ac464b0ec4f1140415f59bb7903"
+    },
+    {
+      "bytes": 1535,
+      "external_tcga": false,
+      "path": "Pretraining/bulkrnabert/setup.py",
+      "sha256": "0a68d28a64fc281e0c73b7a146b521c4e581463c59aaf3df1d392e163d906493"
+    },
+    {
+      "bytes": 2485,
+      "external_tcga": false,
+      "path": "Pretraining/bulkrnabert/scripts/preprocess_tcga_rna_seq.py",
+      "sha256": "196ce41832507ee29a6d6d89b40d370a5d4cb38b8eb501e48b7526ce84f0fa9a"
+    },
+    {
+      "bytes": 736463,
+      "external_tcga": false,
+      "path": "Pretraining/bulkrnabert/data/mojo/tcga_rnaseq_sample.csv",
+      "sha256": "3e16cf1061e34c346350787104ea8677bb2f4f50047b03292eb1a85882717d4e"
+    },
+    {
+      "bytes": 1727240,
+      "external_tcga": false,
+      "path": "Pretraining/bulkrnabert/data/mojo/tcga_methylation_sample.csv",
+      "sha256": "69560a570bd4eaa36ac225176d635e367c6139f12c6ce216579e40ff502c4c53"
+    },
+    {
+      "bytes": 848168,
+      "external_tcga": false,
+      "path": "Pretraining/bulkrnabert/data/bulkrnabert/tcga_sample.csv",
+      "sha256": "558beb687b26b5e55396ad471368d071ba715353f034e4d6cdbb4b3a962ed340"
+    },
+    {
+      "bytes": 304992,
+      "external_tcga": false,
+      "path": "Pretraining/bulkrnabert/data/bulkrnabert/common_gene_id.txt",
+      "sha256": "ce44c2b58a3577878f43aa00fa4d940a090d678bd007f1dbd27ecb58c63d7ec5"
+    },
+    {
+      "bytes": 549,
+      "external_tcga": false,
+      "path": "Pretraining/bulkrnabert/checkpoints/bulk_rna_bert_tcga/config.json",
+      "sha256": "a351d713c57caa5b8e3657af749209bac97c717a93c2f2b69b16febf91933bf8"
+    },
+    {
+      "bytes": 24026535,
+      "external_tcga": false,
+      "path": "Pretraining/bulkrnabert/checkpoints/bulk_rna_bert_tcga/params.joblib",
+      "sha256": "f78ccef073dbd69bbd2bde64eb63ea47c304f05aa7fd9f11fd26e6d5b2b4b2a2"
+    },
+    {
+      "bytes": 549,
+      "external_tcga": false,
+      "path": "Pretraining/bulkrnabert/checkpoints/bulk_rna_bert_gtex_encode_tcga/config.json",
+      "sha256": "aa7264c437980ab832b697f1b04ca453da17719480bcc2cc1102e275a7adb2b1"
+    },
+    {
+      "bytes": 24026535,
+      "external_tcga": false,
+      "path": "Pretraining/bulkrnabert/checkpoints/bulk_rna_bert_gtex_encode_tcga/params.joblib",
+      "sha256": "620f51c578390b7eee26bda70d3a93ac191eea76507a47c763ccd14bff674fc7"
+    },
+    {
+      "bytes": 415,
+      "external_tcga": false,
+      "path": "Pretraining/bulkrnabert/checkpoints/tcga_5_cohorts/config.json",
+      "sha256": "08e0d9565e94828668bfba0373812d7617b0b9b21812a4190c0097f451977a18"
+    },
+    {
+      "bytes": 24424313,
+      "external_tcga": false,
+      "path": "Pretraining/bulkrnabert/checkpoints/tcga_5_cohorts/params.joblib",
+      "sha256": "d1cd432f1c02243191d03bf03c57a846355a8eb37a4e49d4b27b92a296a54ef7"
+    },
+    {
+      "bytes": 549,
+      "external_tcga": false,
+      "path": "Pretraining/bulkrnabert/checkpoints/bulk_rna_bert_gtex_encode/config.json",
+      "sha256": "aa7264c437980ab832b697f1b04ca453da17719480bcc2cc1102e275a7adb2b1"
+    },
+    {
+      "bytes": 24026771,
+      "external_tcga": false,
+      "path": "Pretraining/bulkrnabert/checkpoints/bulk_rna_bert_gtex_encode/params.joblib",
+      "sha256": "dc5ef813371982881ff970bc284af37c512cdf79889bc2bc3c968f6977a362ef"
+    },
+    {
+      "bytes": 0,
+      "external_tcga": false,
+      "path": "Pretraining/bulkrnabert/multiomics_open_research/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 6415,
+      "external_tcga": false,
+      "path": "Pretraining/bulkrnabert/multiomics_open_research/bulk_rna_bert/model.py",
+      "sha256": "31825537e7fa2a7862826bc9d04b43b6d69937c15dfac5d9f34ce22f33340226"
+    },
+    {
+      "bytes": 1896,
+      "external_tcga": false,
+      "path": "Pretraining/bulkrnabert/multiomics_open_research/bulk_rna_bert/layers.py",
+      "sha256": "5e70e4d89b6ed81329541c6be76fd5dbf9cd4078850a0b15536785f0c5ccf227"
+    },
+    {
+      "bytes": 3271,
+      "external_tcga": false,
+      "path": "Pretraining/bulkrnabert/multiomics_open_research/bulk_rna_bert/config.py",
+      "sha256": "8b15030380350b20a689031ab7c9513887ebf00cb06f98efd4432307164e3046"
+    },
+    {
+      "bytes": 5139,
+      "external_tcga": false,
+      "path": "Pretraining/bulkrnabert/multiomics_open_research/bulk_rna_bert/preprocess.py",
+      "sha256": "e255042cacb6cdb13ca9f1bc3656831eaf61543747003ad9736c0fdaf51af33c"
+    },
+    {
+      "bytes": 0,
+      "external_tcga": false,
+      "path": "Pretraining/bulkrnabert/multiomics_open_research/bulk_rna_bert/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 3338,
+      "external_tcga": false,
+      "path": "Pretraining/bulkrnabert/multiomics_open_research/bulk_rna_bert/pretrained.py",
+      "sha256": "91bafab3b7d642fea37ff56c9feafd440b8231eeb891b306091fe7fda788ed36"
+    },
+    {
+      "bytes": 4464,
+      "external_tcga": false,
+      "path": "Pretraining/bulkrnabert/multiomics_open_research/bulk_rna_bert/downstream/model.py",
+      "sha256": "e17d02483384a60276bdf0d554fd6324e9ea1ec8ce3876f0576da9a0d8a1d2cb"
+    },
+    {
+      "bytes": 1333,
+      "external_tcga": false,
+      "path": "Pretraining/bulkrnabert/multiomics_open_research/bulk_rna_bert/downstream/config.py",
+      "sha256": "13dccd649b5df8164ee7a201173aa224d8b3cff6fa745dcf1f6ed761158429e0"
+    },
+    {
+      "bytes": 0,
+      "external_tcga": false,
+      "path": "Pretraining/bulkrnabert/multiomics_open_research/bulk_rna_bert/downstream/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 4416,
+      "external_tcga": false,
+      "path": "Pretraining/bulkrnabert/multiomics_open_research/bulk_rna_bert/downstream/pretrained.py",
+      "sha256": "a981e489562383f80dcffd45bd33be11e2a2e51ff21b979d2ca4b7526a789139"
+    },
+    {
+      "bytes": 7171,
+      "external_tcga": false,
+      "path": "Pretraining/bulkrnabert/multiomics_open_research/common/tokenizer.py",
+      "sha256": "e0ce8b424898b0155489979e005d5fc534ab1a29452b84d32837c90ea15c57ce"
+    },
+    {
+      "bytes": 18859,
+      "external_tcga": false,
+      "path": "Pretraining/bulkrnabert/multiomics_open_research/common/layers.py",
+      "sha256": "c84cd78a5d337f2d7be2094d6f8af90bede817e2161fe35bdf64a2737eadb338"
+    },
+    {
+      "bytes": 1040,
+      "external_tcga": false,
+      "path": "Pretraining/bulkrnabert/multiomics_open_research/common/config.py",
+      "sha256": "2cd7828bc08af7489ac7a8c8df1133c2af10dc05831ef0cabded36d854ed851e"
+    },
+    {
+      "bytes": 1546,
+      "external_tcga": false,
+      "path": "Pretraining/bulkrnabert/multiomics_open_research/common/utils.py",
+      "sha256": "de065e85fff0da3759615df50fd84d5010b6f0beb1ec33c0b8339e3515013685"
+    },
+    {
+      "bytes": 1350,
+      "external_tcga": false,
+      "path": "Pretraining/bulkrnabert/multiomics_open_research/common/preprocess.py",
+      "sha256": "dc89e1b90322bcdbd2ff4b79cbd57a09c14b831abcf3dbc832d014a43755c452"
+    },
+    {
+      "bytes": 0,
+      "external_tcga": false,
+      "path": "Pretraining/bulkrnabert/multiomics_open_research/common/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 834,
+      "external_tcga": false,
+      "path": "Pretraining/bulkrnabert/multiomics_open_research/common/type_defs.py",
+      "sha256": "45120c6060ff76ea4843c5d628233a9c6fc01619de99261bd7db9f66bc6b9846"
+    },
+    {
+      "bytes": 10171,
+      "external_tcga": false,
+      "path": "Pretraining/bulkrnabert/multiomics_open_research/mojo/model.py",
+      "sha256": "617fe6b0848bbbb3d2ef8468315a2249e4bd9f9a35da25b576c175fe2f3f3bd4"
+    },
+    {
+      "bytes": 4981,
+      "external_tcga": false,
+      "path": "Pretraining/bulkrnabert/multiomics_open_research/mojo/layers.py",
+      "sha256": "7db66402eb9d83f974e8bca0ae0b173e7ce818024497a1e6ff40061bc36ebe53"
+    },
+    {
+      "bytes": 4806,
+      "external_tcga": false,
+      "path": "Pretraining/bulkrnabert/multiomics_open_research/mojo/config.py",
+      "sha256": "22f5bb4cd06984ec750fcc3e71761bfd59488e6fdab35bd698300210a9318b4d"
+    },
+    {
+      "bytes": 0,
+      "external_tcga": false,
+      "path": "Pretraining/bulkrnabert/multiomics_open_research/mojo/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 4179,
+      "external_tcga": false,
+      "path": "Pretraining/bulkrnabert/multiomics_open_research/mojo/pretrained.py",
+      "sha256": "91550c943795f50c263528dfd5af58735842abe57dbb4c7537e234442cfaa089"
+    },
+    {
+      "bytes": 15528,
+      "external_tcga": false,
+      "path": "Pretraining/bulkformer/extract_tcga_bulkformer.py",
+      "sha256": "cc81015c505ba9e9159543da79b477bad96ef0e58124bc9872096e99d3553cda"
+    },
+    {
+      "bytes": 4648,
+      "external_tcga": false,
+      "path": "Pretraining/bulkformer/utils/BulkFormer.py",
+      "sha256": "85dabcd2f05db97f5956c9390f5c1c088bc8e782329e5f31426c0a86e745ef9f"
+    },
+    {
+      "bytes": 623,
+      "external_tcga": false,
+      "path": "Pretraining/bulkformer/utils/Rope.py",
+      "sha256": "51e493bf011f28b91cb52f9fe1f18f5c3e4d1c12ef63e5bc400fe637b2f02f63"
+    },
+    {
+      "bytes": 1254,
+      "external_tcga": false,
+      "path": "Pretraining/bulkformer/utils/BulkFormer_block.py",
+      "sha256": "37b606477f95940d06074699dc1bd8053ea71b6a65ec529db128b40055022106"
+    },
+    {
+      "bytes": 450803226,
+      "external_tcga": false,
+      "path": "Pretraining/bulkformer/model/bulkformer_127M.pt",
+      "sha256": "1f0e5b1fb603ee98c8c8125968fe0d785d5a6aed514fd782f195e7bf72bfff42"
+    },
+    {
+      "bytes": 114628288,
+      "external_tcga": false,
+      "path": "Pretraining/bulkformer/model/bulkformer_50M.pt",
+      "sha256": "ab84dc4ad30471452ce3276cbc87931115397939379e9a511e801b6b86ac1fda"
+    },
+    {
+      "bytes": 304179290,
+      "external_tcga": false,
+      "path": "Pretraining/bulkformer/model/bulkformer_93M.pt",
+      "sha256": "22ca88708b35c315a0ae819b5968e05f8612252724998a4c4d5b35e7b3bd9ca4"
+    },
+    {
+      "bytes": 960,
+      "external_tcga": false,
+      "path": "Pretraining/bulkformer/model/config.py",
+      "sha256": "34376d3062e725cb6479a00ce162b142ff9b13d2dc2e4d7814a0b0d1f6992a54"
+    },
+    {
+      "bytes": 53500146,
+      "external_tcga": false,
+      "path": "Pretraining/bulkformer/model/bulkformer_37M.pt",
+      "sha256": "fec4e493d00737467da7e5fbef3c7a5a779c3e0da9111b15d711b9bd9ce08bae"
+    },
+    {
+      "bytes": 530078608,
+      "external_tcga": false,
+      "path": "Pretraining/bulkformer/model/bulkformer_147M.pt",
+      "sha256": "07b69eed9b74154bf6f98a5632f0b8b685124e90bea32b795f73d9e23d9e9f3f"
+    },
+    {
+      "bytes": 102452440,
+      "external_tcga": false,
+      "path": "Pretraining/bulkformer/data/esm2_feature_concat.pt",
+      "sha256": "4994b7757b52aa9e56264e2cbae7035715972614e080e19e95064df039450a36"
+    },
+    {
+      "bytes": 5276395,
+      "external_tcga": false,
+      "path": "Pretraining/bulkformer/data/G_tcga.pt",
+      "sha256": "f37103436e56798ad542bf9d336a23335c4d780b9fed7cbb422ac9c3b00a12e1"
+    },
+    {
+      "bytes": 1619547,
+      "external_tcga": false,
+      "path": "Pretraining/bulkformer/data/gene_length_df.csv",
+      "sha256": "40d74e065b9cbd3e427eef62729737f0dc29ef5ab273af5479bd806c175673bf"
+    },
+    {
+      "bytes": 1319659,
+      "external_tcga": false,
+      "path": "Pretraining/bulkformer/data/G_tcga_weight.pt",
+      "sha256": "32ca5904aaa3ffb432256fd46e54d30f6e26f747135c091a460ace6352195cd2"
+    },
+    {
+      "bytes": 11285436,
+      "external_tcga": false,
+      "path": "Pretraining/bulkformer/data/demo_count_data.csv",
+      "sha256": "3fe2031fc2302ceb18d0eca49180656a937c005ea114e629292f1599bab30715"
+    },
+    {
+      "bytes": 12835716,
+      "external_tcga": false,
+      "path": "Pretraining/bulkformer/data/bulkformer_gene_info.csv",
+      "sha256": "0ac27c1adfb3cb2548ae37ddbbac221a4aefd5ae79e7950ec13c56e0d9e5ab68"
+    },
+    {
+      "bytes": 145697875,
+      "external_tcga": false,
+      "path": "Pretraining/bulkformer/data/demo_normalized_data.csv",
+      "sha256": "685fc9e3f829d1c2d72da74c71f026a447a187772d56488ccbf597f0f534ce52"
+    },
+    {
+      "bytes": 6860,
+      "external_tcga": false,
+      "path": "Pretraining/bulkformer/data/interested_gene_list.pt",
+      "sha256": "5914783e4ba258f0f7be59d7cc2db29c93af429fd6bfff00ab2890b2b649dc94"
+    },
+    {
+      "bytes": 24566804,
+      "external_tcga": false,
+      "path": "Pretraining/autoencoders/gene_symbol/geneid_symbol107.csv",
+      "sha256": "c67b1cd579d59bd2f2d44dfebcb8ce044b18ba4dd4dd3bf8d959589569e1afee"
+    }
+  ],
+  "pretraining_run_performed": false,
+  "raw_replacement": "glmnet_alpha001_CV_and_alpha05_BIC_no_encoder",
+  "step558000": {
+    "bytes": 17814036,
+    "external_tcga": false,
+    "path": "Pretraining/M1000_128D_best_validation_step_558000/checkpoints/M1000_128D_step_558000.pt",
+    "sha256": "70fe0a12c3411c62a5fdd02b771684cb85ab78bb45ff41e42200f4ae3c77674a"
+  }
+}

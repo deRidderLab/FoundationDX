@@ -1,0 +1,218 @@
+{
+  "baseline_routes": [
+    "native_source_coordinate"
+  ],
+  "baseline_training": {
+    "bert_epochs": [
+      20,
+      40,
+      80,
+      120,
+      200,
+      300,
+      400,
+      600,
+      800
+    ],
+    "bert_l2": [
+      0.001,
+      0.01,
+      0.1
+    ],
+    "bert_lr": [
+      0.0001,
+      0.0003,
+      0.001
+    ],
+    "external_raw_epochs": 80,
+    "external_raw_max_genes": 5000,
+    "linear_epochs": 40,
+    "linear_l2": [
+      0.0001,
+      0.001,
+      0.01
+    ],
+    "linear_lr": 0.001
+  },
+  "baselines": [
+    "penalized_cox",
+    "bulkrnabert",
+    "bulkformer"
+  ],
+  "bilinear": {
+    "final_epochs_brca": 18,
+    "final_epochs_external": 18,
+    "final_epochs_lodo": 10,
+    "final_epochs_tcga": 10,
+    "inner_epochs": 10,
+    "lr": 0.0003,
+    "ranks": [
+      16,
+      32
+    ],
+    "weight_decay": 0
+  },
+  "brca_transductive_scope": "pairwise_TCGA_BRCA_plus_each_external_cohort",
+  "bulkformer_python": "python",
+  "cancers": [
+    "BLCA",
+    "BRCA",
+    "CESC",
+    "COAD",
+    "ESCA",
+    "GBM",
+    "HNSC",
+    "KIRC",
+    "KIRP",
+    "LGG",
+    "LIHC",
+    "LUAD",
+    "LUSC",
+    "OV",
+    "PAAD",
+    "PCPG",
+    "PRAD",
+    "READ",
+    "SARC",
+    "SKCM",
+    "STAD",
+    "TGCT",
+    "THCA",
+    "THYM",
+    "UCEC"
+  ],
+  "combat_gene_schema": "19205_ordered_M1000_genes_both_routes",
+  "combat_missing_policy": "training_median_for_fitting_restore_original_missing_after_correction",
+  "corrections": [
+    "none",
+    "combat_train_only",
+    "combat_transductive"
+  ],
+  "eligibility": {
+    "expected_ineligible_lodo_units": [],
+    "min_test_permissible_pairs": 10,
+    "min_test_samples": 5,
+    "min_train_censored": 5,
+    "min_train_events": 5,
+    "min_train_permissible_pairs": 50,
+    "min_train_samples": 30
+  },
+  "encoder_inference_dtype": "float32",
+  "expected_populations": {
+    "breast": {
+      "METABRIC": [
+        1975,
+        800
+      ],
+      "SCANB_GSE96058": [
+        3273,
+        336
+      ],
+      "TCGA_BRCA": [
+        1079,
+        204
+      ]
+    },
+    "colon": {
+      "datasets": 5,
+      "events": 468,
+      "n": 1636
+    },
+    "melanoma": {
+      "datasets": 8,
+      "events": 513,
+      "groups": 7,
+      "n": 970
+    },
+    "soft_tissue_sarcoma": {
+      "datasets": 7,
+      "events": 327,
+      "groups": 6,
+      "n": 880
+    }
+  },
+  "external_corrections": [
+    "none"
+  ],
+  "external_tcga": {
+    "expression": "../../foundationDX_d64/survival_extended_16_32/tcga/vendor/data/cleaned_TCGA33.csv",
+    "inputs": "../../foundationDX_d64/survival_extended_16_32/tcga/outputs/full_batch_v1/inputs"
+  },
+  "final_seed": 42,
+  "gpu_profiles": {
+    "large": {
+      "families": [
+        "bulkrnabert"
+      ],
+      "gres": "gpu:7g.79gb:1",
+      "max_concurrent_jobs": 3
+    },
+    "small": {
+      "families": [
+        "m1000",
+        "bulkformer"
+      ],
+      "gres": "gpu:2g.20gb:1",
+      "max_concurrent_jobs": 8
+    }
+  },
+  "heads": [
+    "bilinear",
+    "mean",
+    "max"
+  ],
+  "inner_seed": 456,
+  "jax_python": "python",
+  "keep_token_cache": false,
+  "max_concurrent_gpu_jobs": 11,
+  "native_normalization": "exact_checkpoint_frozen_affine_no_clip_no_std_floor_missing_zero",
+  "pooled": {
+    "epochs": 40,
+    "l2": [
+      0.0001,
+      0.001,
+      0.01
+    ],
+    "lr": 0.001,
+    "scaler": "fit_each_inner_training_and_final_training_only"
+  },
+  "pseudo_rank_scope": "per_dataset_per_training_or_validation_partition; transductive_ComBat_uses_full_outcome_blind_expression_universe",
+  "python": "python",
+  "raw_concurrency": 20,
+  "raw_pilot_indices": [
+    12,
+    159,
+    375,
+    380
+  ],
+  "reference_inversion_negative_tolerance": 1e-05,
+  "reference_policy": "ARCHS4_pretraining_training_rows_empirical_TPM",
+  "reference_quantile": "per_gene_average_tie_percentile_then_linear_TPM_quantile",
+  "routes": [
+    "direct",
+    "pseudo_tpm"
+  ],
+  "rscript": "Rscript",
+  "schema": "m1000_survival_complete_v1",
+  "states": [
+    "epoch0",
+    "step558000"
+  ],
+  "strict_refit_strategy": "descending_lambda_prefix",
+  "sva_version": "3.54.0",
+  "tasks": [
+    "melanoma",
+    "soft_tissue_sarcoma",
+    "breast",
+    "colon",
+    "tcga"
+  ],
+  "token_batch_size": 1,
+  "token_storage_dtype": "float16",
+  "transductive_population": "locked_primary_modeling_patients_only",
+  "untrained_heads": [
+    "bilinear",
+    "mean",
+    "max"
+  ]
+}

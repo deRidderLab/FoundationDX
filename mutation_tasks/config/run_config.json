@@ -1,0 +1,217 @@
+{
+  "attention_head": {
+    "batch_size": 16,
+    "epochs": 20,
+    "hidden_dim": 128,
+    "lr": 0.001,
+    "patience": 5,
+    "weight_decay": 0.0001
+  },
+  "bilinear_head": {
+    "batch_size": 1,
+    "enabled_model_families": [
+      "m1000"
+    ],
+    "final_epochs": 10,
+    "inner_epochs": 8,
+    "param_grid": [
+      {
+        "lr": 0.0003,
+        "rank": 16
+      },
+      {
+        "lr": 0.0003,
+        "rank": 32
+      }
+    ],
+    "weight_decay": 0.0001
+  },
+  "dual_pca_logreg": {
+    "c_grid": [
+      0.01,
+      0.1,
+      1.0
+    ],
+    "chunk_features": 200000,
+    "components": [
+      16,
+      32
+    ],
+    "enabled_model_families": [
+      "m1000"
+    ]
+  },
+  "expression_path": "inputs/tcga/cleaned_TCGA33.csv",
+  "inner_k": 3,
+  "logreg_c_grid": [
+    0.01,
+    0.1,
+    1.0
+  ],
+  "min_patients": 100,
+  "min_positives": 50,
+  "models": [
+    {
+      "checkpoint": "assets/autoencoders/autoencoder_archs4/CancerARCHS4_AE_recon_0.169.ckpt",
+      "downstream": {
+        "head_feature_standardize": true,
+        "logreg_c_grid": [
+          0.01,
+          0.1,
+          1.0,
+          10.0,
+          100.0
+        ]
+      },
+      "dropout": 0.1,
+      "expression_column_mapping": {
+        "dup_suffix": "__dup",
+        "gene_symbol_map": "assets/autoencoders/gene_symbol/geneid_symbol107.csv",
+        "type": "ensembl_to_symbol"
+      },
+      "family": "autoencoder",
+      "gene_order_path": "outputs/manifest/model_gene_orders/autoencoder_archs4.txt",
+      "hidden_dim": 2056,
+      "input_preprocessing": {
+        "apply_log1p": true,
+        "standardize_model_input": true
+      },
+      "latent_dim": 1028,
+      "name": "autoencoder_archs4",
+      "supports_native": true,
+      "supports_tokens": false
+    },
+    {
+      "cache_root": "assets/bulkrnabert/ourRun",
+      "checkpoint_dir": "assets/bulkrnabert/checkpoints",
+      "common_gene_list": "assets/bulkrnabert/data/bulkrnabert/common_gene_id.txt",
+      "downstream": {
+        "head_feature_standardize": true,
+        "logreg_c_grid": [
+          0.001,
+          0.01,
+          0.1,
+          1.0,
+          10.0
+        ]
+      },
+      "embedding_script": "assets/bulkrnabert/embed_all_tcga_bulkrnabert.py",
+      "family": "bulkrnabert_cached",
+      "gene_order_normalization": "strip Ensembl version suffixes, reindex missing genes to 0.0 before BulkRNABERT preprocessing",
+      "gene_order_path": null,
+      "name": "bulkrnabert_tcga",
+      "supports_native": true,
+      "supports_tokens": false,
+      "embedding_source_template": "inputs/bulkrnabert/tcga_{cancer_lower}/tpm_tumor_new_{cancer}_transposed.csv"
+    },
+    {
+      "aggregation": "sample_level_mean_over_interested_gene_list",
+      "cache_file_suffix": "bulkformer",
+      "cache_root": "assets/bulkformer/ourRun",
+      "checkpoint": "assets/bulkformer/model/bulkformer_147M.pt",
+      "conda_env": "bulkformer",
+      "downstream": {
+        "head_feature_standardize": true,
+        "logreg_c_grid": [
+          0.001,
+          0.01,
+          0.1,
+          1.0,
+          10.0
+        ]
+      },
+      "embedding_script": "assets/bulkformer/extract_tcga_bulkformer.py",
+      "embedding_source": "inputs/tcga/cleaned_TCGA33.csv",
+      "family": "bulkformer_cached",
+      "fill_missing_value": -10.0,
+      "gene_embedding_path": "assets/bulkformer/data/esm2_feature_concat.pt",
+      "gene_info_column": "ensg_id",
+      "gene_info_csv": "assets/bulkformer/data/bulkformer_gene_info.csv",
+      "gene_order_normalization": "TCGA expression columns are gene symbols; BulkFormer extraction maps symbols through bulkformer_gene_info.csv to the 20,010 Ensembl-gene vocabulary, applies log1p to expression values, and fills missing BulkFormer genes with -10.",
+      "gene_order_path": null,
+      "graph_path": "assets/bulkformer/data/G_tcga.pt",
+      "graph_weights_path": "assets/bulkformer/data/G_tcga_weight.pt",
+      "interested_gene_list": "assets/bulkformer/data/interested_gene_list.pt",
+      "mask_prob_policy": "missing BulkFormer vocabulary genes divided by 20010 after symbol/Ensembl mapping",
+      "model_config": "assets/bulkformer/model/config.py",
+      "name": "bulkformer_tcga",
+      "supports_native": true,
+      "supports_tokens": false
+    },
+    {
+      "name": "m1000_128d_best_validation_step558000",
+      "family": "m1000",
+      "supports_tokens": true,
+      "supports_native": true,
+      "bundle": "assets/m1000_558000",
+      "checkpoint": "assets/m1000_558000/checkpoints/M1000_128D_step_558000.pt",
+      "gene_order_path": "assets/m1000_558000/metadata/gene_names.txt",
+      "input_scale": "tpm",
+      "downstream": {
+        "head_feature_standardize": false
+      }
+    }
+  ],
+  "mutation_path": "inputs/tcga/TCGA_driverMutations.csv",
+  "outer_k": 5,
+  "output_root": "outputs",
+  "preprocessing": {
+    "apply_log1p": true,
+    "fill_missing_model_genes": 0.0,
+    "standardize_model_input": true
+  },
+  "raw_baseline": {
+    "head_feature_standardize": true,
+    "logreg_c_grid": [
+      0.01,
+      0.1,
+      1.0
+    ],
+    "random_forest": {
+      "enabled": true,
+      "n_jobs": 16,
+      "param_grid": [
+        {
+          "max_depth": null,
+          "max_features": "sqrt",
+          "min_samples_leaf": 1,
+          "n_estimators": 300
+        },
+        {
+          "max_depth": null,
+          "max_features": "sqrt",
+          "min_samples_leaf": 3,
+          "n_estimators": 300
+        },
+        {
+          "max_depth": null,
+          "max_features": 0.1,
+          "min_samples_leaf": 1,
+          "n_estimators": 500
+        }
+      ],
+      "save_feature_importances": true,
+      "save_model_pickle": true
+    },
+    "save_feature_matrices": true
+  },
+  "result_metric": {
+    "implementation": "sklearn.metrics.precision_recall_curve then sklearn.metrics.auc(recall, precision)",
+    "name": "trapezoidal_auprc",
+    "schema_version": "auprc_v1"
+  },
+  "runtime": {
+    "batch_size_embed_cpu": 2,
+    "batch_size_embed_gpu": 16,
+    "deterministic_algorithms": true,
+    "device": "cuda",
+    "save_head_feature_matrices": true,
+    "save_token_embeddings": false,
+    "token_dtype": "float16",
+    "torch_num_threads": 1,
+    "m1000_extraction_batch_size": 1,
+    "head_inference_batch_size": 16
+  },
+  "seed": 0,
+  "top_n_tasks": 100
+}

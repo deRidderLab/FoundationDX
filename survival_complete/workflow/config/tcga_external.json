@@ -1,0 +1,62 @@
+{
+  "schema": "m1000_tcga_external_v1",
+  "design": "tcga-external",
+  "base_release_sha256": "c47bcf214b73ad8b66267954fd96460cd28fe9ba5dcac99a9b677f2a556a1f66",
+  "tasks": [
+    {
+      "task": "melanoma",
+      "training_dataset": "tcga_skcm",
+      "external_datasets": [
+        "liu_2019_pd1",
+        "farshidfar_2022_gse190113",
+        "jayawardana_2015_gse54467",
+        "jonsson_2010_gse22153",
+        "riaz_2017_gse91061",
+        "gide_2019_ici",
+        "vanallen_2015_ctla4"
+      ],
+      "corrections": ["none", "combat_transductive"],
+      "training_samples": 453,
+      "training_events": 219,
+      "external_samples": 517,
+      "external_events": 294
+    },
+    {
+      "task": "soft_tissue_sarcoma",
+      "training_dataset": "TCGA_SARC",
+      "external_datasets": [
+        "GSE21050",
+        "GSE271517",
+        "GSE30929",
+        "GSE40018",
+        "GSE40021",
+        "GSE72545"
+      ],
+      "corrections": ["none", "combat_transductive"],
+      "training_samples": 256,
+      "training_events": 98,
+      "external_samples": 624,
+      "external_events": 229
+    },
+    {
+      "task": "breast",
+      "training_dataset": "TCGA_BRCA",
+      "external_datasets": ["METABRIC", "SCANB_GSE96058"],
+      "corrections": ["combat_transductive"],
+      "training_samples": 1079,
+      "training_events": 204,
+      "external_samples": 5248,
+      "external_events": 1136
+    },
+    {
+      "task": "colon",
+      "training_dataset": "TCGA-COAD",
+      "external_datasets": ["GSE14333", "GSE33113", "GSE39582", "SILU"],
+      "corrections": ["combat_transductive"],
+      "training_samples": 438,
+      "training_events": 145,
+      "external_samples": 1198,
+      "external_events": 323
+    }
+  ]
+}

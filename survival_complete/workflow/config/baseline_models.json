@@ -1,0 +1,141 @@
+[
+  {
+    "id": "bulkrnabert_tcga_mlp_cox",
+    "label": "BulkRNABERT \u00b7 TCGA mean pool + MLP-Cox",
+    "family": "bulkrnabert",
+    "head": "bulkrnabert_mlp_cox",
+    "representation_kind": "pooled_features",
+    "input_preprocessing_by_task": {
+      "melanoma": {
+        "policy": "log2_to_log10_coordinate_no_double_log",
+        "input_coordinate": "log2_expression",
+        "coordinate_multiplier": 0.3010299956639812,
+        "apply_log1p": false,
+        "standardize": false,
+        "missing_gene_fill": 0.0
+      },
+      "melanoma_external_louveau": {
+        "policy": "log2_to_log10_coordinate_no_double_log",
+        "input_coordinate": "log2_expression",
+        "coordinate_multiplier": 0.3010299956639812,
+        "apply_log1p": false,
+        "standardize": false,
+        "missing_gene_fill": 0.0
+      },
+      "colon": {
+        "policy": "log2_to_log10_coordinate_no_double_log",
+        "input_coordinate": "log2_expression",
+        "coordinate_multiplier": 0.3010299956639812,
+        "apply_log1p": false,
+        "standardize": false,
+        "missing_gene_fill": 0.0
+      },
+      "sts": {
+        "policy": "log2_to_log10_coordinate_no_double_log",
+        "input_coordinate": "log2_expression",
+        "coordinate_multiplier": 0.3010299956639812,
+        "apply_log1p": false,
+        "standardize": false,
+        "missing_gene_fill": 0.0
+      }
+    },
+    "artifact_root": "Pretraining/bulkrnabert",
+    "checkpoint_config": "Pretraining/bulkrnabert/checkpoints/bulk_rna_bert_tcga/config.json",
+    "checkpoint_params": "Pretraining/bulkrnabert/checkpoints/bulk_rna_bert_tcga/params.joblib",
+    "model_code_root": "Pretraining/bulkrnabert/multiomics_open_research",
+    "gene_order": "Pretraining/bulkrnabert/data/bulkrnabert/common_gene_id.txt",
+    "ensembl_symbol_map": "Pretraining/autoencoders/gene_symbol/geneid_symbol107.csv",
+    "expected_genes": 19062,
+    "embedding_layer": 4,
+    "pooling": "mean_over_gene_tokens",
+    "expected_pooled_dim": 256,
+    "checkpoint_normalization_factor": 5.547176906585117,
+    "tokenizer_boundary_policy": {
+      "name": "official_upper_bin_saturation_0_to_63",
+      "n_expression_bins": 64,
+      "preprocessing_coordinate": "log10_coordinate_from_stored_log2_via_log10_2",
+      "overflow_rule": "token_equal_to_n_bins_becomes_n_bins_minus_one",
+      "padding_and_masking_allowed": false,
+      "nonfinite_coordinate_policy": "reject",
+      "unexpected_token_policy": "reject",
+      "implementation_file": "survival_complete/common/boundary.py",
+      "implementation_sha256": "1655ccc51fc1e1d301397a3402435d9f9923295cbd32c456c863590026ba13a2",
+      "packaged_tokenizer_file": "Pretraining/bulkrnabert/multiomics_open_research/common/tokenizer.py",
+      "packaged_tokenizer_sha256": "e0ce8b424898b0155489979e005d5fc534ab1a29452b84d32837c90ea15c57ce",
+      "official_reference": "https://huggingface.co/InstaDeepAI/BulkRNABert/blob/f5968bc5436f7cbde442e4474d90594bd1e0a148/tokenizer.py",
+      "historical_implementation_file_provenance_only": "final_repo/foundationDX_d64/survival_extended_16_32/LODO/scripts/bulkrnabert_boundary_safe.py"
+    },
+    "input_preprocessing": {
+      "policy": "log2_to_log10_coordinate_no_double_log",
+      "input_coordinate": "log2_expression",
+      "coordinate_multiplier": 0.3010299956639812,
+      "apply_log1p": false,
+      "standardize": false,
+      "missing_gene_fill": 0.0
+    }
+  },
+  {
+    "id": "bulkformer_147m_mean_penalized_cox",
+    "label": "BulkFormer-147M \u00b7 mean pool + penalized Cox",
+    "family": "bulkformer",
+    "head": "mean_pool_penalized_cox",
+    "representation_kind": "pooled_features",
+    "input_preprocessing_by_task": {
+      "melanoma": {
+        "policy": "log2_to_natural_log_coordinate_no_double_log",
+        "input_coordinate": "log2_expression",
+        "coordinate_multiplier": 0.6931471805599453,
+        "apply_log1p": false,
+        "standardize": false,
+        "missing_gene_fill": -10.0
+      },
+      "melanoma_external_louveau": {
+        "policy": "log2_to_natural_log_coordinate_no_double_log",
+        "input_coordinate": "log2_expression",
+        "coordinate_multiplier": 0.6931471805599453,
+        "apply_log1p": false,
+        "standardize": false,
+        "missing_gene_fill": -10.0
+      },
+      "colon": {
+        "policy": "log2_to_natural_log_coordinate_no_double_log",
+        "input_coordinate": "log2_expression",
+        "coordinate_multiplier": 0.6931471805599453,
+        "apply_log1p": false,
+        "standardize": false,
+        "missing_gene_fill": -10.0
+      },
+      "sts": {
+        "policy": "log2_to_natural_log_coordinate_no_double_log",
+        "input_coordinate": "log2_expression",
+        "coordinate_multiplier": 0.6931471805599453,
+        "apply_log1p": false,
+        "standardize": false,
+        "missing_gene_fill": -10.0
+      }
+    },
+    "artifact_root": "Pretraining/bulkformer",
+    "checkpoint": "Pretraining/bulkformer/model/bulkformer_147M.pt",
+    "model_config": "Pretraining/bulkformer/model/config.py",
+    "model_code": "Pretraining/bulkformer/utils/BulkFormer.py",
+    "graph": "Pretraining/bulkformer/data/G_tcga.pt",
+    "graph_weights": "Pretraining/bulkformer/data/G_tcga_weight.pt",
+    "gene_embedding": "Pretraining/bulkformer/data/esm2_feature_concat.pt",
+    "gene_info": "Pretraining/bulkformer/data/bulkformer_gene_info.csv",
+    "interested_gene_indices": "Pretraining/bulkformer/data/interested_gene_list.pt",
+    "expected_genes": 20010,
+    "expected_selected_genes": 2000,
+    "pooling": "mean_over_interested_gene_tokens",
+    "expected_pooled_dim": 643,
+    "missing_gene_fill": -10.0,
+    "apply_internal_log1p": false,
+    "input_preprocessing": {
+      "policy": "log2_to_natural_log_coordinate_no_double_log",
+      "input_coordinate": "log2_expression",
+      "coordinate_multiplier": 0.6931471805599453,
+      "apply_log1p": false,
+      "standardize": false,
+      "missing_gene_fill": -10.0
+    }
+  }
+]

@@ -1,0 +1,67 @@
+"cancer","model","setting","test_set","source_model","correction","endpoint","time_unit","n_patients","n_events","concordant","discordant","tied_risk","comparable_pairs","cindex","status"
+"Colon","M1000 bilinear",1,"Fold 1","m1000_step558000_bilinear","none","PFS","days",91,28,"823","619","0","1442","0.57073509015256585","ok"
+"Colon","M1000 bilinear",1,"Fold 2","m1000_step558000_bilinear","none","PFS","days",91,30,"964","601","0","1565","0.61597444089456865","ok"
+"Colon","M1000 bilinear",1,"Fold 3","m1000_step558000_bilinear","none","PFS","days",91,42,"1365","944","0","2309","0.59116500649631876","ok"
+"Colon","M1000 bilinear",1,"Fold 4","m1000_step558000_bilinear","none","PFS","days",91,23,"735","530","0","1265","0.5810276679841897","ok"
+"Colon","M1000 bilinear",1,"Fold 5","m1000_step558000_bilinear","none","PFS","days",91,27,"822","671","0","1493","0.55056932350971199","ok"
+"Colon","M1000 bilinear",2,"GSE14333","m1000_step558000_bilinear","none","recurrence_or_progression_free_survival","months",226,50,"5124","3088","0","8212","0.62396492937165127","ok"
+"Colon","M1000 bilinear",3,"GSE14333","m1000_step558000_bilinear","combat_transductive","recurrence_or_progression_free_survival","months",226,50,"5531","2681","0","8212","0.67352654651729171","ok"
+"Colon","M1000 bilinear",2,"GSE33113","m1000_step558000_bilinear","none","recurrence_or_progression_free_survival","months",88,17,"651","563","0","1214","0.53624382207578258","ok"
+"Colon","M1000 bilinear",3,"GSE33113","m1000_step558000_bilinear","combat_transductive","recurrence_or_progression_free_survival","months",88,17,"795","419","0","1214","0.65485996705107086","ok"
+"Colon","M1000 bilinear",2,"GSE39582","m1000_step558000_bilinear","none","recurrence_or_progression_free_survival","months",536,147,"37606","22625","0","60231","0.62436286961863496","ok"
+"Colon","M1000 bilinear",3,"GSE39582","m1000_step558000_bilinear","combat_transductive","recurrence_or_progression_free_survival","months",536,147,"37734","22497","0","60231","0.62648802111869306","ok"
+"Colon","M1000 bilinear",2,"SILU","m1000_step558000_bilinear","none","recurrence_or_progression_free_survival","months",348,109,"19886","9795","0","29681","0.66999090327145305","ok"
+"Colon","M1000 bilinear",3,"SILU","m1000_step558000_bilinear","combat_transductive","recurrence_or_progression_free_survival","months",348,109,"19480","10201","0","29681","0.65631211886391971","ok"
+"Soft tissue
+sarcoma","M1000 bilinear",1,"Fold 1","m1000_step558000_bilinear","none","PFS","days",52,37,"607","519","0","1126","0.53907637655417406","ok"
+"Soft tissue
+sarcoma","M1000 bilinear",1,"Fold 2","m1000_step558000_bilinear","none","PFS","days",52,24,"436","302","0","738","0.59078590785907859","ok"
+"Soft tissue
+sarcoma","M1000 bilinear",1,"Fold 3","m1000_step558000_bilinear","none","PFS","days",52,34,"680","406","0","1086","0.62615101289134434","ok"
+"Soft tissue
+sarcoma","M1000 bilinear",1,"Fold 4","m1000_step558000_bilinear","none","PFS","days",52,25,"458","285","0","743","0.6164199192462988","ok"
+"Soft tissue
+sarcoma","M1000 bilinear",1,"Fold 5","m1000_step558000_bilinear","none","PFS","days",51,33,"655","412","0","1067","0.61387066541705715","ok"
+"Soft tissue
+sarcoma","M1000 bilinear",2,"GSE21050","m1000_step558000_bilinear","none","native_sts_survival","months",289,101,"10125","8115","0","18240","0.55509868421052633","ok"
+"Soft tissue
+sarcoma","M1000 bilinear",3,"GSE21050","m1000_step558000_bilinear","combat_transductive","native_sts_survival","months",289,101,"11476","6764","0","18240","0.62916666666666665","ok"
+"Soft tissue
+sarcoma","M1000 bilinear",2,"GSE271517","m1000_step558000_bilinear","none","native_sts_survival","months",44,17,"314","251","0","565","0.55575221238938055","ok"
+"Soft tissue
+sarcoma","M1000 bilinear",3,"GSE271517","m1000_step558000_bilinear","combat_transductive","native_sts_survival","months",44,17,"315","250","0","565","0.55752212389380529","ok"
+"Soft tissue
+sarcoma","M1000 bilinear",2,"GSE30929","m1000_step558000_bilinear","none","native_sts_survival","months",140,49,"2775","1928","0","4703","0.59004890495428453","ok"
+"Soft tissue
+sarcoma","M1000 bilinear",3,"GSE30929","m1000_step558000_bilinear","combat_transductive","native_sts_survival","months",140,49,"3144","1559","0","4703","0.66850946204550288","ok"
+"Soft tissue
+sarcoma","M1000 bilinear",2,"GSE40018","m1000_step558000_bilinear","none","native_sts_survival","months",34,17,"267","119","0","386","0.69170984455958551","ok"
+"Soft tissue
+sarcoma","M1000 bilinear",3,"GSE40018","m1000_step558000_bilinear","combat_transductive","native_sts_survival","months",34,17,"261","125","0","386","0.67616580310880825","ok"
+"Soft tissue
+sarcoma","M1000 bilinear",2,"GSE40021","m1000_step558000_bilinear","none","native_sts_survival","months",53,23,"521","300","0","821","0.63459196102314253","ok"
+"Soft tissue
+sarcoma","M1000 bilinear",3,"GSE40021","m1000_step558000_bilinear","combat_transductive","native_sts_survival","months",53,23,"524","297","0","821","0.63824604141291108","ok"
+"Soft tissue
+sarcoma","M1000 bilinear",2,"GSE72545","m1000_step558000_bilinear","none","native_sts_survival","months",64,22,"686","357","0","1043","0.65771812080536907","ok"
+"Soft tissue
+sarcoma","M1000 bilinear",3,"GSE72545","m1000_step558000_bilinear","combat_transductive","native_sts_survival","months",64,22,"748","295","0","1043","0.71716203259827416","ok"
+"Melanoma","M1000 bilinear",1,"Fold 1","m1000_step558000_bilinear","none","PFS","days",91,67,"1727","1418","0","3145","0.5491255961844197","ok"
+"Melanoma","M1000 bilinear",1,"Fold 2","m1000_step558000_bilinear","none","PFS","days",91,59,"1585","1219","0","2804","0.5652639087018545","ok"
+"Melanoma","M1000 bilinear",1,"Fold 3","m1000_step558000_bilinear","none","PFS","days",91,73,"1904","1366","0","3270","0.58226299694189598","ok"
+"Melanoma","M1000 bilinear",1,"Fold 4","m1000_step558000_bilinear","none","PFS","days",91,63,"1643","1188","0","2831","0.58036029671494171","ok"
+"Melanoma","M1000 bilinear",1,"Fold 5","m1000_step558000_bilinear","none","PFS","days",90,60,"1477","1259","0","2736","0.53983918128654973","ok"
+"Melanoma","M1000 bilinear",2,"liu_2019_pd1","m1000_step558000_bilinear","none","OS","months",120,61,"2697","2243","0","4940","0.54595141700404859","ok"
+"Melanoma","M1000 bilinear",3,"liu_2019_pd1","m1000_step558000_bilinear","combat_transductive","OS","months",120,61,"2700","2240","0","4940","0.54655870445344124","ok"
+"Melanoma","M1000 bilinear",2,"farshidfar_2022_gse190113","m1000_step558000_bilinear","none","OS","months",101,49,"1445","1413","0","2858","0.50559832050384879","ok"
+"Melanoma","M1000 bilinear",3,"farshidfar_2022_gse190113","m1000_step558000_bilinear","combat_transductive","OS","months",101,49,"1413","1445","0","2858","0.4944016794961511","ok"
+"Melanoma","M1000 bilinear",2,"jayawardana_2015_gse54467","m1000_step558000_bilinear","none","OS","months",79,48,"1424","1052","0","2476","0.57512116316639739","ok"
+"Melanoma","M1000 bilinear",3,"jayawardana_2015_gse54467","m1000_step558000_bilinear","combat_transductive","OS","months",79,48,"1539","937","0","2476","0.62156704361873993","ok"
+"Melanoma","M1000 bilinear",2,"jonsson_2010_gse22153","m1000_step558000_bilinear","none","OS","months",53,46,"802","544","0","1346","0.59583952451708766","ok"
+"Melanoma","M1000 bilinear",3,"jonsson_2010_gse22153","m1000_step558000_bilinear","combat_transductive","OS","months",53,46,"839","507","0","1346","0.62332838038632987","ok"
+"Melanoma","M1000 bilinear",2,"riaz_2017_gse91061","m1000_step558000_bilinear","none","OS","months",51,34,"624","464","0","1088","0.57352941176470584","ok"
+"Melanoma","M1000 bilinear",3,"riaz_2017_gse91061","m1000_step558000_bilinear","combat_transductive","OS","months",51,34,"655","433","0","1088","0.60202205882352944","ok"
+"Melanoma","M1000 bilinear",2,"gide_2019_ici","m1000_step558000_bilinear","none","OS","months",73,29,"976","496","0","1472","0.66304347826086962","ok"
+"Melanoma","M1000 bilinear",3,"gide_2019_ici","m1000_step558000_bilinear","combat_transductive","OS","months",73,29,"862","610","0","1472","0.58559782608695654","ok"
+"Melanoma","M1000 bilinear",2,"vanallen_2015_ctla4","m1000_step558000_bilinear","none","OS","months",40,27,"444","243","0","687","0.64628820960698685","ok"
+"Melanoma","M1000 bilinear",3,"vanallen_2015_ctla4","m1000_step558000_bilinear","combat_transductive","OS","months",40,27,"421","266","0","687","0.61280931586608445","ok"

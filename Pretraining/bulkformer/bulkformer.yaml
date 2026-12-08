@@ -1,0 +1,25 @@
+name: bulkformer
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12.7
+  - pip
+  - numpy=2.0.2
+  - pandas=2.2.3
+  - scikit-learn=1.5.2
+  - scipy=1.14.1
+  - tqdm=4.67.1
+  - pyyaml=6.0.2
+  - pip:
+      # CPU wheels keep the environment installable under the current HPC quota.
+      # Swap these indexes for a CUDA-specific PyTorch/PyG pair if GPU wheels are required.
+      - --index-url https://download.pytorch.org/whl/cpu
+      - --extra-index-url https://pypi.org/simple
+      - --find-links https://data.pyg.org/whl/torch-2.5.1+cpu.html
+      - torch==2.5.1
+      - torch-geometric==2.6.1
+      - torch-scatter==2.1.2
+      - torch-sparse==0.6.18
+      - torch-cluster==1.6.3
+      - torch-spline-conv==1.2.2
+      - performer-pytorch==1.1.4

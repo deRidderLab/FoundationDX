@@ -1,0 +1,491 @@
+{
+  "allow_restricted_sts": false,
+  "datasets": [
+    {
+      "baseline": {
+        "kind": "melanoma_existing",
+        "source_id": "tcga_skcm_metastatic",
+        "source_root": "melanoma/_sources"
+      },
+      "clinical": "melanoma/tcga_skcm/clinical.csv",
+      "dataset_id": "tcga_skcm",
+      "events": 219,
+      "lodo_group_id": "tcga_skcm",
+      "m1000_parts": [
+        {
+          "expression": "melanoma/_prepared_sources/tcga_skcm_metastatic/expression.npy",
+          "samples": "melanoma/_prepared_sources/tcga_skcm_metastatic/samples.csv",
+          "source_dataset_id": "tcga_skcm_metastatic"
+        },
+        {
+          "expression": "melanoma/_prepared_sources/tcga_skcm_primary/expression.npy",
+          "samples": "melanoma/_prepared_sources/tcga_skcm_primary/samples.csv",
+          "source_dataset_id": "tcga_skcm_primary"
+        }
+      ],
+      "microarray": false,
+      "n": 453,
+      "role": "lodo",
+      "task": "melanoma"
+    },
+    {
+      "baseline": {
+        "kind": "melanoma_new",
+        "source_id": "liu_2019_pd1",
+        "source_root": "melanoma/_sources"
+      },
+      "clinical": "melanoma/liu_2019_pd1/clinical.csv",
+      "dataset_id": "liu_2019_pd1",
+      "events": 61,
+      "lodo_group_id": "phs000452_liu_vanallen",
+      "m1000_parts": [
+        {
+          "expression": "melanoma/_prepared_sources/liu_2019_pd1/expression.npy",
+          "samples": "melanoma/_prepared_sources/liu_2019_pd1/samples.csv",
+          "source_dataset_id": "liu_2019_pd1"
+        }
+      ],
+      "microarray": false,
+      "n": 120,
+      "role": "lodo",
+      "task": "melanoma"
+    },
+    {
+      "baseline": {
+        "kind": "melanoma_new",
+        "source_id": "farshidfar_2022_gse190113",
+        "source_root": "melanoma/_sources"
+      },
+      "clinical": "melanoma/farshidfar_2022_gse190113/clinical.csv",
+      "dataset_id": "farshidfar_2022_gse190113",
+      "events": 49,
+      "lodo_group_id": "farshidfar_2022_gse190113",
+      "m1000_parts": [
+        {
+          "expression": "melanoma/_prepared_sources/farshidfar_2022_gse190113/expression.npy",
+          "samples": "melanoma/_prepared_sources/farshidfar_2022_gse190113/samples.csv",
+          "source_dataset_id": "farshidfar_2022_gse190113"
+        }
+      ],
+      "microarray": false,
+      "n": 101,
+      "role": "lodo",
+      "task": "melanoma"
+    },
+    {
+      "baseline": {
+        "kind": "melanoma_new",
+        "source_id": "jayawardana_2015_gse54467",
+        "source_root": "melanoma/_sources"
+      },
+      "clinical": "melanoma/jayawardana_2015_gse54467/clinical.csv",
+      "dataset_id": "jayawardana_2015_gse54467",
+      "events": 48,
+      "lodo_group_id": "jayawardana_2015_gse54467",
+      "m1000_parts": [
+        {
+          "expression": "melanoma/_prepared_sources/jayawardana_2015_gse54467/expression.npy",
+          "samples": "melanoma/_prepared_sources/jayawardana_2015_gse54467/samples.csv",
+          "source_dataset_id": "jayawardana_2015_gse54467"
+        }
+      ],
+      "microarray": true,
+      "n": 79,
+      "role": "lodo",
+      "task": "melanoma"
+    },
+    {
+      "baseline": {
+        "kind": "melanoma_existing",
+        "source_id": "jonsson_2010_gse22153",
+        "source_root": "melanoma/_sources"
+      },
+      "clinical": "melanoma/jonsson_2010_gse22153/clinical.csv",
+      "dataset_id": "jonsson_2010_gse22153",
+      "events": 46,
+      "lodo_group_id": "jonsson_2010_gse22153",
+      "m1000_parts": [
+        {
+          "expression": "melanoma/_prepared_sources/jonsson_2010_gse22153/expression.npy",
+          "samples": "melanoma/_prepared_sources/jonsson_2010_gse22153/samples.csv",
+          "source_dataset_id": "jonsson_2010_gse22153"
+        }
+      ],
+      "microarray": true,
+      "n": 53,
+      "role": "lodo",
+      "task": "melanoma"
+    },
+    {
+      "baseline": {
+        "kind": "melanoma_existing",
+        "source_id": "riaz_2017_gse91061",
+        "source_root": "melanoma/_sources"
+      },
+      "clinical": "melanoma/riaz_2017_gse91061/clinical.csv",
+      "dataset_id": "riaz_2017_gse91061",
+      "events": 34,
+      "lodo_group_id": "riaz_2017_gse91061",
+      "m1000_parts": [
+        {
+          "expression": "melanoma/_prepared_sources/riaz_2017_gse91061/expression.npy",
+          "samples": "melanoma/_prepared_sources/riaz_2017_gse91061/samples.csv",
+          "source_dataset_id": "riaz_2017_gse91061"
+        }
+      ],
+      "microarray": false,
+      "n": 51,
+      "role": "lodo",
+      "task": "melanoma"
+    },
+    {
+      "baseline": {
+        "kind": "melanoma_new",
+        "source_id": "gide_2019_ici",
+        "source_root": "melanoma/_sources"
+      },
+      "clinical": "melanoma/gide_2019_ici/clinical.csv",
+      "dataset_id": "gide_2019_ici",
+      "events": 29,
+      "lodo_group_id": "gide_2019_ici",
+      "m1000_parts": [
+        {
+          "expression": "melanoma/_prepared_sources/gide_2019_ici/expression.npy",
+          "samples": "melanoma/_prepared_sources/gide_2019_ici/samples.csv",
+          "source_dataset_id": "gide_2019_ici"
+        }
+      ],
+      "microarray": false,
+      "n": 73,
+      "role": "lodo",
+      "task": "melanoma"
+    },
+    {
+      "baseline": {
+        "kind": "melanoma_new",
+        "source_id": "vanallen_2015_ctla4",
+        "source_root": "melanoma/_sources"
+      },
+      "clinical": "melanoma/vanallen_2015_ctla4/clinical.csv",
+      "dataset_id": "vanallen_2015_ctla4",
+      "events": 27,
+      "lodo_group_id": "phs000452_liu_vanallen",
+      "m1000_parts": [
+        {
+          "expression": "melanoma/_prepared_sources/vanallen_2015_ctla4/expression.npy",
+          "samples": "melanoma/_prepared_sources/vanallen_2015_ctla4/samples.csv",
+          "source_dataset_id": "vanallen_2015_ctla4"
+        }
+      ],
+      "microarray": false,
+      "n": 40,
+      "role": "lodo",
+      "task": "melanoma"
+    },
+    {
+      "baseline": {
+        "kind": "colon_source",
+        "source_id": "GSE14333"
+      },
+      "clinical": "colon/GSE14333/clinical.csv",
+      "dataset_id": "GSE14333",
+      "events": 50,
+      "lodo_group_id": "GSE14333",
+      "m1000_parts": [
+        {
+          "expression": "colon/_prepared_source/expression.npy",
+          "samples": "colon/_prepared_source/samples.csv",
+          "source_dataset_id": "GSE14333"
+        }
+      ],
+      "n": 226,
+      "role": "external",
+      "task": "colon"
+    },
+    {
+      "baseline": {
+        "kind": "colon_source",
+        "source_id": "GSE33113"
+      },
+      "clinical": "colon/GSE33113/clinical.csv",
+      "dataset_id": "GSE33113",
+      "events": 17,
+      "lodo_group_id": "GSE33113",
+      "m1000_parts": [
+        {
+          "expression": "colon/_prepared_source/expression.npy",
+          "samples": "colon/_prepared_source/samples.csv",
+          "source_dataset_id": "GSE33113"
+        }
+      ],
+      "n": 88,
+      "role": "external",
+      "task": "colon"
+    },
+    {
+      "baseline": {
+        "kind": "colon_source",
+        "source_id": "GSE39582"
+      },
+      "clinical": "colon/GSE39582/clinical.csv",
+      "dataset_id": "GSE39582",
+      "events": 147,
+      "lodo_group_id": "GSE39582",
+      "m1000_parts": [
+        {
+          "expression": "colon/_prepared_source/expression.npy",
+          "samples": "colon/_prepared_source/samples.csv",
+          "source_dataset_id": "GSE39582"
+        }
+      ],
+      "n": 536,
+      "role": "external",
+      "task": "colon"
+    },
+    {
+      "baseline": {
+        "kind": "colon_source",
+        "source_id": "SILU"
+      },
+      "clinical": "colon/SILU/clinical.csv",
+      "dataset_id": "SILU",
+      "events": 109,
+      "lodo_group_id": "SILU",
+      "m1000_parts": [
+        {
+          "expression": "colon/_prepared_source/expression.npy",
+          "samples": "colon/_prepared_source/samples.csv",
+          "source_dataset_id": "SILU"
+        }
+      ],
+      "n": 348,
+      "role": "external",
+      "task": "colon"
+    },
+    {
+      "baseline": {
+        "kind": "colon_source",
+        "source_id": "TCGA-COAD"
+      },
+      "clinical": "colon/TCGA-COAD/clinical.csv",
+      "dataset_id": "TCGA-COAD",
+      "events": 145,
+      "lodo_group_id": "TCGA-COAD",
+      "m1000_parts": [
+        {
+          "expression": "colon/_prepared_source/expression.npy",
+          "samples": "colon/_prepared_source/samples.csv",
+          "source_dataset_id": "TCGA-COAD"
+        }
+      ],
+      "n": 438,
+      "role": "train",
+      "task": "colon"
+    },
+    {
+      "baseline": {
+        "kind": "sts_source",
+        "source_id": "GSE21050"
+      },
+      "clinical": "soft_tissue_sarcoma/GSE21050/clinical.csv",
+      "dataset_id": "GSE21050",
+      "events": 101,
+      "lodo_group_id": "GSE21050",
+      "m1000_parts": [
+        {
+          "expression": "soft_tissue_sarcoma/_prepared_source/expression.npy",
+          "samples": "soft_tissue_sarcoma/_prepared_source/samples.csv",
+          "source_dataset_id": "GSE21050"
+        }
+      ],
+      "n": 289,
+      "role": "lodo",
+      "task": "soft_tissue_sarcoma"
+    },
+    {
+      "baseline": {
+        "kind": "sts_source",
+        "source_id": "GSE271517"
+      },
+      "clinical": "soft_tissue_sarcoma/GSE271517/clinical.csv",
+      "dataset_id": "GSE271517",
+      "events": 17,
+      "lodo_group_id": "GSE271517",
+      "m1000_parts": [
+        {
+          "expression": "soft_tissue_sarcoma/_prepared_source/expression.npy",
+          "samples": "soft_tissue_sarcoma/_prepared_source/samples.csv",
+          "source_dataset_id": "GSE271517"
+        }
+      ],
+      "n": 44,
+      "role": "lodo",
+      "task": "soft_tissue_sarcoma"
+    },
+    {
+      "baseline": {
+        "kind": "sts_source",
+        "source_id": "GSE30929"
+      },
+      "clinical": "soft_tissue_sarcoma/GSE30929/clinical.csv",
+      "dataset_id": "GSE30929",
+      "events": 49,
+      "lodo_group_id": "GSE30929",
+      "m1000_parts": [
+        {
+          "expression": "soft_tissue_sarcoma/_prepared_source/expression.npy",
+          "samples": "soft_tissue_sarcoma/_prepared_source/samples.csv",
+          "source_dataset_id": "GSE30929"
+        }
+      ],
+      "n": 140,
+      "role": "lodo",
+      "task": "soft_tissue_sarcoma"
+    },
+    {
+      "baseline": {
+        "kind": "sts_source",
+        "source_id": "GSE40018"
+      },
+      "clinical": "soft_tissue_sarcoma/GSE40018/clinical.csv",
+      "dataset_id": "GSE40018",
+      "events": 17,
+      "lodo_group_id": "GSE40025",
+      "m1000_parts": [
+        {
+          "expression": "soft_tissue_sarcoma/_prepared_source/expression.npy",
+          "samples": "soft_tissue_sarcoma/_prepared_source/samples.csv",
+          "source_dataset_id": "GSE40018"
+        }
+      ],
+      "n": 34,
+      "role": "lodo",
+      "task": "soft_tissue_sarcoma"
+    },
+    {
+      "baseline": {
+        "kind": "sts_source",
+        "source_id": "GSE40021"
+      },
+      "clinical": "soft_tissue_sarcoma/GSE40021/clinical.csv",
+      "dataset_id": "GSE40021",
+      "events": 23,
+      "lodo_group_id": "GSE40025",
+      "m1000_parts": [
+        {
+          "expression": "soft_tissue_sarcoma/_prepared_source/expression.npy",
+          "samples": "soft_tissue_sarcoma/_prepared_source/samples.csv",
+          "source_dataset_id": "GSE40021"
+        }
+      ],
+      "n": 53,
+      "role": "lodo",
+      "task": "soft_tissue_sarcoma"
+    },
+    {
+      "baseline": {
+        "kind": "sts_source",
+        "source_id": "GSE72545"
+      },
+      "clinical": "soft_tissue_sarcoma/GSE72545/clinical.csv",
+      "dataset_id": "GSE72545",
+      "events": 22,
+      "lodo_group_id": "GSE72545",
+      "m1000_parts": [
+        {
+          "expression": "soft_tissue_sarcoma/_prepared_source/expression.npy",
+          "samples": "soft_tissue_sarcoma/_prepared_source/samples.csv",
+          "source_dataset_id": "GSE72545"
+        }
+      ],
+      "n": 64,
+      "role": "lodo",
+      "task": "soft_tissue_sarcoma"
+    },
+    {
+      "baseline": {
+        "kind": "sts_source",
+        "source_id": "TCGA_SARC"
+      },
+      "clinical": "soft_tissue_sarcoma/TCGA_SARC/clinical.csv",
+      "dataset_id": "TCGA_SARC",
+      "events": 98,
+      "lodo_group_id": "TCGA_SARC",
+      "m1000_parts": [
+        {
+          "expression": "soft_tissue_sarcoma/_prepared_source/expression.npy",
+          "samples": "soft_tissue_sarcoma/_prepared_source/samples.csv",
+          "source_dataset_id": "TCGA_SARC"
+        }
+      ],
+      "n": 256,
+      "role": "lodo",
+      "task": "soft_tissue_sarcoma"
+    },
+    {
+      "baseline": {
+        "kind": "breast_source",
+        "source_id": "TCGA_BRCA"
+      },
+      "clinical": "breast/TCGA_BRCA/clinical.csv",
+      "dataset_id": "TCGA_BRCA",
+      "events": 204,
+      "lodo_group_id": "TCGA_BRCA",
+      "m1000_parts": [
+        {
+          "expression": "breast/TCGA_BRCA/m1000_source/expression.npy",
+          "samples": "breast/TCGA_BRCA/m1000_source/samples.csv",
+          "source_dataset_id": null
+        }
+      ],
+      "n": 1079,
+      "role": "train",
+      "task": "breast"
+    },
+    {
+      "baseline": {
+        "kind": "breast_source",
+        "source_id": "METABRIC"
+      },
+      "clinical": "breast/METABRIC/clinical.csv",
+      "dataset_id": "METABRIC",
+      "events": 800,
+      "lodo_group_id": "METABRIC",
+      "m1000_parts": [
+        {
+          "expression": "breast/METABRIC/m1000_source/expression.npy",
+          "samples": "breast/METABRIC/m1000_source/samples.csv",
+          "source_dataset_id": null
+        }
+      ],
+      "n": 1975,
+      "role": "external",
+      "task": "breast"
+    },
+    {
+      "baseline": {
+        "kind": "breast_source",
+        "source_id": "SCANB_GSE96058"
+      },
+      "clinical": "breast/SCANB_GSE96058/clinical.csv",
+      "dataset_id": "SCANB_GSE96058",
+      "events": 336,
+      "lodo_group_id": "SCANB_GSE96058",
+      "m1000_parts": [
+        {
+          "expression": "breast/SCANB_GSE96058/m1000_source/expression.npy",
+          "samples": "breast/SCANB_GSE96058/m1000_source/samples.csv",
+          "source_dataset_id": null
+        }
+      ],
+      "n": 3273,
+      "role": "external",
+      "task": "breast"
+    }
+  ],
+  "excluded_colon": {
+    "dataset": "GSE17537",
+    "reason": "six_events"
+  },
+  "schema": "survival_complete_cohort_inventory_v1"
+}

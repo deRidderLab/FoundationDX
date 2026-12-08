@@ -1,0 +1,312 @@
+{
+  "arms": {
+    "B": {
+      "alignment": "centroid",
+      "context_genes": 1000,
+      "decoder": "mlp",
+      "disjoint": true,
+      "encoders": "shared",
+      "legacy": "F_small_anchored",
+      "loss": "combined",
+      "slots": 1,
+      "target_genes": 1000,
+      "target_views": 1
+    },
+    "D70": {
+      "alignment": "predictor",
+      "context_genes": 13443,
+      "decoder": "mlp",
+      "disjoint": false,
+      "encoders": "dual",
+      "loss": "combined",
+      "slots": 1,
+      "target_genes": 5762,
+      "target_views": 1
+    },
+    "D70-8": {
+      "alignment": "predictor",
+      "context_genes": 13443,
+      "decoder": "mlp",
+      "disjoint": false,
+      "encoders": "dual",
+      "loss": "combined",
+      "slots": 1,
+      "target_genes": 5762,
+      "target_views": 8
+    },
+    "J": {
+      "alignment": "centroid",
+      "context_genes": 1000,
+      "decoder": "mlp",
+      "disjoint": true,
+      "encoders": "shared",
+      "legacy": "E_small_projected",
+      "loss": "jepa",
+      "slots": 1,
+      "target_genes": 1000,
+      "target_views": 1
+    },
+    "M1000": {
+      "alignment": "centroid",
+      "context_genes": 1000,
+      "decoder": "mlp",
+      "disjoint": true,
+      "encoders": "shared",
+      "loss": "combined",
+      "slots": 1,
+      "target_genes": 1000,
+      "target_views": 8
+    },
+    "M250": {
+      "alignment": "centroid",
+      "context_genes": 250,
+      "decoder": "mlp",
+      "disjoint": true,
+      "encoders": "shared",
+      "loss": "combined",
+      "slots": 1,
+      "target_genes": 250,
+      "target_views": 8
+    },
+    "M70": {
+      "alignment": "centroid",
+      "context_genes": 13443,
+      "decoder": "mlp",
+      "disjoint": false,
+      "encoders": "shared",
+      "loss": "combined",
+      "slots": 1,
+      "target_genes": 5762,
+      "target_views": 8
+    },
+    "P70": {
+      "alignment": "predictor",
+      "context_genes": 13443,
+      "decoder": "mlp",
+      "disjoint": false,
+      "encoders": "shared",
+      "loss": "combined",
+      "slots": 1,
+      "target_genes": 5762,
+      "target_views": 1
+    },
+    "P70-8": {
+      "alignment": "predictor",
+      "context_genes": 13443,
+      "decoder": "mlp",
+      "disjoint": false,
+      "encoders": "shared",
+      "loss": "combined",
+      "slots": 1,
+      "target_genes": 5762,
+      "target_views": 8
+    },
+    "Q1": {
+      "alignment": "centroid",
+      "context_genes": 1000,
+      "decoder": "query",
+      "disjoint": true,
+      "encoders": "shared",
+      "loss": "combined",
+      "slots": 1,
+      "target_genes": 1000,
+      "target_views": 1
+    },
+    "R": {
+      "alignment": "centroid",
+      "context_genes": 1000,
+      "decoder": "mlp",
+      "disjoint": true,
+      "encoders": "shared",
+      "legacy": "recon_only_isab128",
+      "loss": "expression",
+      "slots": 1,
+      "target_genes": 1000,
+      "target_views": 1
+    },
+    "S250": {
+      "alignment": "centroid",
+      "context_genes": 250,
+      "decoder": "mlp",
+      "disjoint": true,
+      "encoders": "shared",
+      "loss": "combined",
+      "slots": 1,
+      "target_genes": 250,
+      "target_views": 1
+    },
+    "S70D": {
+      "alignment": "centroid",
+      "context_genes": 13443,
+      "decoder": "mlp",
+      "disjoint": true,
+      "encoders": "shared",
+      "loss": "combined",
+      "slots": 1,
+      "target_genes": 5762,
+      "target_views": 1
+    },
+    "S70O": {
+      "alignment": "centroid",
+      "context_genes": 13443,
+      "decoder": "mlp",
+      "disjoint": false,
+      "encoders": "shared",
+      "loss": "combined",
+      "slots": 1,
+      "target_genes": 5762,
+      "target_views": 1
+    }
+  },
+  "checkpoint_steps": [
+    0,
+    1800,
+    3600,
+    7200,
+    18000,
+    36000
+  ],
+  "contrasts": [
+    [
+      "loss",
+      "B",
+      "R"
+    ],
+    [
+      "loss",
+      "B",
+      "J"
+    ],
+    [
+      "view_size",
+      "B",
+      "S250"
+    ],
+    [
+      "view_geometry",
+      "B",
+      "S70D"
+    ],
+    [
+      "overlap",
+      "S70D",
+      "S70O"
+    ],
+    [
+      "target_count",
+      "B",
+      "M1000"
+    ],
+    [
+      "target_count",
+      "S250",
+      "M250"
+    ],
+    [
+      "target_count",
+      "S70O",
+      "M70"
+    ],
+    [
+      "target_count",
+      "P70",
+      "P70-8"
+    ],
+    [
+      "target_count",
+      "D70",
+      "D70-8"
+    ],
+    [
+      "encoder_count",
+      "P70",
+      "D70"
+    ],
+    [
+      "encoder_count",
+      "P70-8",
+      "D70-8"
+    ],
+    [
+      "alignment_recipe",
+      "S70O",
+      "P70"
+    ],
+    [
+      "alignment_recipe",
+      "M70",
+      "P70-8"
+    ],
+    [
+      "decoder",
+      "B",
+      "Q1"
+    ]
+  ],
+  "loss": {
+    "auxiliary_weight": 1.0,
+    "pooled_weight": 0.95,
+    "sigreg_n_points": 17,
+    "sigreg_num_slices": 256,
+    "sigreg_t_max": 3.0,
+    "sigreg_weight": 0.05
+  },
+  "model_config": {
+    "architecture": "shared_encoder",
+    "d_model": 64,
+    "dropout": 0.1,
+    "n_genes": 19205,
+    "n_heads": 4,
+    "n_inducing": 128,
+    "n_layers": 4
+  },
+  "name": "fdx_axis_study_2026_10_12_v1",
+  "probe": {
+    "bootstrap_resamples": 2000,
+    "bootstrap_seed": 20261013,
+    "cohort_seed": 20261012,
+    "duplicate_expression_patients": "first_source_row",
+    "kegg_source": "enrichr_libraries/KEGG_2021_Human.gmt",
+    "kernel_chunk": 8192,
+    "neighbor_k": 20,
+    "norm_threshold": 1e-12,
+    "pathway_candidate_background": "valid_genes_annotated_in_this_eligible_collection",
+    "pathway_collections": [
+      "Reactome",
+      "KEGG"
+    ],
+    "pathway_max_genes": 512,
+    "pathway_min_genes": 32,
+    "pathway_support_interpretation": "descriptive_above_expectation_not_statistical_significance_or_activation",
+    "pathway_support_rule": "patient_pathway_mean_hits_strictly_greater_than_analytic_expected_hits",
+    "patients_per_cancer": 32,
+    "primary_cohort": "balanced_pan_cancer",
+    "query_block": 256,
+    "reference_profiles": 1024,
+    "supplementary_cohort": "full_coad_cms"
+  },
+  "resources": {
+    "account": "uusei16665",
+    "contingency_sbu": 15000,
+    "cpus": 4,
+    "gpu_sbu_per_hour": 128,
+    "max_concurrent_gpus": 4,
+    "max_job_minutes": 240,
+    "memory_gib": 64,
+    "new_work_cap_sbu": 25000,
+    "original_run_reserve_sbu": 120000,
+    "partition": "gpu_a100",
+    "pilot_minutes": 30,
+    "storage_cap_gib": 20,
+    "timing_margin": 0.5
+  },
+  "seed": 0,
+  "training": {
+    "activation_checkpointing": true,
+    "batch_size": 32,
+    "grad_clip_norm": 1.0,
+    "lr": 0.0001,
+    "precision": "float32",
+    "weight_decay": 0.0001
+  }
+}

@@ -1,0 +1,13 @@
+"cancer","model","setting","cindex","n_test_sets"
+"Colon","Coxnet",1,"0.54300271790252175",5
+"Soft tissue
+sarcoma","Coxnet",1,"0.62658520429784514",5
+"Melanoma","Coxnet",1,"0.52110763173258834",5
+"Colon","Coxnet",2,"0.52167199202391012",4
+"Soft tissue
+sarcoma","Coxnet",2,"0.58457373781460698",6
+"Melanoma","Coxnet",2,"0.51770995228184724",7
+"Colon","Coxnet",3,"0.51326696321377385",4
+"Soft tissue
+sarcoma","Coxnet",3,"0.59030428157948056",6
+"Melanoma","Coxnet",3,"0.51620738023626267",7

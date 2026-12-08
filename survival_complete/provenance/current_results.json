@@ -1,0 +1,1192 @@
+{
+  "counts": {
+    "fit_references": 2249,
+    "fits": 1829,
+    "metric_cells": 1349,
+    "predictions": 344439
+  },
+  "files": [
+    {
+      "bytes": 10772,
+      "path": "survival_complete/breast/combat_transductive/outputs/by_cohort/METABRIC/fit_index.csv",
+      "sha256": "879a6a8a10c776dc3702fa09ef5fb77681acece898c46e1e9acb650296a07c63"
+    },
+    {
+      "bytes": 3741,
+      "path": "survival_complete/breast/combat_transductive/outputs/by_cohort/METABRIC/metrics.csv",
+      "sha256": "74d34acf37b62060cd0a6fd50d06bd2a799e15d6bb67713a63451a0c89d36d68"
+    },
+    {
+      "bytes": 402731,
+      "path": "survival_complete/breast/combat_transductive/outputs/by_cohort/METABRIC/predictions.csv.gz",
+      "sha256": "6046f285e9a1812107f59a507d4c5b1184a443d610d74260a67c72041f52d334"
+    },
+    {
+      "bytes": 10822,
+      "path": "survival_complete/breast/combat_transductive/outputs/by_cohort/SCANB_GSE96058/fit_index.csv",
+      "sha256": "e215976bd108f560a005b76e7ee16a928410a39e602225267ac81a423b331358"
+    },
+    {
+      "bytes": 3724,
+      "path": "survival_complete/breast/combat_transductive/outputs/by_cohort/SCANB_GSE96058/metrics.csv",
+      "sha256": "47d28a56fe4808992f76d277c609bae624e3666bcc8fa519f8ffc6a7a6bdfc37"
+    },
+    {
+      "bytes": 541320,
+      "path": "survival_complete/breast/combat_transductive/outputs/by_cohort/SCANB_GSE96058/predictions.csv.gz",
+      "sha256": "9b0361ba0ee4a9a267b8ec5349b844a4937e855e4cccda5e46d55498557c4f52"
+    },
+    {
+      "bytes": 10609,
+      "path": "survival_complete/breast/combat_transductive/results/fit_coverage.csv",
+      "sha256": "48be31f6a61acfbc6215b0d5e2c9ac5f1c2c0afcfa877da47454c1568487e48e"
+    },
+    {
+      "bytes": 7174,
+      "path": "survival_complete/breast/combat_transductive/results/metrics.csv",
+      "sha256": "da4b977d08d35b6bee3c1ccb5f88bc8d825ea919bd83f6e472f5ddba6a936a65"
+    },
+    {
+      "bytes": 10133,
+      "path": "survival_complete/breast/combat_transductive/results/paired_metrics.csv",
+      "sha256": "f2de5b0e64f8901167244c827b344242d2ad710dfd37a31bb6dfc10966c2dc7f"
+    },
+    {
+      "bytes": 947565,
+      "path": "survival_complete/breast/combat_transductive/results/predictions.csv.gz",
+      "sha256": "b7dc2cc41f95046bc327d727d9bd1f59a546e3b6224add1d2e6d6e5c933e321b"
+    },
+    {
+      "bytes": 23684,
+      "path": "survival_complete/breast/outputs/by_cohort/METABRIC/fit_index.csv",
+      "sha256": "61f6c50c45abc7bf8e7aecf884e77878930b256851c3cdb35bbc8c487b116224"
+    },
+    {
+      "bytes": 8977,
+      "path": "survival_complete/breast/outputs/by_cohort/METABRIC/metrics.csv",
+      "sha256": "973ddc888ea7a70e6abf61a0c9cfb8bbf93d7d76493b94a25a6de45e9fa6e18a"
+    },
+    {
+      "bytes": 1017340,
+      "path": "survival_complete/breast/outputs/by_cohort/METABRIC/predictions.csv.gz",
+      "sha256": "7a35a63fa21153a9ef0fccc46d60077ff7562121d89e6f534feb3cc7ef1a6658"
+    },
+    {
+      "bytes": 19152,
+      "path": "survival_complete/breast/outputs/by_cohort/SCANB_GSE96058/fit_index.csv",
+      "sha256": "4bbccfa52865e55b397f8abd2039ed610a939b40fcf47d42a681db58b7df3714"
+    },
+    {
+      "bytes": 7026,
+      "path": "survival_complete/breast/outputs/by_cohort/SCANB_GSE96058/metrics.csv",
+      "sha256": "326c1fc637bc39236aa6b5f5c2cd154bee60f536949ee7aedfde53f45311d921"
+    },
+    {
+      "bytes": 1074717,
+      "path": "survival_complete/breast/outputs/by_cohort/SCANB_GSE96058/predictions.csv.gz",
+      "sha256": "8a599092f06985d1e21999a7469d0c4be873937b31587d610295890977897c9e"
+    },
+    {
+      "bytes": 9585,
+      "path": "survival_complete/breast/results/fit_coverage.csv",
+      "sha256": "632cdd42e9f29438289f960fba60b38db29df94b3f4c12f3494b144807af90bd"
+    },
+    {
+      "bytes": 8829,
+      "path": "survival_complete/breast/results/metrics.csv",
+      "sha256": "c4d3b4dd66a5ae8031edaa6578b2121ee7662510d39a44d74f087e342a4937f4"
+    },
+    {
+      "bytes": 1152407,
+      "path": "survival_complete/breast/results/predictions.csv.gz",
+      "sha256": "70cee77d5245e887f00a519b3759bb6b81c92ef703c4006be41d0b1e802f9cf9"
+    },
+    {
+      "bytes": 11206,
+      "path": "survival_complete/colon/combat_transductive/outputs/by_cohort/GSE14333/fit_index.csv",
+      "sha256": "baf9fbd9670448d5edd59c1a7c777e6d9267e36d87f4ee53f226b4c32243ffb6"
+    },
+    {
+      "bytes": 4063,
+      "path": "survival_complete/colon/combat_transductive/outputs/by_cohort/GSE14333/metrics.csv",
+      "sha256": "17a7f98e8ded39b26b26e64f7b6cac3f6c99d255e39f983cbde5f6192283dc31"
+    },
+    {
+      "bytes": 42869,
+      "path": "survival_complete/colon/combat_transductive/outputs/by_cohort/GSE14333/predictions.csv.gz",
+      "sha256": "5ca9dd475fff225fbfe583dc78d2328f132f25506dbe6036e95b2f2517c44bdb"
+    },
+    {
+      "bytes": 11196,
+      "path": "survival_complete/colon/combat_transductive/outputs/by_cohort/GSE33113/fit_index.csv",
+      "sha256": "6813a2caea1159881b1a0c1be0cafacc86efb07b8ab35955d0b4daf3064ef40f"
+    },
+    {
+      "bytes": 3730,
+      "path": "survival_complete/colon/combat_transductive/outputs/by_cohort/GSE33113/metrics.csv",
+      "sha256": "38ae50664c3f2c1abe47989cf56112aa7ab84f8a54db2865d82251cb5020efc8"
+    },
+    {
+      "bytes": 17462,
+      "path": "survival_complete/colon/combat_transductive/outputs/by_cohort/GSE33113/predictions.csv.gz",
+      "sha256": "d86f37ff0eb78916e85e2e3d18d73a27ba333ac55a5ea83e788a8923f8ea3aa2"
+    },
+    {
+      "bytes": 11216,
+      "path": "survival_complete/colon/combat_transductive/outputs/by_cohort/GSE39582/fit_index.csv",
+      "sha256": "2980bc139161a8882231aa0bc19a2e62fc0bbecaa12ef93c90d8232c15bddfcf"
+    },
+    {
+      "bytes": 4000,
+      "path": "survival_complete/colon/combat_transductive/outputs/by_cohort/GSE39582/metrics.csv",
+      "sha256": "c3f11cf37a040910d43f9f725809f17dfaf88297f3707d95dc163f23dbdf054d"
+    },
+    {
+      "bytes": 85439,
+      "path": "survival_complete/colon/combat_transductive/outputs/by_cohort/GSE39582/predictions.csv.gz",
+      "sha256": "5f779fa687611b1a2669cca1aba710cba9daeebbd16fa9a315da0fe5359a1f48"
+    },
+    {
+      "bytes": 11176,
+      "path": "survival_complete/colon/combat_transductive/outputs/by_cohort/SILU/fit_index.csv",
+      "sha256": "470fbe69fa29c2d45c07df6cf95b1b47f7e76ca2ed18428babd91ee2e5075e9d"
+    },
+    {
+      "bytes": 4007,
+      "path": "survival_complete/colon/combat_transductive/outputs/by_cohort/SILU/metrics.csv",
+      "sha256": "4c1cf2666fe4b00d4f01f56928cef95354245cbe3d07bb5541ac375f45c63398"
+    },
+    {
+      "bytes": 69509,
+      "path": "survival_complete/colon/combat_transductive/outputs/by_cohort/SILU/predictions.csv.gz",
+      "sha256": "431920ed27e274e0420fa808591215b93d0998af87753e2ef046c0dc081f4794"
+    },
+    {
+      "bytes": 10983,
+      "path": "survival_complete/colon/combat_transductive/results/fit_coverage.csv",
+      "sha256": "81c07fa9622ff218a0e8b55a3934d7ac45f4c0a999f96c11dd96834b62182e51"
+    },
+    {
+      "bytes": 14927,
+      "path": "survival_complete/colon/combat_transductive/results/metrics.csv",
+      "sha256": "0e59fc74e15b345aa9f666bd033b592c2f028ae1e66e9a599cc35d0960b0d623"
+    },
+    {
+      "bytes": 21159,
+      "path": "survival_complete/colon/combat_transductive/results/paired_metrics.csv",
+      "sha256": "9f8d2352a2989036eb7665b3cb3b06a277ab031def31b2557b6b59395b31a4db"
+    },
+    {
+      "bytes": 210854,
+      "path": "survival_complete/colon/combat_transductive/results/predictions.csv.gz",
+      "sha256": "eb99b35d272b18c5d2661cf651506fe68c5476f65803735fe18e068aaddb6e97"
+    },
+    {
+      "bytes": 24896,
+      "path": "survival_complete/colon/outputs/by_cohort/GSE14333/fit_index.csv",
+      "sha256": "94bcd979af6474ab894609ffe0c3f6d60e6431d3540eb4c01c17ed034a004325"
+    },
+    {
+      "bytes": 9813,
+      "path": "survival_complete/colon/outputs/by_cohort/GSE14333/metrics.csv",
+      "sha256": "ac0a0bfa5aa53eb3b50436007bc0640505c30460707c0c4cf76b169ddf2cd51b"
+    },
+    {
+      "bytes": 107960,
+      "path": "survival_complete/colon/outputs/by_cohort/GSE14333/predictions.csv.gz",
+      "sha256": "4a28fbd4a16d789ccc411ac1172b41760150b4f5020e4612185e1545710eb928"
+    },
+    {
+      "bytes": 24870,
+      "path": "survival_complete/colon/outputs/by_cohort/GSE33113/fit_index.csv",
+      "sha256": "176cb64f85310715c5c9d12ea613b660cf9696b88f54d7695b572cf6b17abc5c"
+    },
+    {
+      "bytes": 8966,
+      "path": "survival_complete/colon/outputs/by_cohort/GSE33113/metrics.csv",
+      "sha256": "1a6e4dcd9bf0ba8fcb3cfd779a7e90411eb58a4d7751d531a1649c75e62635cf"
+    },
+    {
+      "bytes": 43130,
+      "path": "survival_complete/colon/outputs/by_cohort/GSE33113/predictions.csv.gz",
+      "sha256": "5492bf8792bcd71ac1f8a7813ffa2fe56486f45693b96702d19500c06103489f"
+    },
+    {
+      "bytes": 24922,
+      "path": "survival_complete/colon/outputs/by_cohort/GSE39582/fit_index.csv",
+      "sha256": "292c9297883e88658ff1ca9482244e8b876ee854090f34ac816d3184908a9ffc"
+    },
+    {
+      "bytes": 9664,
+      "path": "survival_complete/colon/outputs/by_cohort/GSE39582/metrics.csv",
+      "sha256": "35c11e98fa6d7a93cd417924f8c2c58d3dcc482d39477340a1dc398214af6db0"
+    },
+    {
+      "bytes": 217110,
+      "path": "survival_complete/colon/outputs/by_cohort/GSE39582/predictions.csv.gz",
+      "sha256": "50caebb6c9adf9971001d720bd1b922cf17d94674962bdcc1d33c2176b0f484b"
+    },
+    {
+      "bytes": 19868,
+      "path": "survival_complete/colon/outputs/by_cohort/SILU/fit_index.csv",
+      "sha256": "ee7c82bfcb9cbf6fabc5facd9f402ff198e29b16d682349f829e5830b9e38555"
+    },
+    {
+      "bytes": 7577,
+      "path": "survival_complete/colon/outputs/by_cohort/SILU/metrics.csv",
+      "sha256": "b6aab671279beb25bc6e89c72cf4db41b7ff6be6ccbff71fc8f363858bc85d71"
+    },
+    {
+      "bytes": 135891,
+      "path": "survival_complete/colon/outputs/by_cohort/SILU/predictions.csv.gz",
+      "sha256": "b86a59004c65f573319367ff85be395d1f24a839fe926092d0e0b107d233fde4"
+    },
+    {
+      "bytes": 9953,
+      "path": "survival_complete/colon/results/fit_coverage.csv",
+      "sha256": "29babdcd76c7b974e2b939602f2105f500faa36cf3b448b2b7029a113c13f6c4"
+    },
+    {
+      "bytes": 20511,
+      "path": "survival_complete/colon/results/metrics.csv",
+      "sha256": "f6d9111f65304eab50f9ba900328a98a74d692e64eaedd80cf0e23b87b5f1691"
+    },
+    {
+      "bytes": 287430,
+      "path": "survival_complete/colon/results/predictions.csv.gz",
+      "sha256": "c51559d78887d6018c906c179378fb7d394c5c8c53c61b44ad370bbf7cef2603"
+    },
+    {
+      "bytes": 42670,
+      "path": "survival_complete/melanoma_lodo/outputs/by_cohort/farshidfar_2022_gse190113/fit_index.csv",
+      "sha256": "918b0647c7c66c1179c3d0655315e9c2d7308ed37a113ca2e65aaedf2e75250e"
+    },
+    {
+      "bytes": 17256,
+      "path": "survival_complete/melanoma_lodo/outputs/by_cohort/farshidfar_2022_gse190113/metrics.csv",
+      "sha256": "0a75de76731894cb8d320b9ff7ee93e874b6c81d0803a40d2d203fba7f2e5241"
+    },
+    {
+      "bytes": 111564,
+      "path": "survival_complete/melanoma_lodo/outputs/by_cohort/farshidfar_2022_gse190113/predictions.csv.gz",
+      "sha256": "7aef9c964f4009e4e35d44c37a67a1bfe7977590aa79a1129281cb7c0c2a1543"
+    },
+    {
+      "bytes": 40301,
+      "path": "survival_complete/melanoma_lodo/outputs/by_cohort/gide_2019_ici/fit_index.csv",
+      "sha256": "98528ea7fd0a9a1c6ad9109a2eadc6f87cf7535cf93e090f883f0e92e094db65"
+    },
+    {
+      "bytes": 16518,
+      "path": "survival_complete/melanoma_lodo/outputs/by_cohort/gide_2019_ici/metrics.csv",
+      "sha256": "6cc42d84943492d075ea9360d579e23ff0d969b29ae4b6c099fdb67f69b29587"
+    },
+    {
+      "bytes": 70031,
+      "path": "survival_complete/melanoma_lodo/outputs/by_cohort/gide_2019_ici/predictions.csv.gz",
+      "sha256": "e7e0706ca83ee5c46dcc7102dc55e02611c8ff792a0f265136f32241f6e4b4cb"
+    },
+    {
+      "bytes": 42574,
+      "path": "survival_complete/melanoma_lodo/outputs/by_cohort/jayawardana_2015_gse54467/fit_index.csv",
+      "sha256": "5f55d4824f0299abf1dbbfbc635ec17983abf00d0f6b332ff39acfe7683cbbf1"
+    },
+    {
+      "bytes": 17116,
+      "path": "survival_complete/melanoma_lodo/outputs/by_cohort/jayawardana_2015_gse54467/metrics.csv",
+      "sha256": "ec8fc34976045d12579498f163efe983d4572113c43a078d5cb4fad7e43a6e9d"
+    },
+    {
+      "bytes": 76240,
+      "path": "survival_complete/melanoma_lodo/outputs/by_cohort/jayawardana_2015_gse54467/predictions.csv.gz",
+      "sha256": "91353853a2c453be81527004ebdf976f473778169d55303bba0732a800e18759"
+    },
+    {
+      "bytes": 41822,
+      "path": "survival_complete/melanoma_lodo/outputs/by_cohort/jonsson_2010_gse22153/fit_index.csv",
+      "sha256": "dced42be166424543363fe98b350bd19d6ea3fd6d40eb93d64582c0a628ae17a"
+    },
+    {
+      "bytes": 17120,
+      "path": "survival_complete/melanoma_lodo/outputs/by_cohort/jonsson_2010_gse22153/metrics.csv",
+      "sha256": "a419cfeae0ff5978f98af54684c27ade60a1a5ae79a9306a238391b00c3a5e43"
+    },
+    {
+      "bytes": 42490,
+      "path": "survival_complete/melanoma_lodo/outputs/by_cohort/jonsson_2010_gse22153/predictions.csv.gz",
+      "sha256": "f74225eff6f343960167b9ee228e65a8b0ad1ffc4429e6d0a9f36a0fd4008b4a"
+    },
+    {
+      "bytes": 42585,
+      "path": "survival_complete/melanoma_lodo/outputs/by_cohort/liu_2019_pd1/fit_index.csv",
+      "sha256": "0fdff460b17a8a88e0d6051ce44e84f88058fb1588d209edaa6572d973f0b5ce"
+    },
+    {
+      "bytes": 17038,
+      "path": "survival_complete/melanoma_lodo/outputs/by_cohort/liu_2019_pd1/metrics.csv",
+      "sha256": "0ee66cd62ecdc53bd4df4377a18c999a6f352bae1ccff363d91b619a064f3d89"
+    },
+    {
+      "bytes": 137919,
+      "path": "survival_complete/melanoma_lodo/outputs/by_cohort/liu_2019_pd1/predictions.csv.gz",
+      "sha256": "0df5e45d2b9686151f6a0f6c47b744dd47f2427a73622c19a3984a9b4491407b"
+    },
+    {
+      "bytes": 41245,
+      "path": "survival_complete/melanoma_lodo/outputs/by_cohort/riaz_2017_gse91061/fit_index.csv",
+      "sha256": "946dc29c88f311efd5db86c0900ac60503b401d156a284259d10dda0ba32e34e"
+    },
+    {
+      "bytes": 16958,
+      "path": "survival_complete/melanoma_lodo/outputs/by_cohort/riaz_2017_gse91061/metrics.csv",
+      "sha256": "dd5c07b47f04022101d59c860dedb41359204060fbb5f141d5b2484952093c3d"
+    },
+    {
+      "bytes": 39935,
+      "path": "survival_complete/melanoma_lodo/outputs/by_cohort/riaz_2017_gse91061/predictions.csv.gz",
+      "sha256": "d1d503e0b84e33fd6a0ad9e49b70143890993aca3ee1445d3f9caa7f51114ef6"
+    },
+    {
+      "bytes": 39697,
+      "path": "survival_complete/melanoma_lodo/outputs/by_cohort/tcga_skcm/fit_index.csv",
+      "sha256": "df47218be59e22f23a3ad647298125cdd37ac5ea6a7b21829debd08197338c65"
+    },
+    {
+      "bytes": 16830,
+      "path": "survival_complete/melanoma_lodo/outputs/by_cohort/tcga_skcm/metrics.csv",
+      "sha256": "014e6da4555f9434ea22f704e5c534c3ddb744c5a831fd34a00a5f262484a993"
+    },
+    {
+      "bytes": 503535,
+      "path": "survival_complete/melanoma_lodo/outputs/by_cohort/tcga_skcm/predictions.csv.gz",
+      "sha256": "d88bfbb354fc2d08ed6030c780ebf7bd00fc7f60bcfe5b9945ef0a450833ed56"
+    },
+    {
+      "bytes": 42873,
+      "path": "survival_complete/melanoma_lodo/outputs/by_cohort/vanallen_2015_ctla4/fit_index.csv",
+      "sha256": "6ac1f83fae89ac28eab25417b9482151bbed786a98bfb2859abe33d6e103c511"
+    },
+    {
+      "bytes": 16668,
+      "path": "survival_complete/melanoma_lodo/outputs/by_cohort/vanallen_2015_ctla4/metrics.csv",
+      "sha256": "0e611756aa7b872a9f3f78274ded97a6b81d250661d2d32b9e4b1e249d4a76d2"
+    },
+    {
+      "bytes": 31172,
+      "path": "survival_complete/melanoma_lodo/outputs/by_cohort/vanallen_2015_ctla4/predictions.csv.gz",
+      "sha256": "b301f7e23808f7891df80ce4d47708fc8e48145ac965d79908b100817b76395c"
+    },
+    {
+      "bytes": 291107,
+      "path": "survival_complete/melanoma_lodo/results/fit_coverage.csv",
+      "sha256": "385fe720478b9a91f147ad973bfe1f8e2c5d5899df13b4bafea2e4f374fb9c98"
+    },
+    {
+      "bytes": 133467,
+      "path": "survival_complete/melanoma_lodo/results/metrics.csv",
+      "sha256": "d93163f21cead6993d26905500fb3ead092c76236f430787d815bf14ed7154d6"
+    },
+    {
+      "bytes": 1023402,
+      "path": "survival_complete/melanoma_lodo/results/predictions.csv.gz",
+      "sha256": "50c002e8b3a6b71832cc9caa3c8de5b4a2a4964489d68a5b4e3c2684d1e8056b"
+    },
+    {
+      "bytes": 25514,
+      "path": "survival_complete/melanoma_oneModel/outputs/by_cohort/farshidfar_2022_gse190113/fit_index.csv",
+      "sha256": "206add51b8d6ec54ee234766e887cc185eb3a4bcbe2e09dfe5d19dc076378b39"
+    },
+    {
+      "bytes": 7554,
+      "path": "survival_complete/melanoma_oneModel/outputs/by_cohort/farshidfar_2022_gse190113/metrics.csv",
+      "sha256": "1c6dbba28df5b2106ce81f6f41d3667bd0d9d3a7cb2a0bb9af7ddd82b5ff309b"
+    },
+    {
+      "bytes": 48549,
+      "path": "survival_complete/melanoma_oneModel/outputs/by_cohort/farshidfar_2022_gse190113/predictions.csv.gz",
+      "sha256": "082326f9f306da5ee38e5e97f4241ffb5dd48db8f4e1f4bc42029b062ee4364c"
+    },
+    {
+      "bytes": 25254,
+      "path": "survival_complete/melanoma_oneModel/outputs/by_cohort/gide_2019_ici/fit_index.csv",
+      "sha256": "9f129b89384b2e31a020790035c2a017096d8393ef9d7a5495b756660aeb2d66"
+    },
+    {
+      "bytes": 7234,
+      "path": "survival_complete/melanoma_oneModel/outputs/by_cohort/gide_2019_ici/metrics.csv",
+      "sha256": "f0c55b8c82a8467e004aed3b9a8f9dfb06914c812c791f0abe46df144d19c9d0"
+    },
+    {
+      "bytes": 30748,
+      "path": "survival_complete/melanoma_oneModel/outputs/by_cohort/gide_2019_ici/predictions.csv.gz",
+      "sha256": "3d71722b3847a4b28c9f09549545f77df782331198dc195e4673077cacda9efd"
+    },
+    {
+      "bytes": 25494,
+      "path": "survival_complete/melanoma_oneModel/outputs/by_cohort/jayawardana_2015_gse54467/fit_index.csv",
+      "sha256": "658c2fac13c3ddfe050f3163f862578ae66455ab5d8f11ec4a165cdb695b2292"
+    },
+    {
+      "bytes": 7494,
+      "path": "survival_complete/melanoma_oneModel/outputs/by_cohort/jayawardana_2015_gse54467/metrics.csv",
+      "sha256": "ef6ac00f9fe2363387bdcbd31d27921fe2eab6f2a0717f581fb13250211880a7"
+    },
+    {
+      "bytes": 33027,
+      "path": "survival_complete/melanoma_oneModel/outputs/by_cohort/jayawardana_2015_gse54467/predictions.csv.gz",
+      "sha256": "727140994eac178912d768189cd2ad41ad3a776141d3d0706a2cea67825eceb9"
+    },
+    {
+      "bytes": 25414,
+      "path": "survival_complete/melanoma_oneModel/outputs/by_cohort/jonsson_2010_gse22153/fit_index.csv",
+      "sha256": "5134944d8a01181024d6906f479e68611436321e51418a0e2d1fd723d1800504"
+    },
+    {
+      "bytes": 7489,
+      "path": "survival_complete/melanoma_oneModel/outputs/by_cohort/jonsson_2010_gse22153/metrics.csv",
+      "sha256": "77b4bc9033f90ea57c33e65877513faae90431f6d286e8e9e828b442bbc9f381"
+    },
+    {
+      "bytes": 20067,
+      "path": "survival_complete/melanoma_oneModel/outputs/by_cohort/jonsson_2010_gse22153/predictions.csv.gz",
+      "sha256": "003a2941a91de8e885ec163d162d1bcdd3d37ca3df853cceeb6882f692618214"
+    },
+    {
+      "bytes": 25254,
+      "path": "survival_complete/melanoma_oneModel/outputs/by_cohort/liu_2019_pd1/fit_index.csv",
+      "sha256": "79f5e947086953b5bc234b261418f42ca99a2bf3711913ff0b73734b93fe8a4e"
+    },
+    {
+      "bytes": 7450,
+      "path": "survival_complete/melanoma_oneModel/outputs/by_cohort/liu_2019_pd1/metrics.csv",
+      "sha256": "40e96c85b6a901ef72797ce09fc96df4bf38185137f4e5358427f3c5209a0d83"
+    },
+    {
+      "bytes": 59282,
+      "path": "survival_complete/melanoma_oneModel/outputs/by_cohort/liu_2019_pd1/predictions.csv.gz",
+      "sha256": "b89172f39868df5bf6864baf72337f0818df4215c71aad105b3aaf889ff3e47d"
+    },
+    {
+      "bytes": 25354,
+      "path": "survival_complete/melanoma_oneModel/outputs/by_cohort/riaz_2017_gse91061/fit_index.csv",
+      "sha256": "e28cc2717e98234f3c580d1190dced76492164541135e928855acd95c0cce92f"
+    },
+    {
+      "bytes": 7427,
+      "path": "survival_complete/melanoma_oneModel/outputs/by_cohort/riaz_2017_gse91061/metrics.csv",
+      "sha256": "719d457b83a2e21f5bb14315731adf5dc8dfd37792462727914155ab9d4ade29"
+    },
+    {
+      "bytes": 18339,
+      "path": "survival_complete/melanoma_oneModel/outputs/by_cohort/riaz_2017_gse91061/predictions.csv.gz",
+      "sha256": "0dceb9ca4d6e50585b7a936f121f271792777fec9d01fed64fd858a6f42dee58"
+    },
+    {
+      "bytes": 25374,
+      "path": "survival_complete/melanoma_oneModel/outputs/by_cohort/vanallen_2015_ctla4/fit_index.csv",
+      "sha256": "926c237d34e1dfe57a78f4c2f1428e232c161638b9a5f69efc72aa4ab52e0bb8"
+    },
+    {
+      "bytes": 7282,
+      "path": "survival_complete/melanoma_oneModel/outputs/by_cohort/vanallen_2015_ctla4/metrics.csv",
+      "sha256": "54c7a57e2566a99f02ea3f1ec402c022d70f1eeedca6a609a47f58b9324405a6"
+    },
+    {
+      "bytes": 14046,
+      "path": "survival_complete/melanoma_oneModel/outputs/by_cohort/vanallen_2015_ctla4/predictions.csv.gz",
+      "sha256": "99ffe6312d2ceefcfc4265ad31d0c32cbebcdc2336078a8d916c56124b1b6795"
+    },
+    {
+      "bytes": 22685,
+      "path": "survival_complete/melanoma_oneModel/results/fit_coverage.csv",
+      "sha256": "ac691e0d3a16f0f8ea9c5a9a74ba31d669147c8b90a20462ae14243be948ca64"
+    },
+    {
+      "bytes": 50184,
+      "path": "survival_complete/melanoma_oneModel/results/metrics.csv",
+      "sha256": "e423ad82383423d01b5d8f36a68981c300caff1b558942a503c67d6b819d8958"
+    },
+    {
+      "bytes": 35678,
+      "path": "survival_complete/melanoma_oneModel/results/paired_metrics.csv",
+      "sha256": "493c35de693de2e1af160d25918a49761cac760c4f9b00bbe86ea852915074eb"
+    },
+    {
+      "bytes": 239167,
+      "path": "survival_complete/melanoma_oneModel/results/predictions.csv.gz",
+      "sha256": "e801a8ba831300fd02277ac3801f08420f6a2d8ddf6137c7595d819de1ae7768"
+    },
+    {
+      "bytes": 48106,
+      "path": "survival_complete/reports/equal_cohort_means.csv",
+      "sha256": "6362d6636639efc3c6cdcabe4b1e7c80ae25a495346f5f64f471df1974a8b1e2"
+    },
+    {
+      "bytes": 1516722,
+      "path": "survival_complete/reports/fit_coverage.csv",
+      "sha256": "c04b3d42436ae359de74733b3b592f510a3e1e60a2664374196a7e6f61da5d78"
+    },
+    {
+      "bytes": 476709,
+      "path": "survival_complete/reports/metrics.csv",
+      "sha256": "0a6307b7a29b3bd860014f1951739e6ead68e6d26258a77075951fe95e99f628"
+    },
+    {
+      "bytes": 6544303,
+      "path": "survival_complete/reports/predictions.csv.gz",
+      "sha256": "133383ee5aa869af6366a3cfabeb2992f4118beb00f8d07a1ab45289ebb85ed3"
+    },
+    {
+      "bytes": 198046,
+      "path": "survival_complete/reports/tcga_cindex_by_fold.csv",
+      "sha256": "00a5e2dc4954b889f4fc9b58f6c0641a15eda2b843b97e43f41bec30c3c38f54"
+    },
+    {
+      "bytes": 225987,
+      "path": "survival_complete/reports/tcga_fold_standardization.csv",
+      "sha256": "d66148e1614c4fbbf7b1eebb0d4310545358c201c665e9b10e27140fa82b8e2b"
+    },
+    {
+      "bytes": 1514,
+      "path": "survival_complete/runs/tcga-skcm-primary-metastatic/tcga/prepared/SKCM/cohort_audit.json",
+      "sha256": "e47700dcf1005de2f13c6773b73e263a31f727fa9166166669e9df45aed73295"
+    },
+    {
+      "bytes": 44231,
+      "path": "survival_complete/soft_tissue_sarcoma_lodo/outputs/by_cohort/GSE21050/fit_index.csv",
+      "sha256": "166b094245c9c9e58a08bd20d12e580267e712a15ccb683be5d6477819fc7cc7"
+    },
+    {
+      "bytes": 18256,
+      "path": "survival_complete/soft_tissue_sarcoma_lodo/outputs/by_cohort/GSE21050/metrics.csv",
+      "sha256": "4977a48d27f22ae035f0a3b023f329ff7396243fac21f840fc3192b1e327595e"
+    },
+    {
+      "bytes": 247322,
+      "path": "survival_complete/soft_tissue_sarcoma_lodo/outputs/by_cohort/GSE21050/predictions.csv.gz",
+      "sha256": "3f403e4ad6d2c34f01bf28cece00e6113bff45a4777e9b97ef12e1683b627b1a"
+    },
+    {
+      "bytes": 44277,
+      "path": "survival_complete/soft_tissue_sarcoma_lodo/outputs/by_cohort/GSE271517/fit_index.csv",
+      "sha256": "c9bf3535ae830486f37b9234ec5b5994021d122c726476a75d7c99d5107fbb6d"
+    },
+    {
+      "bytes": 18606,
+      "path": "survival_complete/soft_tissue_sarcoma_lodo/outputs/by_cohort/GSE271517/metrics.csv",
+      "sha256": "3caa409b4be4014f09d792d5d335596617fb78132e1b130f252e1a99597b8664"
+    },
+    {
+      "bytes": 34851,
+      "path": "survival_complete/soft_tissue_sarcoma_lodo/outputs/by_cohort/GSE271517/predictions.csv.gz",
+      "sha256": "497c137b786dc2d05f49d0f828f57d41e5262a4b8b6cec37e1db70a56badefab"
+    },
+    {
+      "bytes": 44183,
+      "path": "survival_complete/soft_tissue_sarcoma_lodo/outputs/by_cohort/GSE30929/fit_index.csv",
+      "sha256": "a89b75df50075a35fce223d68542ee9f1229df041e020261b11a50218d6c7411"
+    },
+    {
+      "bytes": 18210,
+      "path": "survival_complete/soft_tissue_sarcoma_lodo/outputs/by_cohort/GSE30929/metrics.csv",
+      "sha256": "5c21b8a7883b085040537fd1dc1517fba78e700ee326d5f2645e6f01b9b5761c"
+    },
+    {
+      "bytes": 122860,
+      "path": "survival_complete/soft_tissue_sarcoma_lodo/outputs/by_cohort/GSE30929/predictions.csv.gz",
+      "sha256": "49947ddf4d3763b685f3b03199e81af7dc2ca32d13457f51c769fa7b65869a83"
+    },
+    {
+      "bytes": 44948,
+      "path": "survival_complete/soft_tissue_sarcoma_lodo/outputs/by_cohort/GSE40018/fit_index.csv",
+      "sha256": "85b989dd03d434d7fd42692e6f4ca29466022b15cb75922b9efe34f53e06d239"
+    },
+    {
+      "bytes": 18121,
+      "path": "survival_complete/soft_tissue_sarcoma_lodo/outputs/by_cohort/GSE40018/metrics.csv",
+      "sha256": "d83bd727a5e903270eab6f058282c5da48f35687c39d2278a4b9528fd98d8c4d"
+    },
+    {
+      "bytes": 27313,
+      "path": "survival_complete/soft_tissue_sarcoma_lodo/outputs/by_cohort/GSE40018/predictions.csv.gz",
+      "sha256": "196e58ca97f2e1be07f1bce2c404f1d87948e936ad5514bdd93755ab9ae57c5c"
+    },
+    {
+      "bytes": 44948,
+      "path": "survival_complete/soft_tissue_sarcoma_lodo/outputs/by_cohort/GSE40021/fit_index.csv",
+      "sha256": "c64695ddb1259ce1396e2f5c123afbe3a8fdb2323f5d939872c81912bc3d5b37"
+    },
+    {
+      "bytes": 18144,
+      "path": "survival_complete/soft_tissue_sarcoma_lodo/outputs/by_cohort/GSE40021/metrics.csv",
+      "sha256": "a0602a510a7ec5b0889d89ff362f55f9984c9f876fc8c866ba4a2778cd8ecc10"
+    },
+    {
+      "bytes": 41356,
+      "path": "survival_complete/soft_tissue_sarcoma_lodo/outputs/by_cohort/GSE40021/predictions.csv.gz",
+      "sha256": "ab039d6c633a3cc3de9586704f7439bca6cde28a29275b54d7e9c47bb3012403"
+    },
+    {
+      "bytes": 44084,
+      "path": "survival_complete/soft_tissue_sarcoma_lodo/outputs/by_cohort/GSE72545/fit_index.csv",
+      "sha256": "71b124eacc4cacb1ba0a29b6e905d33320c2ea35d59de86fc29acb0e29d7d896"
+    },
+    {
+      "bytes": 18556,
+      "path": "survival_complete/soft_tissue_sarcoma_lodo/outputs/by_cohort/GSE72545/metrics.csv",
+      "sha256": "9ae3e52e59a63a5b920ab668d8c1a24459742c09f3ed8712a58f871b5a90768f"
+    },
+    {
+      "bytes": 75113,
+      "path": "survival_complete/soft_tissue_sarcoma_lodo/outputs/by_cohort/GSE72545/predictions.csv.gz",
+      "sha256": "8070c032506646814e4e8e690cb53ea6009a59dab8a371670e85fb58b106fc12"
+    },
+    {
+      "bytes": 44371,
+      "path": "survival_complete/soft_tissue_sarcoma_lodo/outputs/by_cohort/TCGA_SARC/fit_index.csv",
+      "sha256": "74edd0671de1b01d9d35c01ed5b492339873198eed7a64ad80ffa7e3b3bc4146"
+    },
+    {
+      "bytes": 18771,
+      "path": "survival_complete/soft_tissue_sarcoma_lodo/outputs/by_cohort/TCGA_SARC/metrics.csv",
+      "sha256": "087e588e9946141ffba64eed86da8d6cdd3129b23e6d5ee9f889c93715eb8284"
+    },
+    {
+      "bytes": 298404,
+      "path": "survival_complete/soft_tissue_sarcoma_lodo/outputs/by_cohort/TCGA_SARC/predictions.csv.gz",
+      "sha256": "ba4f5e4c9ddcb8f4cccb7ebd440cf55f235fad9d2667f2c3e493b63c1088741a"
+    },
+    {
+      "bytes": 274813,
+      "path": "survival_complete/soft_tissue_sarcoma_lodo/results/fit_coverage.csv",
+      "sha256": "6c9c68a30f654b268fea72642e834a72fc7cea4702c7749877193c538f8dde0e"
+    },
+    {
+      "bytes": 126918,
+      "path": "survival_complete/soft_tissue_sarcoma_lodo/results/metrics.csv",
+      "sha256": "310163deb2f4f2275a9d944a01a32b7ac616cd22f4585a1d4cade27194aa44f0"
+    },
+    {
+      "bytes": 862857,
+      "path": "survival_complete/soft_tissue_sarcoma_lodo/results/predictions.csv.gz",
+      "sha256": "58fe55918944bc313794820d14bf47fdfdd7c937078c93ba916c8f352baa31d3"
+    },
+    {
+      "bytes": 23900,
+      "path": "survival_complete/soft_tissue_sarcoma_oneModel/outputs/by_cohort/GSE21050/fit_index.csv",
+      "sha256": "a902f01fcd308c286df294a4144741b5a887f4c7fa25115295f89306b7c2a448"
+    },
+    {
+      "bytes": 7969,
+      "path": "survival_complete/soft_tissue_sarcoma_oneModel/outputs/by_cohort/GSE21050/metrics.csv",
+      "sha256": "e3fd890fa09b9f77a0f6a64d07a17f298458d16e54b5d09d23bb5ad389ef00bc"
+    },
+    {
+      "bytes": 103190,
+      "path": "survival_complete/soft_tissue_sarcoma_oneModel/outputs/by_cohort/GSE21050/predictions.csv.gz",
+      "sha256": "60247bd5e6ec4a667c4ab88798d600b62383b269cc4e3cbcd2effb072bcdfcb3"
+    },
+    {
+      "bytes": 23880,
+      "path": "survival_complete/soft_tissue_sarcoma_oneModel/outputs/by_cohort/GSE271517/fit_index.csv",
+      "sha256": "840fb5f39a4173cadebca4277a5c52bc935d81eb0f185a86902ce4c2b880c3c4"
+    },
+    {
+      "bytes": 8118,
+      "path": "survival_complete/soft_tissue_sarcoma_oneModel/outputs/by_cohort/GSE271517/metrics.csv",
+      "sha256": "706651b8471cdc06505a0ac4a6289a66aa81f4a09aca2ccfeb1a529ca294a20f"
+    },
+    {
+      "bytes": 15730,
+      "path": "survival_complete/soft_tissue_sarcoma_oneModel/outputs/by_cohort/GSE271517/predictions.csv.gz",
+      "sha256": "8e2d1b6aea4b67187313ad125a3cfe095d3dde8748fb178702250bcd05667177"
+    },
+    {
+      "bytes": 23880,
+      "path": "survival_complete/soft_tissue_sarcoma_oneModel/outputs/by_cohort/GSE30929/fit_index.csv",
+      "sha256": "840be2ed042b21cbf792e792217575e543aa4eca24ffcf62bad35a2f3855b721"
+    },
+    {
+      "bytes": 7954,
+      "path": "survival_complete/soft_tissue_sarcoma_oneModel/outputs/by_cohort/GSE30929/metrics.csv",
+      "sha256": "164e22530689814487f5ce08ba90e246a0400a0f475fdd7b6e871ce94451f315"
+    },
+    {
+      "bytes": 52011,
+      "path": "survival_complete/soft_tissue_sarcoma_oneModel/outputs/by_cohort/GSE30929/predictions.csv.gz",
+      "sha256": "c26e50db8cb0efc01e860f17337edbb64b5d7455eef346ce439fabd3187bfb23"
+    },
+    {
+      "bytes": 23860,
+      "path": "survival_complete/soft_tissue_sarcoma_oneModel/outputs/by_cohort/GSE40018/fit_index.csv",
+      "sha256": "6da1c7780704fdf5687dcf6c7ea3980d72255f5050e30c0c1a17d7c9bf76357a"
+    },
+    {
+      "bytes": 7917,
+      "path": "survival_complete/soft_tissue_sarcoma_oneModel/outputs/by_cohort/GSE40018/metrics.csv",
+      "sha256": "60da31b58520633ca6745360a9f4ae963206f57dabf610e9eaa2247503d46aa8"
+    },
+    {
+      "bytes": 12460,
+      "path": "survival_complete/soft_tissue_sarcoma_oneModel/outputs/by_cohort/GSE40018/predictions.csv.gz",
+      "sha256": "08f2b7e0907331d24cc141ca51fd59479cf75bf6cab4cb4bf35b0a0048d5ce99"
+    },
+    {
+      "bytes": 23860,
+      "path": "survival_complete/soft_tissue_sarcoma_oneModel/outputs/by_cohort/GSE40021/fit_index.csv",
+      "sha256": "c41af4d82702407febc07b490d2b6b6bda3fd070fd66f25e1fcd5c3c84697701"
+    },
+    {
+      "bytes": 7923,
+      "path": "survival_complete/soft_tissue_sarcoma_oneModel/outputs/by_cohort/GSE40021/metrics.csv",
+      "sha256": "f2bb4b95ceaa38e90945c11a8b4c177a5f4838be659723e98192dda4d7f472c2"
+    },
+    {
+      "bytes": 18948,
+      "path": "survival_complete/soft_tissue_sarcoma_oneModel/outputs/by_cohort/GSE40021/predictions.csv.gz",
+      "sha256": "b4488334e53ba495a1f375e6111af9d27669883f91a38639c5824d2b482fb83e"
+    },
+    {
+      "bytes": 23860,
+      "path": "survival_complete/soft_tissue_sarcoma_oneModel/outputs/by_cohort/GSE72545/fit_index.csv",
+      "sha256": "f9b3a217dbe71892e892f9da024fa9f3dccf0c4eaae047ff4f9bc152bde79e94"
+    },
+    {
+      "bytes": 8093,
+      "path": "survival_complete/soft_tissue_sarcoma_oneModel/outputs/by_cohort/GSE72545/metrics.csv",
+      "sha256": "d019bf15b776eda1f56394865df9e7462aa95bab94ff6adcbe86465ac151be64"
+    },
+    {
+      "bytes": 32559,
+      "path": "survival_complete/soft_tissue_sarcoma_oneModel/outputs/by_cohort/GSE72545/predictions.csv.gz",
+      "sha256": "119d22f6f01b8b4398e2158c80f3b041df8d009712220640fa315d44b09e075f"
+    },
+    {
+      "bytes": 23091,
+      "path": "survival_complete/soft_tissue_sarcoma_oneModel/results/fit_coverage.csv",
+      "sha256": "3fe4f8f9abce4f99d8b789ac34c54193de16cc12f57cab9da54a4a097b6862c5"
+    },
+    {
+      "bytes": 46519,
+      "path": "survival_complete/soft_tissue_sarcoma_oneModel/results/metrics.csv",
+      "sha256": "799f056b396a32993628b9b61379c6bfd3271810ee79866136f05b83514a4027"
+    },
+    {
+      "bytes": 32647,
+      "path": "survival_complete/soft_tissue_sarcoma_oneModel/results/paired_metrics.csv",
+      "sha256": "0ec9a9e5ec469831c979eb8339bfe1b13ca06a8db7849f6c1d083a1bcdecd288"
+    },
+    {
+      "bytes": 236667,
+      "path": "survival_complete/soft_tissue_sarcoma_oneModel/results/predictions.csv.gz",
+      "sha256": "ace6fbc22961fafd6133b2987089a383227972ef13d84baeea4f03cb7dcb1245"
+    },
+    {
+      "bytes": 33432,
+      "path": "survival_complete/tcga/outputs/by_cancer/BLCA/fit_index.csv",
+      "sha256": "86c8453e8c73ef8be225662f3de8248caf0fdf98c44eab48977852407d70c80d"
+    },
+    {
+      "bytes": 3097,
+      "path": "survival_complete/tcga/outputs/by_cancer/BLCA/metrics.csv",
+      "sha256": "b2d473e3156c3a945507a21facb38f516e453096449cd5aa8d6455dea54e90ef"
+    },
+    {
+      "bytes": 70853,
+      "path": "survival_complete/tcga/outputs/by_cancer/BLCA/predictions.csv.gz",
+      "sha256": "649b31015991046cb6df34cb1c3bd814ada87ecea236248cbe8c00771bb2ad1b"
+    },
+    {
+      "bytes": 33530,
+      "path": "survival_complete/tcga/outputs/by_cancer/BRCA/fit_index.csv",
+      "sha256": "0d76dd36a8a9047c512b81c4f54f8daf3cc696081eb0ab3e14ec47877acf7793"
+    },
+    {
+      "bytes": 3127,
+      "path": "survival_complete/tcga/outputs/by_cancer/BRCA/metrics.csv",
+      "sha256": "f04d35325f9ea235f247a0269f8cb995533244b8b6410ac98d1f6535b9a3e57e"
+    },
+    {
+      "bytes": 171766,
+      "path": "survival_complete/tcga/outputs/by_cancer/BRCA/predictions.csv.gz",
+      "sha256": "170310f4fb7283754703b05446c265595bc2dc794cecab12d8f5f08854074373"
+    },
+    {
+      "bytes": 33387,
+      "path": "survival_complete/tcga/outputs/by_cancer/CESC/fit_index.csv",
+      "sha256": "d66307a354d4fb6f9906e5e048573cba6ddb255b966c663a19a0927dcd7e6067"
+    },
+    {
+      "bytes": 3092,
+      "path": "survival_complete/tcga/outputs/by_cancer/CESC/metrics.csv",
+      "sha256": "ab6c549e6995387cd74afe4eec3e7556b2d8f3dab9e45833f7f342e1ce1f5a8e"
+    },
+    {
+      "bytes": 47749,
+      "path": "survival_complete/tcga/outputs/by_cancer/CESC/predictions.csv.gz",
+      "sha256": "876cc42143f56bf6f575962a31a00ada2b53c5b4871631b0b7a42c32574a24ee"
+    },
+    {
+      "bytes": 33432,
+      "path": "survival_complete/tcga/outputs/by_cancer/COAD/fit_index.csv",
+      "sha256": "bb9331c08689476a16e81b55f84a55f93487d5a02e38035926001607e339f4d1"
+    },
+    {
+      "bytes": 3107,
+      "path": "survival_complete/tcga/outputs/by_cancer/COAD/metrics.csv",
+      "sha256": "7e9d44d31d0e604c78ee7e3039737375e12f60bd41c40e63c9eecc228d578b1d"
+    },
+    {
+      "bytes": 75694,
+      "path": "survival_complete/tcga/outputs/by_cancer/COAD/predictions.csv.gz",
+      "sha256": "1f11cdac88bb9b8473ed6f782251be7db202eb4075a54f1d21e292fd081cf4a3"
+    },
+    {
+      "bytes": 33378,
+      "path": "survival_complete/tcga/outputs/by_cancer/ESCA/fit_index.csv",
+      "sha256": "ea3293dd9f7c31673a372e3456733212b8d702fb1eb75fd818fd07cb4b38dd0c"
+    },
+    {
+      "bytes": 3088,
+      "path": "survival_complete/tcga/outputs/by_cancer/ESCA/metrics.csv",
+      "sha256": "bc8e723f734dc0125470c69a8ca4cec7b03973c3f00f4fdc1093532e34d1ba3d"
+    },
+    {
+      "bytes": 30440,
+      "path": "survival_complete/tcga/outputs/by_cancer/ESCA/predictions.csv.gz",
+      "sha256": "f6a8527790f60fd09b2a2f7616054bab6d22a6ce105b20ad4e0138e76201756a"
+    },
+    {
+      "bytes": 33262,
+      "path": "survival_complete/tcga/outputs/by_cancer/GBM/fit_index.csv",
+      "sha256": "63d30300b4b7b1321acf05c4d6078636b4811c3459b368ab55c8754b90cde91d"
+    },
+    {
+      "bytes": 3089,
+      "path": "survival_complete/tcga/outputs/by_cancer/GBM/metrics.csv",
+      "sha256": "41ca29a4f5ce3e9108ed2363f376c59d3b5d6220e950bf3bd7fe6726c83c0a1d"
+    },
+    {
+      "bytes": 25616,
+      "path": "survival_complete/tcga/outputs/by_cancer/GBM/predictions.csv.gz",
+      "sha256": "e9b14062d1f7799620728e6a4a33ee2eff5a1bb62259768a2728557c8418fcaf"
+    },
+    {
+      "bytes": 33525,
+      "path": "survival_complete/tcga/outputs/by_cancer/HNSC/fit_index.csv",
+      "sha256": "c5c8f5eb84970814b7c855db5a228a04c5ae73e5add431f793b17b5680459bf4"
+    },
+    {
+      "bytes": 3108,
+      "path": "survival_complete/tcga/outputs/by_cancer/HNSC/metrics.csv",
+      "sha256": "51069fd120e231da93267761210ae9c99b82f691bdc21fb383a8f0261046afcc"
+    },
+    {
+      "bytes": 84203,
+      "path": "survival_complete/tcga/outputs/by_cancer/HNSC/predictions.csv.gz",
+      "sha256": "7ac3710825e5346b3fc709bc356a41bd2b8ea475ad858840885c55a58e700dd2"
+    },
+    {
+      "bytes": 33515,
+      "path": "survival_complete/tcga/outputs/by_cancer/KIRC/fit_index.csv",
+      "sha256": "3ca0dd606d018dc8f83bfa99a6718d8131bca66791fccf3b47c71250125936eb"
+    },
+    {
+      "bytes": 3115,
+      "path": "survival_complete/tcga/outputs/by_cancer/KIRC/metrics.csv",
+      "sha256": "08584910a261a914c35c5acc01fb7242cb0541ac244501e287df1d3f494e7bd3"
+    },
+    {
+      "bytes": 86969,
+      "path": "survival_complete/tcga/outputs/by_cancer/KIRC/predictions.csv.gz",
+      "sha256": "332325f9aa835dc52fc38bb37d7aeb3635542e46e32867e9f10302be131a480d"
+    },
+    {
+      "bytes": 33381,
+      "path": "survival_complete/tcga/outputs/by_cancer/KIRP/fit_index.csv",
+      "sha256": "8f6d702757cd44788d6511c182e42c5c027b4fdffff62444da3889a3fd5197dd"
+    },
+    {
+      "bytes": 3086,
+      "path": "survival_complete/tcga/outputs/by_cancer/KIRP/metrics.csv",
+      "sha256": "747467506eca97da21bd1fc80924012a03ef6b4bd056878bdff3565e202dc793"
+    },
+    {
+      "bytes": 46035,
+      "path": "survival_complete/tcga/outputs/by_cancer/KIRP/predictions.csv.gz",
+      "sha256": "24f5bd2498272921251ba79b09338d9c7aa45e385e18138a646351cbbc790c7e"
+    },
+    {
+      "bytes": 33354,
+      "path": "survival_complete/tcga/outputs/by_cancer/LGG/fit_index.csv",
+      "sha256": "43b0c245d4f9a3fa67112172b3727345eac1084138cc1e471002d99515d789e7"
+    },
+    {
+      "bytes": 3107,
+      "path": "survival_complete/tcga/outputs/by_cancer/LGG/metrics.csv",
+      "sha256": "a97a21f1fcd03c3a323937d3093341183cbf5c14936484bbb8241ce6f3066216"
+    },
+    {
+      "bytes": 85240,
+      "path": "survival_complete/tcga/outputs/by_cancer/LGG/predictions.csv.gz",
+      "sha256": "011d3cced2331e30658cd58066a80cdce0e1afd04f155041dda87477a79eb401"
+    },
+    {
+      "bytes": 33426,
+      "path": "survival_complete/tcga/outputs/by_cancer/LIHC/fit_index.csv",
+      "sha256": "df4b1538bbc77e5d17129a549fadc89cbb97d24ed752b5b310b15c5b6903d494"
+    },
+    {
+      "bytes": 3100,
+      "path": "survival_complete/tcga/outputs/by_cancer/LIHC/metrics.csv",
+      "sha256": "ee4df087a63f43758d7b0e7687f68e496419b46d991f2a3eab7ed460471851b8"
+    },
+    {
+      "bytes": 64581,
+      "path": "survival_complete/tcga/outputs/by_cancer/LIHC/predictions.csv.gz",
+      "sha256": "8e250f2e6704f9c707c9bb2ae3d8c5c93ded5d37f07c1954dada2c110044e31a"
+    },
+    {
+      "bytes": 33525,
+      "path": "survival_complete/tcga/outputs/by_cancer/LUAD/fit_index.csv",
+      "sha256": "1d35bfd8084f95004a04a3ec43e60e70d88c7d3d69b1f46609d5842b874247cd"
+    },
+    {
+      "bytes": 3115,
+      "path": "survival_complete/tcga/outputs/by_cancer/LUAD/metrics.csv",
+      "sha256": "aff355a036e43c9f68a840d1949a448741babfcd08b1f2dc70c23228d68c6116"
+    },
+    {
+      "bytes": 85174,
+      "path": "survival_complete/tcga/outputs/by_cancer/LUAD/predictions.csv.gz",
+      "sha256": "8cdc339c56fa14e14b8dd22624fca842d0c42d0e5c857869854c2db0a6263542"
+    },
+    {
+      "bytes": 33450,
+      "path": "survival_complete/tcga/outputs/by_cancer/LUSC/fit_index.csv",
+      "sha256": "d72f69bfb7c148d3cd075b4e3cd1276f81d49892420260398dee55a35b14459e"
+    },
+    {
+      "bytes": 3104,
+      "path": "survival_complete/tcga/outputs/by_cancer/LUSC/metrics.csv",
+      "sha256": "ca5f8759ce52081297bff08603efe231819c9b83cef4ff26004da749da543609"
+    },
+    {
+      "bytes": 83680,
+      "path": "survival_complete/tcga/outputs/by_cancer/LUSC/predictions.csv.gz",
+      "sha256": "525843d71b1d82f612667e1b2e1d8ecf53c4139516f5f79c183e86c6ab5bf8c1"
+    },
+    {
+      "bytes": 33108,
+      "path": "survival_complete/tcga/outputs/by_cancer/OV/fit_index.csv",
+      "sha256": "767abbe583c2db45cf912618237aee9c80ab53d11ec9f51fbafa8b384fbd2d56"
+    },
+    {
+      "bytes": 3078,
+      "path": "survival_complete/tcga/outputs/by_cancer/OV/metrics.csv",
+      "sha256": "1502494ad8e36fc1b809cf1ce5664a0ef2e76a4ead9d0b42726d0ae29d3906ce"
+    },
+    {
+      "bytes": 69603,
+      "path": "survival_complete/tcga/outputs/by_cancer/OV/predictions.csv.gz",
+      "sha256": "79e390752c029f25169df52248451049fada31e4269ed0feacdc85dd904438d5"
+    },
+    {
+      "bytes": 33391,
+      "path": "survival_complete/tcga/outputs/by_cancer/PAAD/fit_index.csv",
+      "sha256": "1ff0a6420719ca3eb77a21537162d8da8bbd39e5eee3cc6a6b91712f0dfd3a5f"
+    },
+    {
+      "bytes": 3098,
+      "path": "survival_complete/tcga/outputs/by_cancer/PAAD/metrics.csv",
+      "sha256": "2edff037d61f7dfa22cc79af3ccc7dc5f7d065cb5ccd6d7e2598d1d005997b43"
+    },
+    {
+      "bytes": 29975,
+      "path": "survival_complete/tcga/outputs/by_cancer/PAAD/predictions.csv.gz",
+      "sha256": "5d1e80c1102be5863162c0b1387a25867d8497afe888057cb9a5359456ababcc"
+    },
+    {
+      "bytes": 33341,
+      "path": "survival_complete/tcga/outputs/by_cancer/PCPG/fit_index.csv",
+      "sha256": "c5497a6f79f54da8544f68a9f305c1ab4f7129bd7ba4a9f47a7b504fa9e377c6"
+    },
+    {
+      "bytes": 3092,
+      "path": "survival_complete/tcga/outputs/by_cancer/PCPG/metrics.csv",
+      "sha256": "43bfdb6d02a8ffd2a0a44f83c7960d17da47bc321c059939efdbd9b39a751f0f"
+    },
+    {
+      "bytes": 29346,
+      "path": "survival_complete/tcga/outputs/by_cancer/PCPG/predictions.csv.gz",
+      "sha256": "9d1ab682e90bd2f6584d9c775a048c48d38d8b3302f69e852442172fc06fbca6"
+    },
+    {
+      "bytes": 33422,
+      "path": "survival_complete/tcga/outputs/by_cancer/PRAD/fit_index.csv",
+      "sha256": "4f1a0011ac22673858ee1a84e3d924cb83ff12b9176037aec45bc029f47d97f0"
+    },
+    {
+      "bytes": 3088,
+      "path": "survival_complete/tcga/outputs/by_cancer/PRAD/metrics.csv",
+      "sha256": "36fd0f45a77298617f5bb659f101e54c80ef0c1403fd47c2ad0a978f1e330c56"
+    },
+    {
+      "bytes": 83820,
+      "path": "survival_complete/tcga/outputs/by_cancer/PRAD/predictions.csv.gz",
+      "sha256": "135917bfb7d0fae38210b3be586bcbe4668732f94e032fd947ca9f32239eb39e"
+    },
+    {
+      "bytes": 33355,
+      "path": "survival_complete/tcga/outputs/by_cancer/READ/fit_index.csv",
+      "sha256": "dc861cada03b77155b24ab3b63029718fb951b0618a033eeab2cc80477bcafeb"
+    },
+    {
+      "bytes": 3089,
+      "path": "survival_complete/tcga/outputs/by_cancer/READ/metrics.csv",
+      "sha256": "0d8b2a50bf3252f6ae82126dbe2f32270c2665209133284532bc127eb0ff7977"
+    },
+    {
+      "bytes": 27625,
+      "path": "survival_complete/tcga/outputs/by_cancer/READ/predictions.csv.gz",
+      "sha256": "9c90633acfce39a69359441faf85e191ec9795601d07716945670bedf88f9d02"
+    },
+    {
+      "bytes": 33433,
+      "path": "survival_complete/tcga/outputs/by_cancer/SARC/fit_index.csv",
+      "sha256": "46ad2b6de511c57302e97f4009c31212cbc81ad65b48dacf47172321f07f6360"
+    },
+    {
+      "bytes": 3108,
+      "path": "survival_complete/tcga/outputs/by_cancer/SARC/metrics.csv",
+      "sha256": "d0b884d261887a5e6dffe2c467fa157cbdcd8f8d9b25e13954dc91ac9a058e36"
+    },
+    {
+      "bytes": 41734,
+      "path": "survival_complete/tcga/outputs/by_cancer/SARC/predictions.csv.gz",
+      "sha256": "b1c2847bb62f5e1dcab4161687138abef8c3e606780b2821e812f5bc7fe565bd"
+    },
+    {
+      "bytes": 41550,
+      "path": "survival_complete/tcga/outputs/by_cancer/SKCM/fit_index.csv",
+      "sha256": "7351e435afd13b1a56c7be30da075991766b7d6c0f47dc8e04d5cf6da65da2ac"
+    },
+    {
+      "bytes": 3122,
+      "path": "survival_complete/tcga/outputs/by_cancer/SKCM/metrics.csv",
+      "sha256": "79e32291f5d6150c3b5e6e73296b7902e298a6d9b4c9cfbc444046cd007f0697"
+    },
+    {
+      "bytes": 77120,
+      "path": "survival_complete/tcga/outputs/by_cancer/SKCM/predictions.csv.gz",
+      "sha256": "a649f4ec242af4180ba20067b1598af6e7fd8a86a75580884c59065deab13e86"
+    },
+    {
+      "bytes": 33432,
+      "path": "survival_complete/tcga/outputs/by_cancer/STAD/fit_index.csv",
+      "sha256": "ac0c5304c0a5b9a5fc5b0b833f58f2e255ae233b080f301e1412e23b0b345eeb"
+    },
+    {
+      "bytes": 3096,
+      "path": "survival_complete/tcga/outputs/by_cancer/STAD/metrics.csv",
+      "sha256": "1175776d8c8ff8d5e65818e07a1acfaa3fc4eff577cc3f6364e93e0528887409"
+    },
+    {
+      "bytes": 68948,
+      "path": "survival_complete/tcga/outputs/by_cancer/STAD/predictions.csv.gz",
+      "sha256": "abb4c31624920ecb2837dd81828ebe9feb2338102f19dd8709f7a6293af43bbd"
+    },
+    {
+      "bytes": 33341,
+      "path": "survival_complete/tcga/outputs/by_cancer/TGCT/fit_index.csv",
+      "sha256": "dce7723e9ca05d2118be6463d2bf1dd732c07ee5681a35cf26e2fe3206920f37"
+    },
+    {
+      "bytes": 3086,
+      "path": "survival_complete/tcga/outputs/by_cancer/TGCT/metrics.csv",
+      "sha256": "f48899532f929f1c85ca5f28b719aa7fdf996aae7daa45a8e874a51ca6ea36fa"
+    },
+    {
+      "bytes": 23214,
+      "path": "survival_complete/tcga/outputs/by_cancer/TGCT/predictions.csv.gz",
+      "sha256": "4565df993f04f407761951f4383516cc882a69226150c7f6caeffe334cd24d64"
+    },
+    {
+      "bytes": 33460,
+      "path": "survival_complete/tcga/outputs/by_cancer/THCA/fit_index.csv",
+      "sha256": "2f02da10755e9bc6aa2370f9666e0aeae6075f792a64dd28192ea333be3f1d3f"
+    },
+    {
+      "bytes": 3098,
+      "path": "survival_complete/tcga/outputs/by_cancer/THCA/metrics.csv",
+      "sha256": "ba93ccf1d7c6d2fa2eff8ff1a8de9b14e7309441cd6f6c6f032ac538d2da3bea"
+    },
+    {
+      "bytes": 83920,
+      "path": "survival_complete/tcga/outputs/by_cancer/THCA/predictions.csv.gz",
+      "sha256": "4a9c7eec8be79373dc3b4a8daf75688dd6a15c16424ed3b2f475898b2e277d8f"
+    },
+    {
+      "bytes": 33295,
+      "path": "survival_complete/tcga/outputs/by_cancer/THYM/fit_index.csv",
+      "sha256": "890779c370b9baac07073c324240ce4b87d92227244e380de3f46e2b64e7ee5b"
+    },
+    {
+      "bytes": 3088,
+      "path": "survival_complete/tcga/outputs/by_cancer/THYM/metrics.csv",
+      "sha256": "8fcc666b92026e3083c161ef6d5f6db3c64390eb170eaa2732858f60baf0e1a9"
+    },
+    {
+      "bytes": 21053,
+      "path": "survival_complete/tcga/outputs/by_cancer/THYM/predictions.csv.gz",
+      "sha256": "574ecdfd6b2ef17a9a690bbe3e801d187d43734392ecc7dee3eda237909c3685"
+    },
+    {
+      "bytes": 33521,
+      "path": "survival_complete/tcga/outputs/by_cancer/UCEC/fit_index.csv",
+      "sha256": "8de6ba31e5339e1854d9710f554d7bce55e063be060ca338e19e535b6dafb7f7"
+    },
+    {
+      "bytes": 3114,
+      "path": "survival_complete/tcga/outputs/by_cancer/UCEC/metrics.csv",
+      "sha256": "485f78db7cbf0eed76682a419094ac84dcbc994c943095bbe7befb4490b06add"
+    },
+    {
+      "bytes": 89266,
+      "path": "survival_complete/tcga/outputs/by_cancer/UCEC/predictions.csv.gz",
+      "sha256": "fe854cd8bf41df27676189f974e1f68ceba67f78bab99f90e08370b3cd9aedcf"
+    },
+    {
+      "bytes": 1573,
+      "path": "survival_complete/tcga/results/equal_cohort_means.csv",
+      "sha256": "847d130af7204b86ee3f7984c1a4470e51fa968101ac6bee1c23357328e9b06f"
+    },
+    {
+      "bytes": 859272,
+      "path": "survival_complete/tcga/results/fit_coverage.csv",
+      "sha256": "4f4f31d1c64e217a302d519fff7636d2824d1999cd911a262a7b9af0bccb7cc8"
+    },
+    {
+      "bytes": 70508,
+      "path": "survival_complete/tcga/results/metrics.csv",
+      "sha256": "92470c536398327ee6cee6f97400e94d87b83871e35c815b78610c0f87933506"
+    },
+    {
+      "bytes": 1587519,
+      "path": "survival_complete/tcga/results/predictions.csv.gz",
+      "sha256": "d3c2886e2ae4414fa4cc24ecfda3070b6636db1e3733e473dc202f264e2cb129"
+    },
+    {
+      "bytes": 198046,
+      "path": "survival_complete/tcga/results/tcga_cindex_by_fold.csv",
+      "sha256": "00a5e2dc4954b889f4fc9b58f6c0641a15eda2b843b97e43f41bec30c3c38f54"
+    },
+    {
+      "bytes": 225987,
+      "path": "survival_complete/tcga/results/tcga_fold_standardization.csv",
+      "sha256": "d66148e1614c4fbbf7b1eebb0d4310545358c201c665e9b10e27140fa82b8e2b"
+    }
+  ],
+  "schema": "m1000_current_survival_results_v2",
+  "status": "complete"
+}

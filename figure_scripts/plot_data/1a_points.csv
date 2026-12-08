@@ -1,0 +1,67 @@
+"cancer","model","setting","test_set","auc","x"
+"Colon","Coxnet",1,"Fold 1","0.54844276266459213",1
+"Colon","Coxnet",1,"Fold 2","0.59874273799471467",1
+"Colon","Coxnet",1,"Fold 3","0.61668297740151645",1
+"Colon","Coxnet",1,"Fold 4","0.52537031856646266",1
+"Colon","Coxnet",1,"Fold 5","0.58561916148548987",1
+"Colon","Coxnet",2,"GSE14333","0.47155077704504211",2
+"Colon","Coxnet",3,"GSE14333","0.55326310845145377",3
+"Colon","Coxnet",2,"GSE33113","0.50742896096248458",2
+"Colon","Coxnet",3,"GSE33113","0.42811285317290571",3
+"Colon","Coxnet",2,"GSE39582","0.55288880925605866",2
+"Colon","Coxnet",3,"GSE39582","0.52874740109925999",3
+"Colon","Coxnet",2,"SILU","0.54216467658192391",2
+"Colon","Coxnet",3,"SILU","0.60486353040411378",3
+"Soft tissue
+sarcoma","Coxnet",1,"Fold 1","0.61521002639305855",1
+"Soft tissue
+sarcoma","Coxnet",1,"Fold 2","0.58835985896906273",1
+"Soft tissue
+sarcoma","Coxnet",1,"Fold 3","0.72206968468645216",1
+"Soft tissue
+sarcoma","Coxnet",1,"Fold 4","0.65556819700069591",1
+"Soft tissue
+sarcoma","Coxnet",1,"Fold 5","0.72419082370430443",1
+"Soft tissue
+sarcoma","Coxnet",2,"GSE21050","0.55880214965584318",2
+"Soft tissue
+sarcoma","Coxnet",3,"GSE21050","0.55215382251843848",3
+"Soft tissue
+sarcoma","Coxnet",2,"GSE271517","0.54496006085964244",2
+"Soft tissue
+sarcoma","Coxnet",3,"GSE271517","0.57558006846709775",3
+"Soft tissue
+sarcoma","Coxnet",2,"GSE30929","0.52787053314709642",2
+"Soft tissue
+sarcoma","Coxnet",3,"GSE30929","0.55441649223594491",3
+"Soft tissue
+sarcoma","Coxnet",2,"GSE40018","0.63975934156378589",2
+"Soft tissue
+sarcoma","Coxnet",3,"GSE40018","0.59569536351165975",3
+"Soft tissue
+sarcoma","Coxnet",2,"GSE40021","0.75876550015263455",2
+"Soft tissue
+sarcoma","Coxnet",3,"GSE40021","0.70590453174561996",3
+"Soft tissue
+sarcoma","Coxnet",2,"GSE72545","0.35600371459391855",2
+"Soft tissue
+sarcoma","Coxnet",3,"GSE72545","0.54123110603480107",3
+"Melanoma","Coxnet",1,"Fold 1","0.54290795180850215",1
+"Melanoma","Coxnet",1,"Fold 2","0.62814797602070827",1
+"Melanoma","Coxnet",1,"Fold 3","0.47357067967408289",1
+"Melanoma","Coxnet",1,"Fold 4","0.43673649683980015",1
+"Melanoma","Coxnet",1,"Fold 5","0.44012614562780222",1
+"Melanoma","Coxnet",2,"liu_2019_pd1","0.56054755141735491",2
+"Melanoma","Coxnet",3,"liu_2019_pd1","0.55719778243685958",3
+"Melanoma","Coxnet",2,"farshidfar_2022_gse190113","0.50117054747605039",2
+"Melanoma","Coxnet",3,"farshidfar_2022_gse190113","0.50320319398679036",3
+"Melanoma","Coxnet",2,"jayawardana_2015_gse54467","0.5568283185125702",2
+"Melanoma","Coxnet",3,"jayawardana_2015_gse54467","0.567238722818178",3
+"Melanoma","Coxnet",2,"jonsson_2010_gse22153","0.45348837209302323",2
+"Melanoma","Coxnet",3,"jonsson_2010_gse22153","0.45348837209302323",3
+"Melanoma","Coxnet",2,"riaz_2017_gse91061","0.53858212193534394",2
+"Melanoma","Coxnet",3,"riaz_2017_gse91061","0.46067838287408691",3
+"Melanoma","Coxnet",2,"gide_2019_ici","0.3695445226764803",2
+"Melanoma","Coxnet",3,"gide_2019_ici","0.35757956788070899",3
+"Melanoma","Coxnet",2,"vanallen_2015_ctla4","0.5790764331210192",2
+"Melanoma","Coxnet",3,"vanallen_2015_ctla4","0.57528662420382171",3

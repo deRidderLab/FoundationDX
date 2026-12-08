@@ -1,0 +1,397 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://foundationdx.example/schemas/byod-config-v1.json",
+  "title": "FoundationDX BYOD configuration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "run_name",
+    "model",
+    "task",
+    "evaluation",
+    "input"
+  ],
+  "properties": {
+    "run_name": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+    },
+    "seed": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "model": {
+      "$ref": "#/$defs/model"
+    },
+    "task": {
+      "$ref": "#/$defs/task"
+    },
+    "evaluation": {
+      "$ref": "#/$defs/evaluation"
+    },
+    "input": {
+      "$ref": "#/$defs/input"
+    },
+    "external": {
+      "$ref": "#/$defs/external"
+    },
+    "deployment": {
+      "$ref": "#/$defs/deployment"
+    },
+    "optimization": {
+      "$ref": "#/$defs/optimization"
+    },
+    "tokens": {
+      "$ref": "#/$defs/tokens"
+    },
+    "output": {
+      "$ref": "#/$defs/output"
+    }
+  },
+  "$defs": {
+    "scalar": {
+      "type": [
+        "string",
+        "number",
+        "boolean"
+      ]
+    },
+    "model": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "enum": [
+            "m1000_128d_best_validation_step558000"
+          ]
+        },
+        "asset_root": {
+          "type": "string",
+          "minLength": 1
+        },
+        "registry_path": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "task": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "columns"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "binary",
+            "multiclass",
+            "regression",
+            "survival"
+          ]
+        },
+        "columns": {
+          "type": "object",
+          "additionalProperties": false,
+          "minProperties": 1,
+          "properties": {
+            "label": {
+              "type": "string",
+              "minLength": 1
+            },
+            "target": {
+              "type": "string",
+              "minLength": 1
+            },
+            "event": {
+              "type": "string",
+              "minLength": 1
+            },
+            "time": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "mappings": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "negative",
+            "positive"
+          ],
+          "properties": {
+            "negative": {
+              "$ref": "#/$defs/scalar"
+            },
+            "positive": {
+              "$ref": "#/$defs/scalar"
+            }
+          }
+        },
+        "class_order": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "$ref": "#/$defs/scalar"
+          }
+        }
+      }
+    },
+    "evaluation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "nested_cv",
+            "external_validation",
+            "predict_only"
+          ]
+        },
+        "outer_folds": {
+          "type": "integer",
+          "minimum": 2
+        },
+        "inner_folds": {
+          "type": "integer",
+          "minimum": 2
+        },
+        "group_column": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        }
+      }
+    },
+    "input": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "expression",
+        "sample_id_column",
+        "gene_id_type",
+        "scale"
+      ],
+      "properties": {
+        "expression": {
+          "type": "string",
+          "minLength": 1
+        },
+        "outcomes": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "sample_id_column": {
+          "type": "string",
+          "minLength": 1
+        },
+        "gene_id_type": {
+          "enum": [
+            "auto",
+            "symbol",
+            "ensembl"
+          ]
+        },
+        "scale": {
+          "enum": [
+            "tpm",
+            "log1p_tpm",
+            "log2_tpm_plus_1",
+            "log_expression"
+          ]
+        },
+        "warn_overlap_fraction": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "min_overlap_fraction": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "min_overlap_genes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "allow_low_overlap": {
+          "type": "boolean"
+        }
+      }
+    },
+    "external": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "expression",
+        "outcomes"
+      ],
+      "properties": {
+        "expression": {
+          "type": "string",
+          "minLength": 1
+        },
+        "outcomes": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sample_id_column": {
+          "type": "string",
+          "minLength": 1
+        },
+        "gene_id_type": {
+          "enum": [
+            "auto",
+            "symbol",
+            "ensembl"
+          ]
+        },
+        "scale": {
+          "enum": [
+            "tpm",
+            "log1p_tpm",
+            "log2_tpm_plus_1",
+            "log_expression"
+          ]
+        },
+        "warn_overlap_fraction": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "min_overlap_fraction": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "min_overlap_genes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "allow_low_overlap": {
+          "type": "boolean"
+        }
+      }
+    },
+    "deployment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bundle"
+      ],
+      "properties": {
+        "bundle": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "candidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rank",
+        "learning_rate",
+        "weight_decay",
+        "epochs"
+      ],
+      "properties": {
+        "rank": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "learning_rate": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "weight_decay": {
+          "type": "number",
+          "minimum": 0
+        },
+        "epochs": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "optimization": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "preset": {
+          "enum": [
+            "quick",
+            "default",
+            "thorough",
+            "custom"
+          ]
+        },
+        "custom_candidates": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/candidate"
+          }
+        },
+        "batch_size": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "device": {
+          "type": "string",
+          "pattern": "^(auto|cpu|cuda(:[0-9]+)?)$"
+        }
+      }
+    },
+    "tokens": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "enum": [
+            "temporary",
+            "keep",
+            "streaming"
+          ]
+        },
+        "dtype": {
+          "enum": [
+            "float16",
+            "float32"
+          ]
+        },
+        "batch_size": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "output": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "directory": {
+          "type": "string",
+          "minLength": 1
+        },
+        "overwrite": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

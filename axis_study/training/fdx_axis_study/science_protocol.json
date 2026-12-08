@@ -1,0 +1,356 @@
+{
+  "config": {
+    "arms": {
+      "B": {
+        "alignment": "centroid",
+        "context_genes": 1000,
+        "decoder": "mlp",
+        "disjoint": true,
+        "encoders": "shared",
+        "legacy": "F_small_anchored",
+        "loss": "combined",
+        "slots": 1,
+        "target_genes": 1000,
+        "target_views": 1
+      },
+      "D70": {
+        "alignment": "predictor",
+        "context_genes": 13443,
+        "decoder": "mlp",
+        "disjoint": false,
+        "encoders": "dual",
+        "loss": "combined",
+        "slots": 1,
+        "target_genes": 5762,
+        "target_views": 1
+      },
+      "D70-8": {
+        "alignment": "predictor",
+        "context_genes": 13443,
+        "decoder": "mlp",
+        "disjoint": false,
+        "encoders": "dual",
+        "loss": "combined",
+        "slots": 1,
+        "target_genes": 5762,
+        "target_views": 8
+      },
+      "J": {
+        "alignment": "centroid",
+        "context_genes": 1000,
+        "decoder": "mlp",
+        "disjoint": true,
+        "encoders": "shared",
+        "legacy": "E_small_projected",
+        "loss": "jepa",
+        "slots": 1,
+        "target_genes": 1000,
+        "target_views": 1
+      },
+      "M1000": {
+        "alignment": "centroid",
+        "context_genes": 1000,
+        "decoder": "mlp",
+        "disjoint": true,
+        "encoders": "shared",
+        "loss": "combined",
+        "slots": 1,
+        "target_genes": 1000,
+        "target_views": 8
+      },
+      "M250": {
+        "alignment": "centroid",
+        "context_genes": 250,
+        "decoder": "mlp",
+        "disjoint": true,
+        "encoders": "shared",
+        "loss": "combined",
+        "slots": 1,
+        "target_genes": 250,
+        "target_views": 8
+      },
+      "M70": {
+        "alignment": "centroid",
+        "context_genes": 13443,
+        "decoder": "mlp",
+        "disjoint": false,
+        "encoders": "shared",
+        "loss": "combined",
+        "slots": 1,
+        "target_genes": 5762,
+        "target_views": 8
+      },
+      "P70": {
+        "alignment": "predictor",
+        "context_genes": 13443,
+        "decoder": "mlp",
+        "disjoint": false,
+        "encoders": "shared",
+        "loss": "combined",
+        "slots": 1,
+        "target_genes": 5762,
+        "target_views": 1
+      },
+      "P70-8": {
+        "alignment": "predictor",
+        "context_genes": 13443,
+        "decoder": "mlp",
+        "disjoint": false,
+        "encoders": "shared",
+        "loss": "combined",
+        "slots": 1,
+        "target_genes": 5762,
+        "target_views": 8
+      },
+      "Q1": {
+        "alignment": "centroid",
+        "context_genes": 1000,
+        "decoder": "query",
+        "disjoint": true,
+        "encoders": "shared",
+        "loss": "combined",
+        "slots": 1,
+        "target_genes": 1000,
+        "target_views": 1
+      },
+      "R": {
+        "alignment": "centroid",
+        "context_genes": 1000,
+        "decoder": "mlp",
+        "disjoint": true,
+        "encoders": "shared",
+        "legacy": "recon_only_isab128",
+        "loss": "expression",
+        "slots": 1,
+        "target_genes": 1000,
+        "target_views": 1
+      },
+      "S250": {
+        "alignment": "centroid",
+        "context_genes": 250,
+        "decoder": "mlp",
+        "disjoint": true,
+        "encoders": "shared",
+        "loss": "combined",
+        "slots": 1,
+        "target_genes": 250,
+        "target_views": 1
+      },
+      "S70D": {
+        "alignment": "centroid",
+        "context_genes": 13443,
+        "decoder": "mlp",
+        "disjoint": true,
+        "encoders": "shared",
+        "loss": "combined",
+        "slots": 1,
+        "target_genes": 5762,
+        "target_views": 1
+      },
+      "S70O": {
+        "alignment": "centroid",
+        "context_genes": 13443,
+        "decoder": "mlp",
+        "disjoint": false,
+        "encoders": "shared",
+        "loss": "combined",
+        "slots": 1,
+        "target_genes": 5762,
+        "target_views": 1
+      }
+    },
+    "checkpoint_steps": [
+      0,
+      1800,
+      3600,
+      7200,
+      18000,
+      36000
+    ],
+    "contrasts": [
+      [
+        "loss",
+        "B",
+        "R"
+      ],
+      [
+        "loss",
+        "B",
+        "J"
+      ],
+      [
+        "view_size",
+        "B",
+        "S250"
+      ],
+      [
+        "view_geometry",
+        "B",
+        "S70D"
+      ],
+      [
+        "overlap",
+        "S70D",
+        "S70O"
+      ],
+      [
+        "target_count",
+        "B",
+        "M1000"
+      ],
+      [
+        "target_count",
+        "S250",
+        "M250"
+      ],
+      [
+        "target_count",
+        "S70O",
+        "M70"
+      ],
+      [
+        "target_count",
+        "P70",
+        "P70-8"
+      ],
+      [
+        "target_count",
+        "D70",
+        "D70-8"
+      ],
+      [
+        "encoder_count",
+        "P70",
+        "D70"
+      ],
+      [
+        "encoder_count",
+        "P70-8",
+        "D70-8"
+      ],
+      [
+        "alignment_recipe",
+        "S70O",
+        "P70"
+      ],
+      [
+        "alignment_recipe",
+        "M70",
+        "P70-8"
+      ],
+      [
+        "decoder",
+        "B",
+        "Q1"
+      ]
+    ],
+    "loss": {
+      "auxiliary_weight": 1.0,
+      "pooled_weight": 0.95,
+      "sigreg_n_points": 17,
+      "sigreg_num_slices": 256,
+      "sigreg_t_max": 3.0,
+      "sigreg_weight": 0.05
+    },
+    "model_config": {
+      "architecture": "shared_encoder",
+      "d_model": 64,
+      "dropout": 0.1,
+      "n_genes": 19205,
+      "n_heads": 4,
+      "n_inducing": 128,
+      "n_layers": 4
+    },
+    "name": "fdx_axis_study_2026_10_12_v1",
+    "probe": {
+      "bootstrap_resamples": 2000,
+      "bootstrap_seed": 20261013,
+      "cohort_seed": 20261012,
+      "duplicate_expression_patients": "first_source_row",
+      "kegg_source": "enrichr_libraries/KEGG_2021_Human.gmt",
+      "kernel_chunk": 8192,
+      "neighbor_k": 20,
+      "norm_threshold": 1e-12,
+      "pathway_candidate_background": "valid_genes_annotated_in_this_eligible_collection",
+      "pathway_collections": [
+        "Reactome",
+        "KEGG"
+      ],
+      "pathway_max_genes": 512,
+      "pathway_min_genes": 32,
+      "pathway_support_interpretation": "descriptive_above_expectation_not_statistical_significance_or_activation",
+      "pathway_support_rule": "patient_pathway_mean_hits_strictly_greater_than_analytic_expected_hits",
+      "patients_per_cancer": 32,
+      "primary_cohort": "balanced_pan_cancer",
+      "query_block": 256,
+      "reference_profiles": 1024,
+      "supplementary_cohort": "full_coad_cms"
+    },
+    "resources": {
+      "account": "uusei16665",
+      "contingency_sbu": 15000,
+      "cpus": 4,
+      "gpu_sbu_per_hour": 128,
+      "max_concurrent_gpus": 4,
+      "max_job_minutes": 240,
+      "memory_gib": 64,
+      "new_work_cap_sbu": 25000,
+      "original_run_reserve_sbu": 120000,
+      "partition": "gpu_a100",
+      "pilot_minutes": 30,
+      "storage_cap_gib": 20,
+      "timing_margin": 0.5
+    },
+    "seed": 0,
+    "training": {
+      "activation_checkpointing": true,
+      "batch_size": 32,
+      "grad_clip_norm": 1.0,
+      "lr": 0.0001,
+      "precision": "float32",
+      "weight_decay": 0.0001
+    }
+  },
+  "created_at": 1791817054.397411,
+  "files": {
+    "enrichr_libraries/KEGG_2021_Human.gmt": "f7741af8a3ed01705c0a95d0c746e83a7f218058b70cf6d22e774b832598f77a",
+    "fdx_1000epoch_lr1e-4/vendor/model.py": "d15b34d948919ed39553bdf3b36ddf4573b2e765861e0a91c9a65570bf75bbd7",
+    "fdx_1000epoch_lr1e-4/vendor/train_core.py": "258df0ebf074971d688dbce3aa4805b437cfafdf3011106c7e6ea605adcf984c",
+    "fdx_attention_study/backbones.py": "94eb0d0de30755f26a106ccfa0dafb588e8f2564adf545641c18f88132d619fb",
+    "fdx_attention_study/biology/prepared/programs.json": "e46bd4e6a54e38e50e459135d335f8653fa4ce0b0f0a73331628928259f5dce8",
+    "fdx_attention_study/biology/prepared/programs.npz": "db35cc3a046e33be0290fadca725d7a493f44cde03228796766b859a339d81cb",
+    "fdx_attention_study/common.py": "b5c2a7612b2bf26fd611c3bf6d470ba032a792daf8c14357adb8eedf803f5db1",
+    "fdx_attention_study/config.json": "695cbfe257445f174a4462b8ed002354f78246067f5e64fda09cfc9cb841106b",
+    "fdx_attention_study/engine.py": "d3adc0abaef38823412df5372d09768bdcfd36c64a53ac3a0166febfbaa21cac",
+    "fdx_attention_study/model.py": "82a8dde35a4402d012078c81a54a5b8962b1cc82d6776f8a760f4bb3accb7020",
+    "fdx_attention_study/pooling/model.py": "7fa5e02fe011dd5f03a4faf70c65acfde8d1de19c3b0dcac881068b59348f312",
+    "fdx_axis_study/config.json": "13b39d82ca389716a54dbbf5081ba4ecfad8cb74312329edfbc158629fd11f5f",
+    "fdx_axis_study/docs/gene_token_cosine_inhibitory_regulation.md": "97a2bdeeae141d50356468c3ca8c5e818b1b6a0af8bebab7380d242cc34e922e",
+    "fdx_axis_study/docs/probe_01_pathway_neighbors.md": "27b01d9fc659da5a9c9e6fd6402c0a9e4b5a67bcc41253e81c082351384ab5c9",
+    "fdx_axis_study/docs/probe_02_coad_distances.md": "8b59734c3d35f1935331e9c6758209909dbe881b8112653220b9af41929ced48",
+    "fdx_axis_study/masks.py": "27b157431e140e730df36e6314ec7defca65cbc507906c9541654097ef1d1113",
+    "fdx_axis_study/math.py": "d688fca363e73c4f691139fd0e1a6a504b72f9e7ddba4533c6cca834738a1b4c",
+    "fdx_axis_study/models.py": "45b72c294f446e90e9101b3a7b15046d783446ff606e2246f07a9943515f8b33",
+    "fdx_axis_study/pathways.py": "b81dae4c477a1d3730fe48c3fe9a4e78f5d3170b716dea3a947ee083268e9481",
+    "fdx_axis_study/prepare.py": "ab3ee94567b2a6d9fed1e3b799fe254ab427cf7bf5366925be18d23c5d23e4da",
+    "fdx_axis_study/prepared/receipt.json": "7154a906a782498d759c4a4b715d14bae25df0365bc7fd2727891b0f9273711f",
+    "fdx_axis_study/probes.py": "6bbb6b0174d712e8343618f1c2801c88a09e6054a8da329b2881206ac3dc508d",
+    "fdx_axis_study/train.py": "0ee0309688444f3ae0cf256db3e4c7fe1592f87f24d32c90c2f3e21839d3da4f",
+    "fdx_pretraining_study/common.py": "0626d53bcc41fbf6863ba37e927987f74734e305736c2d1c144d3d4c20beae43",
+    "fdx_pretraining_study/config.json": "c2e64a3087e04c266997f3a176698a7bd9c58e55d1da657c086bc3325c141d5f",
+    "fdx_pretraining_study/data.py": "ee588e26efaa632361635cbd4f946475891e51103a3136e4999cf30869a60cb5",
+    "fdx_pretraining_study/engine.py": "cd991c82a03e4779847f47567b64011dc4a19b04cd77c5bef786c44634036ab2",
+    "fdx_pretraining_study/masks.py": "29d1c2c476991fcea856fae882406f66b2b0d7913006fefc4210642aa932e01d",
+    "fdx_pretraining_study/model.py": "f5cfc330a59586b63583181d703d6c1c2658aa3a576e0461d760f41518c51d96",
+    "fdx_pretraining_study/prepared/data.json": "def3ea42219a36c2a061d1ec6bce027f095c7497547f7c2e490d3e8825cff77d",
+    "fdx_pretraining_study/prepared/gene_names.txt": "defe010530131b1184a4ecc23386a2e222ac5f35abe90ca2371399ae63dc9b9a",
+    "fdx_pretraining_study/prepared/preprocessing.json": "1915ae54b6e83d700836a521e06eedf1f8d867a49ef191b78760ff25f12cbb03",
+    "fdx_pretraining_study/prepared/train_val_split.json": "b6a190b2f69fd49efb14326486fab04e61e3fe60b985132ed6db173f1e833096",
+    "fdx_probes/common.py": "447282639d3b37c7f6ee474079d2d561efadd43a936aa49103c4f1f8107efe33",
+    "fdx_tcga_probes/TCGA.annot.xlsx": "6d455d10ca931960219371b94295caf9fcb2b90a9466d6c0056101976326b7de",
+    "fdx_tcga_probes/prepared/data_quality.json": "1e80e5daa342fdefb034255b343711423d760c70a188db3288159334cbfd6e66",
+    "fdx_tcga_probes/registry.json": "43746a987d3b024bf77ca7021642198c07d60617d44d139c9e5500919f2dd849",
+    "fdx_tcga_probes/workbook.py": "5feff79ecc33d0f47e1a2ef378c52845fb00202b31483837595eaf68601a2275"
+  },
+  "schema": "fdx_axis_scientific_protocol_v5"
+}

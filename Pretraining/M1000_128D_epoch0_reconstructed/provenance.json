@@ -1,0 +1,41 @@
+{
+  "changed_tensors_vs_72k": 126,
+  "checkpoint": {
+    "bytes": 17831932,
+    "path": "Pretraining/M1000_128D_epoch0_reconstructed/checkpoint.pt",
+    "sha256": "bc89c87063fd9a54bab50516f898bdad0f9d7fcbb9e0bed1d603e18c099ac390"
+  },
+  "configuration": {
+    "bytes": 1040,
+    "path": "Pretraining/M1000_128D_step_072000/config.json",
+    "sha256": "76319b52a2462afc8f2e2fad68ec720c25430da0057390ec140197d83967cef3"
+  },
+  "description": "M1000 untrained, seed 0, reconstructed from pretraining initialization",
+  "initialization": "setup(0); AxisSSL(model_config, arm_config, loss, activation_checkpointing=True)",
+  "model_code": {
+    "__init__.py": "f87406a70132b7a031588959a0d6b95486b28b2e2c285448630dc9b82eb7e87f",
+    "backbone.py": "2a3c36bfe42e910cd60c085c2895c27fc7f5420e7bc0b0a29678f44de15541e3",
+    "model.py": "5be1363fbeaceb749e53612d6d3e860eed7c12a745832b0e3b7f903166379f09",
+    "native.py": "d15b34d948919ed39553bdf3b36ddf4573b2e765861e0a91c9a65570bf75bbd7",
+    "objectives.py": "5ffafda3bb00768012ff158a85ed22372001ab760d54b78c8b74321fa956880e"
+  },
+  "native_normalization_shared_with_trained": true,
+  "numpy": "2.3.5",
+  "optimizer_steps": 0,
+  "original_axis_models": {
+    "bytes": 5220,
+    "path": "survival/provenance/source_code/m1000_original_axis_models.py",
+    "sha256": "45b72c294f446e90e9101b3a7b15046d783446ff606e2246f07a9943515f8b33"
+  },
+  "pretraining_script": {
+    "bytes": 10951,
+    "path": "survival/provenance/source_code/m1000_train.py",
+    "sha256": "8ff0704a23f1d186f635608601e81d0584d5c406bb6be8f8993bdc11f20ff36d"
+  },
+  "repeat_initialization_exact": true,
+  "seed": 0,
+  "status": "complete",
+  "step": 0,
+  "torch": "2.6.0",
+  "trained_weights_loaded_into_untrained_model": false
+}

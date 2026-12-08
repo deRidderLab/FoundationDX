@@ -1,0 +1,50 @@
+{
+  "run_name": "example_binary_best_validation_step558000_quickstart",
+  "seed": 0,
+  "model": {
+    "name": "m1000_128d_best_validation_step558000",
+    "asset_root": "assets",
+    "registry_path": "assets/model_registry.json"
+  },
+  "task": {
+    "type": "binary",
+    "columns": {
+      "label": "response"
+    },
+    "mappings": {
+      "positive": "responder",
+      "negative": "nonresponder"
+    }
+  },
+  "evaluation": {
+    "mode": "nested_cv",
+    "outer_folds": 5,
+    "inner_folds": 3,
+    "group_column": null
+  },
+  "input": {
+    "expression": "examples/expression.csv",
+    "outcomes": "examples/outcomes.csv",
+    "sample_id_column": "sample_id",
+    "gene_id_type": "auto",
+    "scale": "log1p_tpm",
+    "warn_overlap_fraction": 0.8,
+    "min_overlap_fraction": 0.2,
+    "min_overlap_genes": 1000,
+    "allow_low_overlap": true
+  },
+  "optimization": {
+    "preset": "quick",
+    "batch_size": 4,
+    "device": "auto"
+  },
+  "tokens": {
+    "mode": "temporary",
+    "dtype": "float16",
+    "batch_size": 1
+  },
+  "output": {
+    "directory": "outputs",
+    "overwrite": false
+  }
+}

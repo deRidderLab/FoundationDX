@@ -1,0 +1,106 @@
+{
+  "default_model": "m1000_128d_best_validation_step558000",
+  "description": "M1000 128D selected at epoch 775 by pretraining validation loss.",
+  "models": {
+    "m1000_128d_best_validation_step558000": {
+      "architecture": "m1000_axis_ssl",
+      "encoder_branch": "backbone.global_encoder",
+      "expected_gene_count": 19205,
+      "token_dimension": 128,
+      "gene_id_type": "symbol",
+      "preprocessing_kind": "m1000_native_frozen",
+      "n_heads": 4,
+      "architecture_details": {
+        "checkpoint_architecture": "shared_encoder",
+        "n_heads": 4,
+        "n_inducing": 128,
+        "n_layers": 4,
+        "dropout": 0.1,
+        "pma_slots": 1
+      },
+      "provenance": {
+        "dataset": "ARCHS4 cancer bulk RNA-seq",
+        "model_id": "M1000_128d",
+        "checkpoint_step": 558000,
+        "seed": 0,
+        "source_bundle": "M1000_128D_best_validation_step_558000_portable.zip",
+        "source_checkpoint_sha256": "f1e19b1d8f370343186b563572a7528266ce35d62bef164842e9242d001451a8",
+        "export_format": "m1000_portable_export_v1",
+        "checkpoint_selection": "minimum full-validation combined loss; earlier checkpoint wins exact ties",
+        "source_archive_sha256": "eb85abf0d7300676c8557b40e9bb85876ae378a919ef95964ce6533c0b70e768",
+        "epoch": 775,
+        "selection": {
+          "criterion": "minimum full-validation combined loss; earlier checkpoint wins exact ties",
+          "metric": "full-validation combined loss",
+          "direction": "min",
+          "step": 558000,
+          "epoch": 775.0,
+          "validation_loss": 0.5328174277390069,
+          "selected_through_step": 576000,
+          "validation_samples": 2563,
+          "history": "metadata/validation_history.csv",
+          "history_sha256": "5a2462a88e09a482690d81bb8ffaa18adfebb1ed20238487650fb51bda830f5f",
+          "checkpoint_sha256": "f1e19b1d8f370343186b563572a7528266ce35d62bef164842e9242d001451a8",
+          "source_protocol_signature": "2a48796783a9627d590a5d32077928b1aab63175654ee15a6bf531cb52854cbf"
+        }
+      },
+      "checkpoint": "models/m1000_128d_best_validation_step558000/checkpoints/M1000_128D_step_558000.pt",
+      "checkpoint_sha256": "70fe0a12c3411c62a5fdd02b771684cb85ab78bb45ff41e42200f4ae3c77674a",
+      "checkpoint_size_bytes": 17814036,
+      "gene_order": "models/m1000_128d_best_validation_step558000/metadata/gene_names.txt",
+      "gene_order_sha256": "defe010530131b1184a4ecc23386a2e222ac5f35abe90ca2371399ae63dc9b9a",
+      "gene_order_size_bytes": 123780,
+      "model_py": "models/m1000_128d_best_validation_step558000/m1000/model.py",
+      "model_py_sha256": "5be1363fbeaceb749e53612d6d3e860eed7c12a745832b0e3b7f903166379f09",
+      "model_py_size_bytes": 4446,
+      "model_config": "models/m1000_128d_best_validation_step558000/config.json",
+      "model_config_sha256": "76319b52a2462afc8f2e2fad68ec720c25430da0057390ec140197d83967cef3",
+      "model_config_size_bytes": 1040,
+      "preprocessing": "models/m1000_128d_best_validation_step558000/metadata/preprocessing.json",
+      "preprocessing_sha256": "1915ae54b6e83d700836a521e06eedf1f8d867a49ef191b78760ff25f12cbb03",
+      "preprocessing_size_bytes": 993100,
+      "export_manifest": "models/m1000_128d_best_validation_step558000/EXPORT_MANIFEST.json",
+      "export_manifest_sha256": "b7b82412c411ce8d62f79dff63c11ed0d52c71aa1008dbf011aa8550cdff0f1a",
+      "export_manifest_size_bytes": 2011,
+      "reference": "models/m1000_128d_best_validation_step558000/reference/synthetic_check.npz",
+      "reference_sha256": "3419ef61c53264b6e32de5e7c9529022dfbe6b6e8d938dcb652d5bf71b36d810",
+      "reference_size_bytes": 299977,
+      "source_files": [
+        {
+          "path": "models/m1000_128d_best_validation_step558000/m1000/__init__.py",
+          "sha256": "f87406a70132b7a031588959a0d6b95486b28b2e2c285448630dc9b82eb7e87f",
+          "size_bytes": 52
+        },
+        {
+          "path": "models/m1000_128d_best_validation_step558000/m1000/backbone.py",
+          "sha256": "2a3c36bfe42e910cd60c085c2895c27fc7f5420e7bc0b0a29678f44de15541e3",
+          "size_bytes": 6047
+        },
+        {
+          "path": "models/m1000_128d_best_validation_step558000/m1000/model.py",
+          "sha256": "5be1363fbeaceb749e53612d6d3e860eed7c12a745832b0e3b7f903166379f09",
+          "size_bytes": 4446
+        },
+        {
+          "path": "models/m1000_128d_best_validation_step558000/m1000/native.py",
+          "sha256": "d15b34d948919ed39553bdf3b36ddf4573b2e765861e0a91c9a65570bf75bbd7",
+          "size_bytes": 8149
+        },
+        {
+          "path": "models/m1000_128d_best_validation_step558000/m1000/objectives.py",
+          "sha256": "5ffafda3bb00768012ff158a85ed22372001ab760d54b78c8b74321fa956880e",
+          "size_bytes": 2855
+        }
+      ],
+      "checkpoint_step": 558000,
+      "display_name": "M1000 128D \u2014 Best pretraining validation loss (step 558,000)",
+      "selection_metadata": "models/m1000_128d_best_validation_step558000/metadata/selection.json",
+      "selection_metadata_sha256": "2e4f960c75fe3b2c2fc4980c53103e3383cfb34e1c889f16cd88fa7e3988b473",
+      "selection_metadata_size_bytes": 630,
+      "validation_history": "models/m1000_128d_best_validation_step558000/metadata/validation_history.csv",
+      "validation_history_sha256": "5a2462a88e09a482690d81bb8ffaa18adfebb1ed20238487650fb51bda830f5f",
+      "validation_history_size_bytes": 103818
+    }
+  },
+  "schema_version": 1
+}

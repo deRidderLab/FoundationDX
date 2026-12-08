@@ -1,0 +1,67 @@
+"cancer","model","setting","test_set","source_model","correction","endpoint","time_unit","n_patients","n_events","horizon","cases","controls","auc","status"
+"Colon","BulkRNABERT",1,"Fold 1","bulkrnabert_mlp_cox","none","PFS","days",91,28,"1207.5",24,18,"0.50755362257077752","ok"
+"Colon","BulkRNABERT",1,"Fold 2","bulkrnabert_mlp_cox","none","PFS","days",91,30,"1064",26,18,"0.59189977211942324","ok"
+"Colon","BulkRNABERT",1,"Fold 3","bulkrnabert_mlp_cox","none","PFS","days",91,42,"1035.5",36,18,"0.53677625460469391","ok"
+"Colon","BulkRNABERT",1,"Fold 4","bulkrnabert_mlp_cox","none","PFS","days",91,23,"1064.5",20,18,"0.64486165431845077","ok"
+"Colon","BulkRNABERT",1,"Fold 5","bulkrnabert_mlp_cox","none","PFS","days",91,27,"1047",24,18,"0.75371572195569558","ok"
+"Colon","BulkRNABERT",2,"GSE14333","bulkrnabert_mlp_cox","none","recurrence_or_progression_free_survival","months",226,50,"65.240001500000005",46,45,"0.5192419623710598","ok"
+"Colon","BulkRNABERT",3,"GSE14333","bulkrnabert_mlp_cox","combat_transductive","recurrence_or_progression_free_survival","months",226,50,"65.240001500000005",46,45,"0.54094625574426713","ok"
+"Colon","BulkRNABERT",2,"GSE33113","bulkrnabert_mlp_cox","none","recurrence_or_progression_free_survival","months",88,17,"35.971252499999999",17,49,"0.49247776203982868","ok"
+"Colon","BulkRNABERT",3,"GSE33113","bulkrnabert_mlp_cox","combat_transductive","recurrence_or_progression_free_survival","months",88,17,"35.971252499999999",17,49,"0.67558510662474636","ok"
+"Colon","BulkRNABERT",2,"GSE39582","bulkrnabert_mlp_cox","none","recurrence_or_progression_free_survival","months",536,147,"85.5",145,107,"0.45203605745006498","ok"
+"Colon","BulkRNABERT",3,"GSE39582","bulkrnabert_mlp_cox","combat_transductive","recurrence_or_progression_free_survival","months",536,147,"85.5",145,107,"0.58516335512910411","ok"
+"Colon","BulkRNABERT",2,"SILU","bulkrnabert_mlp_cox","none","recurrence_or_progression_free_survival","months",348,109,"100.22",108,69,"0.46651890157329512","ok"
+"Colon","BulkRNABERT",3,"SILU","bulkrnabert_mlp_cox","combat_transductive","recurrence_or_progression_free_survival","months",348,109,"100.22",108,69,"0.53241464097163305","ok"
+"Soft tissue
+sarcoma","BulkRNABERT",1,"Fold 1","bulkrnabert_mlp_cox","none","PFS","days",52,37,"1150",35,10,"0.64752977395869438","ok"
+"Soft tissue
+sarcoma","BulkRNABERT",1,"Fold 2","bulkrnabert_mlp_cox","none","PFS","days",52,24,"1721",20,10,"0.74747868397309547","ok"
+"Soft tissue
+sarcoma","BulkRNABERT",1,"Fold 3","bulkrnabert_mlp_cox","none","PFS","days",52,34,"1142.5",31,10,"0.67965605862592471","ok"
+"Soft tissue
+sarcoma","BulkRNABERT",1,"Fold 4","bulkrnabert_mlp_cox","none","PFS","days",52,25,"1241",21,10,"0.65326534386137236","ok"
+"Soft tissue
+sarcoma","BulkRNABERT",1,"Fold 5","bulkrnabert_mlp_cox","none","PFS","days",51,33,"1209",32,10,"0.76523075883505653","ok"
+"Soft tissue
+sarcoma","BulkRNABERT",2,"GSE21050","bulkrnabert_mlp_cox","none","native_sts_survival","months",289,101,"84.659999999999997",93,58,"0.5275474369330736","ok"
+"Soft tissue
+sarcoma","BulkRNABERT",3,"GSE21050","bulkrnabert_mlp_cox","combat_transductive","native_sts_survival","months",289,101,"84.659999999999997",93,58,"0.56966676199628585","ok"
+"Soft tissue
+sarcoma","BulkRNABERT",2,"GSE271517","bulkrnabert_mlp_cox","none","native_sts_survival","months",44,17,"178.02053388090349",16,10,"0.47331685051350325","ok"
+"Soft tissue
+sarcoma","BulkRNABERT",3,"GSE271517","bulkrnabert_mlp_cox","combat_transductive","native_sts_survival","months",44,17,"178.02053388090349",16,10,"0.67978318752377331","ok"
+"Soft tissue
+sarcoma","BulkRNABERT",2,"GSE30929","bulkrnabert_mlp_cox","none","native_sts_survival","months",140,49,"58.43",47,28,"0.50854233057379694","ok"
+"Soft tissue
+sarcoma","BulkRNABERT",3,"GSE30929","bulkrnabert_mlp_cox","combat_transductive","native_sts_survival","months",140,49,"58.43",47,28,"0.34914775954368776","ok"
+"Soft tissue
+sarcoma","BulkRNABERT",2,"GSE40018","bulkrnabert_mlp_cox","none","native_sts_survival","months",34,17,"64.266000000000005",16,10,"0.56131445816186543","ok"
+"Soft tissue
+sarcoma","BulkRNABERT",3,"GSE40018","bulkrnabert_mlp_cox","combat_transductive","native_sts_survival","months",34,17,"64.266000000000005",16,10,"0.59402655692729756","ok"
+"Soft tissue
+sarcoma","BulkRNABERT",2,"GSE40021","bulkrnabert_mlp_cox","none","native_sts_survival","months",53,23,"67.829999999999998",22,10,"0.39287408343480895","ok"
+"Soft tissue
+sarcoma","BulkRNABERT",3,"GSE40021","bulkrnabert_mlp_cox","combat_transductive","native_sts_survival","months",53,23,"67.829999999999998",22,10,"0.544240511052693","ok"
+"Soft tissue
+sarcoma","BulkRNABERT",2,"GSE72545","bulkrnabert_mlp_cox","none","native_sts_survival","months",64,22,"57.494866529774129",22,12,"0.74492745525064707","ok"
+"Soft tissue
+sarcoma","BulkRNABERT",3,"GSE72545","bulkrnabert_mlp_cox","combat_transductive","native_sts_survival","months",64,22,"57.494866529774129",22,12,"0.38676525478619617","ok"
+"Melanoma","BulkRNABERT",1,"Fold 1","bulkrnabert_mlp_cox","none","PFS","days",91,67,"1586.5",55,18,"0.49099613733429287","ok"
+"Melanoma","BulkRNABERT",1,"Fold 2","bulkrnabert_mlp_cox","none","PFS","days",91,59,"2073.5",48,18,"0.59374635062825054","ok"
+"Melanoma","BulkRNABERT",1,"Fold 3","bulkrnabert_mlp_cox","none","PFS","days",91,73,"1530",58,18,"0.66064584404206561","ok"
+"Melanoma","BulkRNABERT",1,"Fold 4","bulkrnabert_mlp_cox","none","PFS","days",91,63,"2396",52,18,"0.54490471772064897","ok"
+"Melanoma","BulkRNABERT",1,"Fold 5","bulkrnabert_mlp_cox","none","PFS","days",90,60,"1723",48,18,"0.50378162834174012","ok"
+"Melanoma","BulkRNABERT",2,"liu_2019_pd1","bulkrnabert_mlp_cox","none","OS","months",120,61,"30.275154004106774",57,24,"0.60268764086694404","ok"
+"Melanoma","BulkRNABERT",3,"liu_2019_pd1","bulkrnabert_mlp_cox","combat_transductive","OS","months",120,61,"30.275154004106774",57,24,"0.5434771440575441","ok"
+"Melanoma","BulkRNABERT",2,"farshidfar_2022_gse190113","bulkrnabert_mlp_cox","none","OS","months",101,49,"43.413600000000002",41,20,"0.5734558357798889","ok"
+"Melanoma","BulkRNABERT",3,"farshidfar_2022_gse190113","bulkrnabert_mlp_cox","combat_transductive","OS","months",101,49,"43.413600000000002",41,20,"0.69420640692686786","ok"
+"Melanoma","BulkRNABERT",2,"jayawardana_2015_gse54467","bulkrnabert_mlp_cox","none","OS","months",79,48,"97.265000000000001",47,15,"0.65027705131158975","ok"
+"Melanoma","BulkRNABERT",3,"jayawardana_2015_gse54467","bulkrnabert_mlp_cox","combat_transductive","OS","months",79,48,"97.265000000000001",47,15,"0.44943159512927061","ok"
+"Melanoma","BulkRNABERT",2,"jonsson_2010_gse22153","bulkrnabert_mlp_cox","none","OS","months",53,46,"23.523613959999999",43,10,"0.66046511627906979","ok"
+"Melanoma","BulkRNABERT",3,"jonsson_2010_gse22153","bulkrnabert_mlp_cox","combat_transductive","OS","months",53,46,"23.523613959999999",43,10,"0.43023255813953487","ok"
+"Melanoma","BulkRNABERT",2,"riaz_2017_gse91061","bulkrnabert_mlp_cox","none","OS","months",51,34,"30.509563960000001",34,10,"0.55887755840023146","ok"
+"Melanoma","BulkRNABERT",3,"riaz_2017_gse91061","bulkrnabert_mlp_cox","combat_transductive","OS","months",51,34,"30.509563960000001",34,10,"0.4247956895928256","ok"
+"Melanoma","BulkRNABERT",2,"gide_2019_ici","bulkrnabert_mlp_cox","none","OS","months",73,29,"33.834999999999994",28,14,"0.53562935432392789","ok"
+"Melanoma","BulkRNABERT",3,"gide_2019_ici","bulkrnabert_mlp_cox","combat_transductive","OS","months",73,29,"33.834999999999994",28,14,"0.39158161362134164","ok"
+"Melanoma","BulkRNABERT",2,"vanallen_2015_ctla4","bulkrnabert_mlp_cox","none","OS","months",40,27,"33.233333334999998",26,10,"0.55407643312101917","ok"
+"Melanoma","BulkRNABERT",3,"vanallen_2015_ctla4","bulkrnabert_mlp_cox","combat_transductive","OS","months",40,27,"33.233333334999998",26,10,"0.495891719745223","ok"

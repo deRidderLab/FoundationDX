@@ -1,0 +1,13 @@
+"cancer","model","setting","auc","n_test_sets"
+"Colon","M1000 bilinear",1,"0.58762086700071703",5
+"Soft tissue
+sarcoma","M1000 bilinear",1,"0.65940761804808423",5
+"Melanoma","M1000 bilinear",1,"0.6072415993755399",5
+"Colon","M1000 bilinear",2,"0.6272684132193127",4
+"Soft tissue
+sarcoma","M1000 bilinear",2,"0.65406835953698639",6
+"Melanoma","M1000 bilinear",2,"0.59842919032619668",7
+"Colon","M1000 bilinear",3,"0.66602832501801756",4
+"Soft tissue
+sarcoma","M1000 bilinear",3,"0.66760279288362989",6
+"Melanoma","M1000 bilinear",3,"0.62444715785413563",7

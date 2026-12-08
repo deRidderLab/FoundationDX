@@ -1,0 +1,33 @@
+{
+  "files": {
+    "checkpoints/M1000_128D_step_558000.pt": "70fe0a12c3411c62a5fdd02b771684cb85ab78bb45ff41e42200f4ae3c77674a",
+    "config.json": "76319b52a2462afc8f2e2fad68ec720c25430da0057390ec140197d83967cef3",
+    "m1000/__init__.py": "f87406a70132b7a031588959a0d6b95486b28b2e2c285448630dc9b82eb7e87f",
+    "m1000/backbone.py": "2a3c36bfe42e910cd60c085c2895c27fc7f5420e7bc0b0a29678f44de15541e3",
+    "m1000/model.py": "5be1363fbeaceb749e53612d6d3e860eed7c12a745832b0e3b7f903166379f09",
+    "m1000/native.py": "d15b34d948919ed39553bdf3b36ddf4573b2e765861e0a91c9a65570bf75bbd7",
+    "m1000/objectives.py": "5ffafda3bb00768012ff158a85ed22372001ab760d54b78c8b74321fa956880e",
+    "metadata/gene_names.txt": "defe010530131b1184a4ecc23386a2e222ac5f35abe90ca2371399ae63dc9b9a",
+    "metadata/preprocessing.json": "1915ae54b6e83d700836a521e06eedf1f8d867a49ef191b78760ff25f12cbb03",
+    "metadata/selection.json": "2e4f960c75fe3b2c2fc4980c53103e3383cfb34e1c889f16cd88fa7e3988b473",
+    "metadata/validation_history.csv": "5a2462a88e09a482690d81bb8ffaa18adfebb1ed20238487650fb51bda830f5f",
+    "reference/synthetic_check.npz": "3419ef61c53264b6e32de5e7c9529022dfbe6b6e8d938dcb652d5bf71b36d810"
+  },
+  "model_id": "M1000_128d",
+  "selection": {
+    "checkpoint_sha256": "f1e19b1d8f370343186b563572a7528266ce35d62bef164842e9242d001451a8",
+    "criterion": "minimum full-validation combined loss; earlier checkpoint wins exact ties",
+    "direction": "min",
+    "epoch": 775.0,
+    "history": "metadata/validation_history.csv",
+    "history_sha256": "5a2462a88e09a482690d81bb8ffaa18adfebb1ed20238487650fb51bda830f5f",
+    "metric": "full-validation combined loss",
+    "selected_through_step": 576000,
+    "source_protocol_signature": "2a48796783a9627d590a5d32077928b1aab63175654ee15a6bf531cb52854cbf",
+    "step": 558000,
+    "validation_loss": 0.5328174277390069,
+    "validation_samples": 2563
+  },
+  "source_checkpoint_sha256": "f1e19b1d8f370343186b563572a7528266ce35d62bef164842e9242d001451a8",
+  "step": 558000
+}

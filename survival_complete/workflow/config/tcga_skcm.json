@@ -1,0 +1,30 @@
+{
+  "pfs": {
+    "path": "Datasets/PFS_TCGA/pfs_SKCM.csv",
+    "bytes": 11922,
+    "sha256": "1051085e6b872f2ee72a2f6f8be54bbe82cbdbf593880321fc4c7b1987c49dda"
+  },
+  "sources": {
+    "primary": {
+      "path": "Datasets/PFS_TCGA/skcm_source_expression/tpm_tumor_new_SKCM_transposed.csv",
+      "bytes": 69814650,
+      "sha256": "d37d9f924e10299f17a4176c1c1ceda5162be4f1374bb682bc0949b6d26c19d9"
+    },
+    "metastatic": {
+      "path": "Datasets/PFS_TCGA/skcm_source_expression/tpm_metastatic_new_SKCM_transposed.csv",
+      "bytes": 249246861,
+      "sha256": "9b4687cac84794dcf37ae88c99ea7be34f8fb263c1b6fe57a10af3a6f2de29fe"
+    },
+    "annotation": {
+      "path": "Datasets/PFS_TCGA/skcm_source_expression/tcga_alltrans_skcm.csv",
+      "bytes": 290421388,
+      "sha256": "035cbe04708539468374b1402488898d53e0f29753691e85092e4932e72e7d75"
+    }
+  },
+  "outer_seed": 123,
+  "glmnet": {
+    "version": "5.0",
+    "source": "https://cran.r-project.org/src/contrib/Archive/glmnet/glmnet_5.0.tar.gz",
+    "sha256": "f0b23da6383a45d502cd138b64da6300422d9b8d7b2c4f14627d412cde79d2a0"
+  }
+}

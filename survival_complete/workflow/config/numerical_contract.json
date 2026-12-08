@@ -1,0 +1,57 @@
+{
+  "files": [
+    {
+      "bytes": 54746,
+      "external_tcga": false,
+      "path": "survival_complete/archive/executions/raw_cox/diagnostics/cox_time_safe_warm_refit_20261118_retry/diagnostic_result.json",
+      "sha256": "8684e7ea343c77e04a517b2fed0a6ab1cb7f3701d8a25171e0e817a75e8ae9e0"
+    },
+    {
+      "bytes": 14162,
+      "external_tcga": false,
+      "path": "survival_complete/archive/executions/raw_cox/diagnostics/cox_time_safe_warm_refit_20261118_retry/sentinel_checks.json",
+      "sha256": "0312059907a1216aa8e3754fbb1ac41f5b39a50803208782a945df0e4c2ac202"
+    },
+    {
+      "bytes": 4847,
+      "external_tcga": false,
+      "path": "survival_complete/archive/executions/raw_cox/diagnostics/cox_time_safe_warm_refit_20261118_retry/bic_check.json",
+      "sha256": "dc07d07c6eae7cfc95b5aaadbf3ab836ba9ca4df8be17f1b0ebd80403cbf85d1"
+    },
+    {
+      "bytes": 4283,
+      "external_tcga": false,
+      "path": "survival_complete/archive/executions/raw_cox/diagnostics/cox_time_safe_warm_refit_20261118_retry/breast_check.json",
+      "sha256": "666c0a15c3eb94a2da3a6c56ba72375f25936313bc42ac89542639d9db0f6e6f"
+    },
+    {
+      "bytes": 11257,
+      "external_tcga": false,
+      "path": "survival_complete/archive/executions/raw_cox/diagnostics/cox_time_safe_warm_refit_20261118_retry/objective_equivalence.json",
+      "sha256": "55f0bcdec487c73a7a1d869957f27553ce624ed9e1f4e40207fdfa9c9638e1c6"
+    },
+    {
+      "bytes": 3203,
+      "external_tcga": false,
+      "path": "survival_complete/archive/executions/raw_cox/diagnostics/cox_time_safe_warm_refit_20261118_retry/training_input_hashes.json",
+      "sha256": "74b863f81b47e7a4491ad9c528dc54c3ffcb92ed15b73a6d536fd73344ab9749"
+    },
+    {
+      "bytes": 15785,
+      "external_tcga": false,
+      "path": "survival_complete/archive/executions/raw_cox/recovery/time_safe_warm_refit/provenance/validation_gate.json",
+      "sha256": "508f6367c1dcbaa01fe7003cc618dcb3d6755c39df06df3731ea86dea201a6ab"
+    }
+  ],
+  "schema": "m1000_survival_numerical_contract_v1",
+  "scientific_files": {
+    "config/glmnet.json": "8a7327bab7624c5d3b1a5892472ca234bff0839874943a444378a565ab9e73f4",
+    "scripts/glmnet_helpers.R": "86788bbf76b17b6bf14e14604b21e89de91ca893528675b707a7dbac1246e1ca",
+    "scripts/glmnet_partition.R": "3f9bd5135fc7126114a9d2a3da9c1eeb47453a22b5cf48312b70f34449e95979",
+    "scripts/run_sva_combat.R": "5390e514cf5e07b0aeaf897357dc7a4d20718c1480360d3be35f5091eb93bf78"
+  },
+  "source_code_identity": "ea08899e536ad73cbc4f27da5452ca629aa9cfaf4e05ce6b9bf1ce58067b9d9b",
+  "status": "passed",
+  "strict_refit_strategy": "descending_lambda_prefix",
+  "validation_job_id": "63474590"
+}

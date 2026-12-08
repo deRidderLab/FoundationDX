@@ -1,0 +1,25 @@
+{
+  "ambiguity_policy": "exclude stable IDs associated with more than one distinct symbol",
+  "compact_mapping_bytes": 493072,
+  "compact_mapping_rows_excluding_header": 21929,
+  "compact_mapping_sha256": "620fec435b0c61b518839c7950dc21688a25d71850cc8967bd40cecc39c166c1",
+  "derivation": [
+    "retain Transcript type equal to protein_coding",
+    "drop blank Gene stable ID or Gene name",
+    "aggregate distinct symbols by unversioned Gene stable ID",
+    "exclude stable IDs with more than one distinct symbol",
+    "sort by stable ID and write ensembl_id,gene_symbol with LF newlines"
+  ],
+  "distinct_symbols": 19337,
+  "ids_excluded_as_ambiguous": 0,
+  "ids_in_many_to_one_symbol_groups": 3786,
+  "normalization_at_runtime": "strip numeric version and _PAR_Y",
+  "protein_coding_transcript_rows": 98078,
+  "schema_version": 1,
+  "source_annotation": "Pretraining/autoencoders/gene_symbol/geneid_symbol107.csv",
+  "source_annotation_bytes": 24566804,
+  "source_annotation_sha256": "c67b1cd579d59bd2f2d44dfebcb8ce044b18ba4dd4dd3bf8d959589569e1afee",
+  "source_provenance_note": "The original URL, exact release metadata, and redistribution terms were not recorded beside the packaged source.",
+  "source_rows_missing_id_or_symbol_after_protein_coding_filter": 897,
+  "symbols_with_multiple_stable_ids": 1194
+}

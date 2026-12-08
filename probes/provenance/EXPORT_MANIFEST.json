@@ -1,0 +1,38 @@
+{
+  "figures": [
+    {
+      "checkpoint_steps": [
+        0,
+        558000
+      ],
+      "name": "cancer_pathway_gain_heatmap",
+      "saved_inputs": [
+        "fdx_m1000_576k_study/exports/results.json",
+        "fdx_m1000_576k_study/plan.json",
+        "fdx_m1000_72k_study/probes/M1000_128d/step_000000/p12/pathway.npz",
+        "fdx_m1000_576k_study/probes/M1000_128d/step_558000/p12/pathway.npz",
+        "fdx_axis_study/prepared/bootstrap.npz",
+        "fdx_axis_study/prepared/patients.json",
+        "fdx_axis_study/prepared/pan_cancer_indices.npy"
+      ],
+      "source": "fdx_m1000_576k_study/plot_cancer_pathway_gains.py"
+    },
+    {
+      "checkpoint_steps": [
+        0,
+        558000
+      ],
+      "name": "cancer_pathway_patient_kich_kirc_relative_epochs",
+      "saved_inputs": [
+        "fdx_m1000_576k_study/exports/results.json",
+        "fdx_m1000_576k_study/plan.json",
+        "fdx_m1000_72k_study/probes/M1000_128d/step_000000/p12/pathway.npz",
+        "fdx_m1000_576k_study/probes/M1000_128d/step_558000/p12/pathway.npz",
+        "fdx_axis_study/prepared/bootstrap.npz",
+        "fdx_axis_study/prepared/patients.json",
+        "fdx_axis_study/prepared/pan_cancer_indices.npy"
+      ],
+      "source": "fdx_m1000_576k_study/plot_cancer_pathway_gains.py"
+    }
+  ]
+}

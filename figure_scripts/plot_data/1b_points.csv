@@ -1,0 +1,67 @@
+"cancer","model","setting","test_set","auc","x"
+"Colon","BulkRNABERT",1,"Fold 1","0.50755362257077752",1
+"Colon","BulkRNABERT",1,"Fold 2","0.59189977211942324",1
+"Colon","BulkRNABERT",1,"Fold 3","0.53677625460469391",1
+"Colon","BulkRNABERT",1,"Fold 4","0.64486165431845077",1
+"Colon","BulkRNABERT",1,"Fold 5","0.75371572195569558",1
+"Colon","BulkRNABERT",2,"GSE14333","0.5192419623710598",2
+"Colon","BulkRNABERT",3,"GSE14333","0.54094625574426713",3
+"Colon","BulkRNABERT",2,"GSE33113","0.49247776203982868",2
+"Colon","BulkRNABERT",3,"GSE33113","0.67558510662474636",3
+"Colon","BulkRNABERT",2,"GSE39582","0.45203605745006498",2
+"Colon","BulkRNABERT",3,"GSE39582","0.58516335512910411",3
+"Colon","BulkRNABERT",2,"SILU","0.46651890157329512",2
+"Colon","BulkRNABERT",3,"SILU","0.53241464097163305",3
+"Soft tissue
+sarcoma","BulkRNABERT",1,"Fold 1","0.64752977395869438",1
+"Soft tissue
+sarcoma","BulkRNABERT",1,"Fold 2","0.74747868397309547",1
+"Soft tissue
+sarcoma","BulkRNABERT",1,"Fold 3","0.67965605862592471",1
+"Soft tissue
+sarcoma","BulkRNABERT",1,"Fold 4","0.65326534386137236",1
+"Soft tissue
+sarcoma","BulkRNABERT",1,"Fold 5","0.76523075883505653",1
+"Soft tissue
+sarcoma","BulkRNABERT",2,"GSE21050","0.5275474369330736",2
+"Soft tissue
+sarcoma","BulkRNABERT",3,"GSE21050","0.56966676199628585",3
+"Soft tissue
+sarcoma","BulkRNABERT",2,"GSE271517","0.47331685051350325",2
+"Soft tissue
+sarcoma","BulkRNABERT",3,"GSE271517","0.67978318752377331",3
+"Soft tissue
+sarcoma","BulkRNABERT",2,"GSE30929","0.50854233057379694",2
+"Soft tissue
+sarcoma","BulkRNABERT",3,"GSE30929","0.34914775954368776",3
+"Soft tissue
+sarcoma","BulkRNABERT",2,"GSE40018","0.56131445816186543",2
+"Soft tissue
+sarcoma","BulkRNABERT",3,"GSE40018","0.59402655692729756",3
+"Soft tissue
+sarcoma","BulkRNABERT",2,"GSE40021","0.39287408343480895",2
+"Soft tissue
+sarcoma","BulkRNABERT",3,"GSE40021","0.544240511052693",3
+"Soft tissue
+sarcoma","BulkRNABERT",2,"GSE72545","0.74492745525064707",2
+"Soft tissue
+sarcoma","BulkRNABERT",3,"GSE72545","0.38676525478619617",3
+"Melanoma","BulkRNABERT",1,"Fold 1","0.49099613733429287",1
+"Melanoma","BulkRNABERT",1,"Fold 2","0.59374635062825054",1
+"Melanoma","BulkRNABERT",1,"Fold 3","0.66064584404206561",1
+"Melanoma","BulkRNABERT",1,"Fold 4","0.54490471772064897",1
+"Melanoma","BulkRNABERT",1,"Fold 5","0.50378162834174012",1
+"Melanoma","BulkRNABERT",2,"liu_2019_pd1","0.60268764086694404",2
+"Melanoma","BulkRNABERT",3,"liu_2019_pd1","0.5434771440575441",3
+"Melanoma","BulkRNABERT",2,"farshidfar_2022_gse190113","0.5734558357798889",2
+"Melanoma","BulkRNABERT",3,"farshidfar_2022_gse190113","0.69420640692686786",3
+"Melanoma","BulkRNABERT",2,"jayawardana_2015_gse54467","0.65027705131158975",2
+"Melanoma","BulkRNABERT",3,"jayawardana_2015_gse54467","0.44943159512927061",3
+"Melanoma","BulkRNABERT",2,"jonsson_2010_gse22153","0.66046511627906979",2
+"Melanoma","BulkRNABERT",3,"jonsson_2010_gse22153","0.43023255813953487",3
+"Melanoma","BulkRNABERT",2,"riaz_2017_gse91061","0.55887755840023146",2
+"Melanoma","BulkRNABERT",3,"riaz_2017_gse91061","0.4247956895928256",3
+"Melanoma","BulkRNABERT",2,"gide_2019_ici","0.53562935432392789",2
+"Melanoma","BulkRNABERT",3,"gide_2019_ici","0.39158161362134164",3
+"Melanoma","BulkRNABERT",2,"vanallen_2015_ctla4","0.55407643312101917",2
+"Melanoma","BulkRNABERT",3,"vanallen_2015_ctla4","0.495891719745223",3

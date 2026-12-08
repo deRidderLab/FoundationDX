@@ -1,0 +1,281 @@
+{
+  "access": {
+    "full_model_training": "not rerun",
+    "open_panel_sources": [
+      "1c",
+      "2a",
+      "4f"
+    ],
+    "participant_data": "authorized mirror",
+    "public_upload": "pending lab approval"
+  },
+  "byod": {
+    "bundled_bytes": 19359941,
+    "bundled_files": 13,
+    "checkpoint_bytes": 17814036,
+    "checkpoint_sha256": "70fe0a12c3411c62a5fdd02b771684cb85ab78bb45ff41e42200f4ae3c77674a",
+    "default_cli": "completed with no separately installed model",
+    "epoch": 775,
+    "folds": 5,
+    "identical_tensor_values": true,
+    "local_encoder": true,
+    "max_embedding_absolute_difference_two_synthetic_profiles": 0.0,
+    "notebook_preflight": "5 cells executed offline using an in-process Jupyter kernel",
+    "oof_rows": 20,
+    "ordered_genes": 19205,
+    "preflight": "passed",
+    "reloaded_deployment_predictions": 20,
+    "rows_per_fold": 4,
+    "step": 558000,
+    "synthetic_tests_passed": 29,
+    "tensor_values_compared": 4440833,
+    "tensors_compared_to_training_state": 126
+  },
+  "paper_figures": {
+    "indexed_pdfs": 36,
+    "panels": {
+      "1a": {
+        "fraction_luminance_difference_over_20": 0.0,
+        "mean_absolute_rgb": 0.0,
+        "text_spans": 290
+      },
+      "1b": {
+        "fraction_luminance_difference_over_20": 0.0,
+        "mean_absolute_rgb": 0.0,
+        "text_spans": 280
+      },
+      "1c": {
+        "sha256": "f818f0b5d10c8aa7d0e35cafff2c4079f8ff99942c74cee90b668f192e4ba386",
+        "status": "supplied_artwork"
+      },
+      "1d": {
+        "fraction_luminance_difference_over_20": 0.0,
+        "mean_absolute_rgb": 0.0,
+        "text_spans": 34
+      },
+      "1e": {
+        "fraction_luminance_difference_over_20": 0.0,
+        "mean_absolute_rgb": 0.0,
+        "text_spans": 314
+      },
+      "2a": {
+        "sha256": "b6cf9860afe0834b6e0414ef8be054468d21aa8a33b8fe207c996c0965c9a910",
+        "status": "supplied_artwork"
+      },
+      "2b": {
+        "fraction_luminance_difference_over_20": 0.0,
+        "mean_absolute_rgb": 0.0,
+        "text_spans": 29
+      },
+      "2c": {
+        "fraction_luminance_difference_over_20": 0.0,
+        "mean_absolute_rgb": 0.0,
+        "text_spans": 361
+      },
+      "2c-e": {
+        "fraction_luminance_difference_over_20": 0.0,
+        "mean_absolute_rgb": 0.0,
+        "text_spans": 442
+      },
+      "2d": {
+        "fraction_luminance_difference_over_20": 0.0,
+        "mean_absolute_rgb": 0.0,
+        "text_spans": 73
+      },
+      "2e": {
+        "fraction_luminance_difference_over_20": 0.0,
+        "mean_absolute_rgb": 0.0,
+        "text_spans": 74
+      },
+      "3a": {
+        "fraction_luminance_difference_over_20": 0.00612130525754605,
+        "mean_absolute_rgb": 0.6554501616236553,
+        "text_spans": 35
+      },
+      "3b": {
+        "fraction_luminance_difference_over_20": 0.0020989111898202808,
+        "mean_absolute_rgb": 0.25436817671666156,
+        "text_spans": 23
+      },
+      "3c": {
+        "fraction_luminance_difference_over_20": 0.006746514428219531,
+        "mean_absolute_rgb": 0.6102496082997663,
+        "text_spans": 37
+      },
+      "4a": {
+        "fraction_luminance_difference_over_20": 0.0,
+        "mean_absolute_rgb": 0.0,
+        "text_spans": 282
+      },
+      "4b": {
+        "fraction_luminance_difference_over_20": 0.0,
+        "mean_absolute_rgb": 0.0,
+        "text_spans": 470
+      },
+      "4c": {
+        "fraction_luminance_difference_over_20": 0.0,
+        "mean_absolute_rgb": 0.0,
+        "text_spans": 478
+      },
+      "4d": {
+        "fraction_luminance_difference_over_20": 0.0,
+        "mean_absolute_rgb": 0.0,
+        "text_spans": 478
+      },
+      "4e": {
+        "fraction_luminance_difference_over_20": 0.0,
+        "mean_absolute_rgb": 0.0,
+        "text_spans": 373
+      },
+      "4f": {
+        "sha256": "3a4ab11943dd61ffaf8a96ad1e0f763475cee15d7a6f841861cd372d4c8db665",
+        "status": "supplied_artwork"
+      },
+      "Figure1": {
+        "fraction_luminance_difference_over_20": 0.0,
+        "mean_absolute_rgb": 0.0,
+        "text_spans": 662
+      },
+      "Figure2": {
+        "fraction_luminance_difference_over_20": 0.0,
+        "mean_absolute_rgb": 0.0,
+        "text_spans": 502
+      },
+      "Figure4": {
+        "fraction_luminance_difference_over_20": 0.0,
+        "mean_absolute_rgb": 0.0,
+        "text_spans": 163
+      },
+      "supp1": {
+        "fraction_luminance_difference_over_20": 0.0,
+        "mean_absolute_rgb": 0.0,
+        "text_spans": 104
+      },
+      "supp10": {
+        "fraction_luminance_difference_over_20": 0.0,
+        "mean_absolute_rgb": 0.0,
+        "text_spans": 461
+      },
+      "supp11": {
+        "fraction_luminance_difference_over_20": 0.0,
+        "mean_absolute_rgb": 0.0,
+        "text_spans": 472
+      },
+      "supp12": {
+        "fraction_luminance_difference_over_20": 0.0,
+        "mean_absolute_rgb": 0.0,
+        "text_spans": 475
+      },
+      "supp13": {
+        "fraction_luminance_difference_over_20": 0.0,
+        "mean_absolute_rgb": 0.0,
+        "text_spans": 797
+      },
+      "supp14": {
+        "fraction_luminance_difference_over_20": 0.0,
+        "mean_absolute_rgb": 0.0,
+        "text_spans": 2598
+      },
+      "supp2": {
+        "fraction_luminance_difference_over_20": 0.0,
+        "mean_absolute_rgb": 0.0,
+        "text_spans": 100
+      },
+      "supp3": {
+        "fraction_luminance_difference_over_20": 0.00517564572588496,
+        "mean_absolute_rgb": 0.5052015369001014,
+        "text_spans": 30
+      },
+      "supp4": {
+        "fraction_luminance_difference_over_20": 0.00956181620898326,
+        "mean_absolute_rgb": 1.0170271379168865,
+        "text_spans": 21
+      },
+      "supp5": {
+        "fraction_luminance_difference_over_20": 0.0,
+        "mean_absolute_rgb": 0.0,
+        "text_spans": 147
+      },
+      "supp7": {
+        "fraction_luminance_difference_over_20": 0.0,
+        "mean_absolute_rgb": 0.0,
+        "text_spans": 289
+      },
+      "supp8": {
+        "fraction_luminance_difference_over_20": 0.0,
+        "mean_absolute_rgb": 0.0,
+        "text_spans": 291
+      },
+      "supp9": {
+        "fraction_luminance_difference_over_20": 0.0,
+        "mean_absolute_rgb": 0.0,
+        "text_spans": 281
+      }
+    },
+    "plot_input_bytes": 906899,
+    "public_input_manifest_sha256": "0a44c01fe295dfe8d28f25cf6d2148789596fed3fd5de333ddfdde5c2c72e6c2",
+    "public_plot_inputs": 70,
+    "tcga_2c_to_2e": {
+      "cancers": 25,
+      "evaluated_folds_per_model": 118,
+      "input_tables_rebuilt_byte_identical": 9,
+      "scheduled_folds_per_model": 125
+    }
+  },
+  "probe_figures": {
+    "axis_measurements": 810,
+    "axis_pages": 9,
+    "axis_pdf_byte_identical": true,
+    "trajectory_pdf_byte_identical": true,
+    "trajectory_png_byte_identical": true,
+    "trajectory_positions": 84,
+    "trajectory_rgb_mean_difference": 0.0
+  },
+  "public_mutation": {
+    "cancers": 16,
+    "fold_metric_rows": 5500,
+    "methods": 11,
+    "prediction_support": 496738,
+    "status": "verified",
+    "summary_rows": 1100,
+    "tasks": 100
+  },
+  "public_survival": {
+    "fits": 1829,
+    "full_fitted_binary_rehash": "not repeated",
+    "metric_cells": 1349,
+    "prediction_support": 344439,
+    "rebuilt_receipt_files": 236,
+    "scope": "current_aggregates",
+    "skcm_events": 322,
+    "skcm_patients": 454,
+    "status": "verified",
+    "tcga_cancers": 25,
+    "verified_held_out_predictions": 344439,
+    "views": 7
+  },
+  "study_archives": {
+    "bundles": {
+      "axis-single-slot-checkpoints.zip": {
+        "bytes": 1845240254,
+        "sha256": "3dfdb8654eb3daf768d83fd9d5ef3f2e955c4d60f9d1273a37a0655821a43764"
+      },
+      "m1000-trajectory-checkpoints.zip": {
+        "bytes": 505358300,
+        "sha256": "630424167bc20365591c8fe13d7297c14b831148af3c819d6db39175bc72cdba"
+      },
+      "pretraining-support.zip": {
+        "bytes": 20019543,
+        "sha256": "da44c1b7b100e319f2129f437953aa1401a5ffb7e08cb52a35f19dc4fe1e0a7f"
+      },
+      "probe-aggregate-sources.zip": {
+        "bytes": 8373032,
+        "sha256": "6c9417af5e9d1b889309afc89f79d3548278f1bd1231d132c7a909232eee2a40"
+      }
+    },
+    "clean_destination_verified_files": 235,
+    "conflicting_file_and_symlink_rejected_before_publication": true,
+    "idempotent_restores": true,
+    "verification_scope": "previous authorized restoration of the frozen bundles"
+  }
+}

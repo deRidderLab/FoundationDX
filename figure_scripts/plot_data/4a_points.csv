@@ -1,0 +1,67 @@
+"cancer","model","setting","test_set","auc","x"
+"Colon","M1000 bilinear",1,"Fold 1","0.58575244463636345",1
+"Colon","M1000 bilinear",1,"Fold 2","0.53366171710544796",1
+"Colon","M1000 bilinear",1,"Fold 3","0.62813010117535506",1
+"Colon","M1000 bilinear",1,"Fold 4","0.53607293337417161",1
+"Colon","M1000 bilinear",1,"Fold 5","0.65448713871224684",1
+"Colon","M1000 bilinear",2,"GSE14333","0.66925529610962486",2
+"Colon","M1000 bilinear",3,"GSE14333","0.71930517341497091",3
+"Colon","M1000 bilinear",2,"GSE33113","0.56152000553433734",2
+"Colon","M1000 bilinear",3,"GSE33113","0.68887709961337207",3
+"Colon","M1000 bilinear",2,"GSE39582","0.64656716755423205",2
+"Colon","M1000 bilinear",3,"GSE39582","0.62685925360945416",3
+"Colon","M1000 bilinear",2,"SILU","0.63173118367905634",2
+"Colon","M1000 bilinear",3,"SILU","0.62907177343427301",3
+"Soft tissue
+sarcoma","M1000 bilinear",1,"Fold 1","0.66275146242781802",1
+"Soft tissue
+sarcoma","M1000 bilinear",1,"Fold 2","0.60475433868811823",1
+"Soft tissue
+sarcoma","M1000 bilinear",1,"Fold 3","0.70690055867270718",1
+"Soft tissue
+sarcoma","M1000 bilinear",1,"Fold 4","0.60805304270260518",1
+"Soft tissue
+sarcoma","M1000 bilinear",1,"Fold 5","0.71457868774917233",1
+"Soft tissue
+sarcoma","M1000 bilinear",2,"GSE21050","0.55233490159663645",2
+"Soft tissue
+sarcoma","M1000 bilinear",3,"GSE21050","0.60332065726889461",3
+"Soft tissue
+sarcoma","M1000 bilinear",2,"GSE271517","0.59929631038417652",2
+"Soft tissue
+sarcoma","M1000 bilinear",3,"GSE271517","0.46192468619246857",3
+"Soft tissue
+sarcoma","M1000 bilinear",2,"GSE30929","0.53716056080072871",2
+"Soft tissue
+sarcoma","M1000 bilinear",3,"GSE30929","0.64382005902398332",3
+"Soft tissue
+sarcoma","M1000 bilinear",2,"GSE40018","0.6725602194787379",2
+"Soft tissue
+sarcoma","M1000 bilinear",3,"GSE40018","0.67610425240054861",3
+"Soft tissue
+sarcoma","M1000 bilinear",2,"GSE40021","0.82215295443809278",2
+"Soft tissue
+sarcoma","M1000 bilinear",3,"GSE40021","0.8765912585911666",3
+"Soft tissue
+sarcoma","M1000 bilinear",2,"GSE72545","0.74090521052354585",2
+"Soft tissue
+sarcoma","M1000 bilinear",3,"GSE72545","0.74385584382471781",3
+"Melanoma","M1000 bilinear",1,"Fold 1","0.56992261678176437",1
+"Melanoma","M1000 bilinear",1,"Fold 2","0.7063077510904473",1
+"Melanoma","M1000 bilinear",1,"Fold 3","0.62008026247638914",1
+"Melanoma","M1000 bilinear",1,"Fold 4","0.60316967249091724",1
+"Melanoma","M1000 bilinear",1,"Fold 5","0.53672769403818121",1
+"Melanoma","M1000 bilinear",2,"liu_2019_pd1","0.61090852255071304",2
+"Melanoma","M1000 bilinear",3,"liu_2019_pd1","0.59096465557208377",3
+"Melanoma","M1000 bilinear",2,"farshidfar_2022_gse190113","0.62799792742326088",2
+"Melanoma","M1000 bilinear",3,"farshidfar_2022_gse190113","0.59876236567326946",3
+"Melanoma","M1000 bilinear",2,"jayawardana_2015_gse54467","0.61420322432834706",2
+"Melanoma","M1000 bilinear",3,"jayawardana_2015_gse54467","0.62631781863169789",3
+"Melanoma","M1000 bilinear",2,"jonsson_2010_gse22153","0.54186046511627906",2
+"Melanoma","M1000 bilinear",3,"jonsson_2010_gse22153","0.65348837209302324",3
+"Melanoma","M1000 bilinear",2,"riaz_2017_gse91061","0.50148079843783899",2
+"Melanoma","M1000 bilinear",3,"riaz_2017_gse91061","0.60168872495841474",3
+"Melanoma","M1000 bilinear",2,"gide_2019_ici","0.70755339442693754",2
+"Melanoma","M1000 bilinear",3,"gide_2019_ici","0.67662791327339034",3
+"Melanoma","M1000 bilinear",2,"vanallen_2015_ctla4","0.58500000000000008",2
+"Melanoma","M1000 bilinear",3,"vanallen_2015_ctla4","0.62328025477707016",3

@@ -13,6 +13,7 @@
 !/bring_your_own_data/*.py
 !/bring_your_own_data/*.md
 !/bring_your_own_data/config.json
+!/bring_your_own_data/pyproject.toml
 !/bring_your_own_data/requirements.txt
 !/bring_your_own_data/environment.yml
 !/bring_your_own_data/foundationdx_byod/*.py

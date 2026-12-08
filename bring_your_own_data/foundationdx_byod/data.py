@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import csv
 import gzip
+import hashlib
+import io
 import json
 import re
 import warnings
@@ -15,6 +17,7 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
+from .resources import resource_root
 
 ENSEMBL_RE = re.compile(r"^ENSG[0-9]+(?:\.[0-9]+)?(?:_PAR_Y)?$")
 
@@ -94,11 +97,21 @@ def _normalise_ensembl(value: str) -> str:
     return result
 
 
-def _load_mapping(path: str | Path) -> tuple[dict[str, str], dict[str, Any]]:
+def _load_mapping(path: str | Path, verify_paper_mapping: bool) -> tuple[dict[str, str], dict[str, Any]]:
     path = Path(path)
     if not path.is_file():
-        raise FileNotFoundError("Ensembl inputs require the authorized mapping. Use install_assets.py with --mapping.")
-    frame = pd.read_csv(path, dtype=str)
+        raise FileNotFoundError(
+            "Ensembl inputs require the authorized mapping. Set FOUNDATIONDX_ENSEMBL_MAPPING "
+            "to the path of your ensembl_to_symbol.csv."
+        )
+    data = path.read_bytes()
+    digest = hashlib.sha256(data).hexdigest()
+    if verify_paper_mapping:
+        provenance = resource_root() / "assets/mappings/ensembl_to_symbol.provenance.json"
+        expected = json.loads(provenance.read_text(encoding="utf-8"))["compact_mapping_sha256"]
+        if digest != expected:
+            raise ValueError(f"Ensembl mapping SHA-256 differs from the paper reference: {path}")
+    frame = pd.read_csv(io.BytesIO(data), dtype=str)
     if not {"ensembl_id", "gene_symbol"}.issubset(frame.columns):
         raise ValueError(f"Mapping must contain ensembl_id and gene_symbol: {path}")
     frame = frame.loc[:, ["ensembl_id", "gene_symbol"]].dropna()
@@ -114,6 +127,7 @@ def _load_mapping(path: str | Path) -> tuple[dict[str, str], dict[str, Any]]:
     }
     return mapping, {
         "mapping_path": str(path.resolve()),
+        "mapping_sha256": digest,
         "n_mapping_rows": int(len(frame)),
         "n_unambiguous_mapping_ids": int(len(mapping)),
         "n_ambiguous_mapping_ids": int(len(ambiguous)),
@@ -150,6 +164,8 @@ def read_and_align_expression(
     min_overlap_genes: int = 1000,
     allow_low_overlap: bool = False,
     cohort: str = "training",
+    *,
+    verify_paper_mapping: bool = False,
 ) -> AlignedExpression:
     """Read a samples-by-genes table and align it to an exact model order.
 
@@ -195,7 +211,7 @@ def read_and_align_expression(
     if resolved_type == "ensembl":
         if mapping_path is None:
             raise ValueError("An Ensembl-to-symbol mapping is required for Ensembl input")
-        mapping, mapping_audit = _load_mapping(mapping_path)
+        mapping, mapping_audit = _load_mapping(mapping_path, verify_paper_mapping)
 
     model_index = {gene: index for index, gene in enumerate(gene_order)}
     canonical: list[str | None] = []

@@ -17,6 +17,7 @@ from .preprocessing import (
     NATIVE_KIND, ExpressionPreprocessor, load_expression_scaler,
     preprocessing_kind, transform_model_input,
 )
+from .resources import ensembl_mapping_path, resource_root
 from .tokens import extract_tokens
 from .utils import read_json, resolve_device, sequence_sha256, sha256_file, write_json
 
@@ -152,7 +153,7 @@ def save_deployment_bundle(
 def _discover_asset_root(bundle: Path, explicit: str | Path | None) -> Path:
     if explicit is not None:
         return Path(explicit).resolve()
-    package_assets = Path(__file__).resolve().parents[1] / "assets"
+    package_assets = resource_root() / "assets"
     candidates = [package_assets]
     candidates.extend(parent / "assets" for parent in [bundle, *bundle.parents])
     for candidate in candidates:
@@ -331,12 +332,13 @@ def predict_with_deployment(
         sample_id_column,
         gene_id_type,
         deployment.gene_order,
-        asset_root / "mappings" / "ensembl_to_symbol.csv",
+        ensembl_mapping_path(asset_root),
         warn_overlap_fraction=float(contract["warn_overlap_fraction"]),
         min_overlap_fraction=float(contract["min_overlap_fraction"]),
         min_overlap_genes=int(contract["min_overlap_genes"]),
         allow_low_overlap=bool(contract["allow_low_overlap"]),
         cohort="prediction",
+        verify_paper_mapping=True,
     )
     transformed = transform_model_input(aligned.values, requested_scale, deployment.encoder.entry)
     standardized = deployment.scaler.transform(transformed, aligned.present_mask)

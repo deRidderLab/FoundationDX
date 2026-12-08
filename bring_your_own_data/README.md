@@ -4,7 +4,24 @@ Use the frozen 128-dimensional M1000 encoder and a supervised low-rank bilinear 
 
 ## Quickstart
 
-The clone includes the epoch-775 inference model. From this directory, create the Python environment, check the inputs and fit a head on the supplied synthetic example.
+Download the version 1.0.0 wheel and `SHA256SUMS` from the FoundationDX GitHub release. In a Python 3.11+ environment, run these commands from the download directory. The wheel includes the frozen encoder, gene order and normalization statistics.
+
+```bash
+sha256sum --check SHA256SUMS
+python -m pip install ./foundationdx_byod-1.0.0-py3-none-any.whl
+foundationdx-byod init my-study
+cd my-study
+foundationdx-byod run --config config.json --preflight-only
+foundationdx-byod run --config config.json
+```
+
+The example fits a binary classification head on 20 synthetic samples. Find the held-out scores in `outputs/<run_name>/predictions.csv` and the fitted head in `outputs/<run_name>/deployment/`. To use the notebook, install the wheel with its notebook extra (`python -m pip install './foundationdx_byod-1.0.0-py3-none-any.whl[notebook]'` from the download directory) and open `notebooks/BYOD_quickstart.ipynb` in your study.
+
+For your own data, set `input.expression` and `input.outcomes` in the study’s `config.json`, choose a new `run_name`, and configure the task columns and expression scale. The example uses just 12 genes to illustrate the file format. **Set `input.allow_low_overlap` to `false` for real data.** Preflight reports how many of the 19,205 genes matched and estimates token storage. Once the dependencies are installed, the gene-symbol workflow runs offline.
+
+### Run directly from a checkout
+
+From `bring_your_own_data/`, the original commands also run the bundled example.
 
 ```bash
 conda env create -f environment.yml
@@ -13,11 +30,9 @@ python run_byod.py --preflight-only
 python run_byod.py
 ```
 
-Open [the quickstart notebook](notebooks/BYOD_quickstart.ipynb) to choose inputs and configure a task, or edit [config.json](config.json) and run `python run_byod.py --config config.json`. The two example CSVs contain synthetic data and only 12 genes. The example's low-coverage override is for learning the file format. Use broad expression coverage and set `input.allow_low_overlap` to `false` on real data. Larger cohorts can require substantial CPU, GPU and token-cache storage. Preflight reports the expected size.
-
 ## Inputs and evaluation
 
-Supply a CSV or TSV with one sample per row, a unique sample-ID column and one numeric column per gene. Supply labels or survival outcomes in a separate table keyed by sample ID. Gene symbols work immediately. Ensembl IDs require the original, checksum-pinned annotation mapping. An authorized copy can be installed with `python install_assets.py --mapping /path/to/ensembl_to_symbol.csv`. The mapping provenance is recorded under [assets/mappings](assets/mappings/README.md).
+Supply a CSV or TSV with one sample per row, a unique sample-ID column and one numeric column per gene. Supply labels or survival outcomes in a separate table keyed by sample ID. Gene symbols work immediately. Ensembl IDs require the original, checksum-pinned annotation mapping. Point `FOUNDATIONDX_ENSEMBL_MAPPING` at an authorized copy, for example with `export FOUNDATIONDX_ENSEMBL_MAPPING=/path/to/ensembl_to_symbol.csv`. The CLI and deployment API verify its SHA-256 when reading Ensembl inputs. The mapping provenance is recorded under [assets/mappings](assets/mappings/README.md).
 
 Declare the expression scale as TPM, natural-log log1p TPM, log2(TPM + 1), or preprocessed log-expression using the corresponding option in the notebook. The encoder applies its frozen pretraining statistics. Missing model genes receive standardized zero. The schema requires explicit positive and negative labels for binary tasks. Survival data require a binary event indicator and strictly positive follow-up time.
 

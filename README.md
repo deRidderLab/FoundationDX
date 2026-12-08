@@ -21,14 +21,17 @@ python -B paper_release/probe_figures.py redraw --output paper_outputs/probes
 
 ## Run FoundationDX on your own data
 
-A normal Git clone includes the verified epoch-775 inference weights, the ordered 19,205 genes, and the frozen normalization statistics. The following commands run the supplied gene-symbol example from the repository root.
+The FoundationDX BYOD wheel includes the frozen epoch-775 encoder and its 19,205-gene input definition. After downloading the wheel, install it in a Python 3.11+ environment and run the synthetic example.
 
 ```bash
-conda env create -f bring_your_own_data/environment.yml
-conda activate foundationdx-byod
-python bring_your_own_data/run_byod.py --preflight-only
-python bring_your_own_data/run_byod.py
+python -m pip install ./foundationdx_byod-1.0.0-py3-none-any.whl
+foundationdx-byod init my-study
+cd my-study
+foundationdx-byod run --config config.json --preflight-only
+foundationdx-byod run --config config.json
 ```
+
+The quickstart covers input formats, the notebook and running directly from a clone. [BYOD instructions](bring_your_own_data/README.md)
 
 ## Verify published benchmark tables
 

@@ -9,8 +9,10 @@ from typing import Any
 
 from jsonschema import Draft202012Validator
 
+from .resources import ensembl_mapping_path, resource_root
 
-PACKAGE_ROOT = Path(__file__).resolve().parents[1]
+
+PACKAGE_ROOT = resource_root()
 SCHEMA_PATH = PACKAGE_ROOT / "schemas" / "config.schema.json"
 
 
@@ -212,7 +214,7 @@ def load_config(path: str | Path) -> dict[str, Any]:
     config["_config_directory"] = str(config_directory)
     config["_package_root"] = str(PACKAGE_ROOT)
     config["_schema_path"] = str(SCHEMA_PATH.resolve())
-    config["_mapping_path"] = str((Path(asset_root) / "mappings" / "ensembl_to_symbol.csv").resolve())
+    config["_mapping_path"] = str(ensembl_mapping_path(Path(asset_root)))
     return config
 
 

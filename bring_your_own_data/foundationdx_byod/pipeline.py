@@ -153,6 +153,7 @@ def _load_cohort(
         section["expression"],
         gene_order=gene_order,
         mapping_path=mapping_path,
+        verify_paper_mapping=True,
         cohort=name,
         **_input_kwargs(section),
     )

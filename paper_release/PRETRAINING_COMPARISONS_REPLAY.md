@@ -1,12 +1,34 @@
 # Replay a 64-dimensional pretraining comparison
 
-We trained the 64-dimensional models for 36,000 updates with seed 0, a batch size of 32 and one A100. The `M1000` model in these [pretraining comparisons](../pretraining_comparisons/README.md) has 64 dimensions. For the 128-dimensional paper model at step 558,000, see [FoundationDX pretraining](../Pretraining/README.md).
+This guide covers the registered 64D comparisons. The native arms used 36,000 updates, seed 0, batch size 32 and one A100. For the 128D model selected at step 558,000, use the [FoundationDX pretraining guide](../Pretraining/README.md).
 
-## Stage the original module layout
+## Check which inputs you have
 
-The repository stores these models under `pretraining_comparisons/`. The replay tool restores the original module names in the working directory so the saved protocol and checkpoint checksums remain valid.
+A fresh checkout with the original probe export and the single-slot replacement ZIP stages **43 of the 48** required files. With the verified shared ARCHS4 `train.npy` and `val.npy`, staging reaches **45 of 48**. A full training replay needs these three additional files at their original paths.
 
-Run from the FoundationDX repository root. Choose a new writable scratch directory outside the checkout. The authorized source mirror uses original paths such as `fdx_pretraining_study/prepared/train.npy`. The two ZIP arguments let the tool obtain verified members from the original export and its curated replacements. Omit an input option if the local installation or mirror already supplies those members.
+| Relative path in the source mirror | Role |
+|---|---|
+| `enrichr_libraries/KEGG_2021_Human.gmt` | Frozen pathway annotation |
+| `fdx_attention_study/biology/prepared/programs.npz` | Frozen biological program arrays |
+| `fdx_tcga_probes/TCGA.annot.xlsx` | Frozen TCGA annotation workbook |
+
+Use the original files that match the [scientific protocol](../pretraining_comparisons/training/fdx_pretraining_comparisons/science_protocol.json). The current [Enrichr download](https://maayanlab.cloud/Enrichr/geneSetLibrary?mode=text&libraryName=KEGG_2021_Human) returned a different SHA-256 from the archived GMT.
+
+### How this relates to the 128D model
+
+| Source | What it supplies |
+|---|---|
+| `probe_export_2026-12-01.zip` | Historical probe results, checkpoints, and input manifests. It includes a byte-identical copy of `programs.json` under `fdx_attention_study/biology/export/selected_attention/`. The staging tool checks its hash and installs it at the original training path. |
+| `single_slot_replacements.zip` | The curated replacements used with the original probe export. |
+| `M1000_128D_best_validation_step_558000_portable.zip` | The selected 128D checkpoint, optimizer state, training code and data manifest. The probe export contains the same step-558,000 training checkpoint. |
+
+The probe export and the 128D portable ZIP record identical SHA-256 hashes for `train.npy` and `val.npy`. Both models use these same normalized ARCHS4 arrays, with 23,064 training profiles and 2,563 validation profiles over 19,205 genes. Get a single verified copy from the original preparation. Neither ZIP includes the arrays. The additional KEGG, biological program and TCGA annotation requirements belong to the 64D replay protocol. [ARCHS4 cohort preparation](../Datasets/README.md#archs4-cancer-subset-for-pretraining)
+
+Request the original probe export, the curated replacement ZIP and the shared prepared arrays from the study data custodian. To complete staging, supply the remaining three checksum-matched files in the authorized source mirror. [Input inventory and access](../probes/provenance/RERUN_INPUTS.md)
+
+## Stage and verify the inputs
+
+Run from the repository root and use an empty work directory outside the checkout. The mirror should keep the original relative paths, including `fdx_pretraining_study/prepared/train.npy` and `fdx_pretraining_study/prepared/val.npy`.
 
 ```bash
 export COMPARISONS_ENTRY="$PWD/paper_release/pretraining_comparisons_replay.py"
@@ -19,24 +41,11 @@ export COMPARISONS_PY=/absolute/path/to/pytorch/bin/python
 "$COMPARISONS_PY" -B "$COMPARISONS_ENTRY" check --arm M1000 --work "$COMPARISONS_WORK"
 ```
 
-Staging checks the [source inventory](../probes/provenance/files.csv), the [scientific protocol](../pretraining_comparisons/training/fdx_pretraining_comparisons/science_protocol.json) and the prepared-data receipt. The published protocol uses repository-relative names. Its scientific configuration and all 38 member SHA-256 values match the curated study protocol whose original SHA-256 was `1d1ac558ee0f8009aee4a5244e4ef62e8018b91cc69019ca02168e426e805f69`. The inventory preserves the release and original export fingerprints. The historical verifier runs inside the staged directory. Repeating `stage` completes a partial installation. Exit status 2 reports unavailable or mismatched inputs and training requires a successful check.
-
-The protocol pins the single-slot versions of the [comparison configuration](../pretraining_comparisons/training/fdx_pretraining_comparisons/config.json) and `fdx_tcga_probes/registry.json`. These can be supplied from a hydrated study installation or its curated overlay. Two method documents and the shared `fdx_attention_study/common.py` and `fdx_probes/common.py` helpers require the original, hash-matched versions. The release copies of the shared helpers use the active interpreter and, when invoked for GPFS quota reporting, the current user and `M1000_GPFS_FILESYSTEM`. The training entry point uses its own study-directory storage check.
-
-Verification with the public checkout, authorized study inputs and the original export reproduced **42 of 48** required files. Six inputs still require an authorized source.
-
-| Missing relative path | Role |
-|---|---|
-| `fdx_pretraining_study/prepared/train.npy` and `val.npy` in the same directory | Training and validation expression matrices |
-| `enrichr_libraries/KEGG_2021_Human.gmt` | Frozen pathway annotation |
-| `fdx_attention_study/biology/prepared/programs.json` and `programs.npz` in the same directory | Frozen biological program definitions and arrays |
-| `fdx_tcga_probes/TCGA.annot.xlsx` | Frozen TCGA annotation workbook |
-
-The trainer verifies the entire science protocol, including the annotation files, before its first update. The stage and check commands independently identified the same six missing inputs. The training-signature digests computed from the staged source matched all 66 historical checkpoint receipts for the 11 native arms at six steps. Training requires all 48 verified inputs.
+Staging restores the original module layout and checks the [export inventory](../probes/provenance/files.csv), the 38 science protocol entries, the launcher sources and the prepared-data receipt. It preserves the protocol’s file hashes when rebasing the historical paths. The original, hash-matched configuration and helper files can come from the mirror or replacement ZIP. Exit status 2 reports unavailable or mismatched inputs. Repeat `stage` on the same work directory after obtaining more files. The earlier training-signature check matched all 66 historical checkpoint receipts for the 11 native arms.
 
 ## Run one arm on Slurm
 
-After `check` reports `"ready": true`, use the same exported variables and the following submission in an authorized environment. The example requests one full A100 MIG device on the local GPU partition. Use your site's equivalent A100 resource selector elsewhere. The selected Python environment needs the original CUDA-capable PyTorch stack, NumPy, pandas and PyYAML.
+Submit after `check` reports `"ready": true`. The example requests one A100 GPU resource on the source cluster. Adjust the partition and resource selector for your site. The Python environment needs the original CUDA-capable PyTorch stack, NumPy, pandas and PyYAML.
 
 ```bash
 sbatch --job-name=pretraining-comparisons-replay --partition=gpu --gres=gpu:7g.79gb:1 \
@@ -48,4 +57,4 @@ exec "$COMPARISONS_PY" -B "$COMPARISONS_ENTRY" train --arm M1000 --work "$COMPAR
 JOB
 ```
 
-The launcher logs Slurm’s CUDA visibility, checks that one A100 is visible and runs the original training module in the staged directory. Resubmit the same job to resume from its verified recovery state. Use a fresh working directory for a different model. The legacy models B, J and R require their historical checkpoints and original inventory workflow.
+The launcher logs CUDA visibility and requires exactly one visible A100. Resubmit with the same work directory to resume the same arm. Use a new directory for a different arm. The legacy arms B, J and R use their archived checkpoints and historical inventory workflow.

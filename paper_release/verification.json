@@ -9,6 +9,13 @@
     "participant_data": "authorized mirror",
     "public_upload": "pending lab approval"
   },
+  "archs4_subset": {
+    "archs4_release": "2.5",
+    "cancer_indices": 25627,
+    "cellosaurus_release": "51.0",
+    "export_sha256": "a1764890fbcdd256103fd134adb246a7444a5ad856fdc4f3713df6bd97184e27",
+    "replay_byte_identical": true
+  },
   "byod": {
     "bundled_bytes": 19359941,
     "bundled_files": 13,
@@ -78,9 +85,9 @@
         "text_spans": 29
       },
       "2c": {
-        "text_spans": 478,
+        "fraction_luminance_difference_over_20": 0.0,
         "mean_absolute_rgb": 0.0,
-        "fraction_luminance_difference_over_20": 0.0
+        "text_spans": 478
       },
       "4a": {
         "fraction_luminance_difference_over_20": 0.0,
@@ -117,9 +124,9 @@
         "text_spans": 228
       },
       "Figure2": {
-        "text_spans": 487,
+        "fraction_luminance_difference_over_20": 0.0,
         "mean_absolute_rgb": 0.0,
-        "fraction_luminance_difference_over_20": 0.0
+        "text_spans": 487
       },
       "Figure4": {
         "fraction_luminance_difference_over_20": 0.0,
@@ -207,6 +214,18 @@
       "input_tables_rebuilt_byte_identical": 2,
       "scheduled_folds_per_model": 125
     }
+  },
+  "pretraining_comparisons_replay": {
+    "arm": "M1000",
+    "missing_or_wrong_digest": [
+      "enrichr_libraries/KEGG_2021_Human.gmt",
+      "fdx_attention_study/biology/prepared/programs.npz",
+      "fdx_tcga_probes/TCGA.annot.xlsx"
+    ],
+    "required_inputs": 48,
+    "training_ready": false,
+    "verified_from_checkout_and_archives": 43,
+    "verified_with_shared_pretraining_arrays": 45
   },
   "probe_figures": {
     "axis_measurements": 810,

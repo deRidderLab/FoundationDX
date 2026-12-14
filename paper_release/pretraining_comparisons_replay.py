@@ -14,6 +14,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 AXIS = "fdx_axis_study"
 EXPORT = "lejepa_probe_export_2026-12-01/"
+EXPORT_ALIASES = {
+    "fdx_attention_study/biology/prepared/programs.json": (
+        "fdx_attention_study/biology/export/selected_attention/programs.json",
+        "fdx_attention_study/biology/views/export/selected_attention/programs.json",
+    ),
+}
 PROTOCOL = f"{AXIS}/science_protocol.json"
 DATA = "fdx_pretraining_study/prepared"
 MARKER = ".m1000-axis-replay.json"
@@ -84,8 +90,12 @@ def candidates(name, row, mirror, export, overlay):
         path = safe_path(mirror, name)
         if path.is_file():
             yield lambda: path.open("rb")
-    if export and EXPORT + name in export.NameToInfo:
-        yield lambda: export.open(EXPORT + name)
+    if export:
+        # The archival copies still have to match the required member digest.
+        for source in (name, *EXPORT_ALIASES.get(name, ())):
+            member = EXPORT + source
+            if member in export.NameToInfo:
+                yield lambda member=member: export.open(member)
 
 
 def stage_one(name, expected, work, sources):

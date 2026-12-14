@@ -76,7 +76,7 @@ prepare_tcga_panel <- function(figure_root) {
   if (nrow(skcm) != 454L || sum(skcm$event) != 322L) stop("Expected the expanded SKCM cohort.")
   folds <- evaluate_tcga_folds(predictions, evaluate_set, tcga_models)
   list(folds = folds, pairs = tcga_cancer_means(folds),
-       axes = data.frame(minimum = -0.25, maximum = 0.25, head_epoch = head_epoch))
+       axes = data.frame(minimum = -0.21, maximum = 0.21, head_epoch = head_epoch, tick_limit = 0.20))
 }
 
 write_tcga_panel <- function(pdf, pairs, axes) {
@@ -84,9 +84,11 @@ write_tcga_panel <- function(pdf, pairs, axes) {
   rows <- pairs[order(-pairs$bilinear_auc, pairs$cancer, method = "radix"), ]
   comparators <- tcga_models[-1L, ]
   limits <- c(axes$minimum, axes$maximum)
+  tick_limit <- axes[["tick_limit"]] %||% axes$maximum
   differences <- rows$bilinear_auc - as.matrix(rows[comparators$column])
   if (nrow(rows) != 25L || anyDuplicated(rows$cancer) || nrow(axes) != 1L || axes$head_epoch != head_epoch ||
       limits[1] >= 0 || limits[1] != -limits[2] ||
+      !is.finite(tick_limit) || tick_limit <= 0 || tick_limit > limits[2] ||
       any(!is.finite(differences) | differences < limits[1] | differences > limits[2])) {
     stop("Unexpected Figure 2c inputs or differences outside the common axis.", call. = FALSE)
   }
@@ -94,7 +96,7 @@ write_tcga_panel <- function(pdf, pairs, axes) {
   staged <- tempfile(".2c-", tmpdir = dirname(pdf), fileext = ".pdf")
   on.exit(unlink(staged))
   # Millimetres at the final A4 print size. Columns 3, 5, 7 and 9 contain bars.
-  widths <- c(0.6, 32, 29, 9.5, 29, 9.5, 29, 9.5, 29, 4.9)
+  widths <- c(0.6, 32, 32, 5.5, 32, 5.5, 32, 5.5, 32, 4.9)
   heights <- c(7.5, 8, 82.5, 14)
   grDevices::cairo_pdf(staged, width = sum(widths) / 25.4, height = sum(heights) / 25.4,
                        family = "DejaVu Sans")
@@ -135,9 +137,12 @@ write_tcga_panel <- function(pdf, pairs, axes) {
     grid.text(sprintf("Mean across %d", n), x = 0, y = unit(1, "native"), just = "left", gp = mean_text)
     popViewport()
 
-    ticks <- c(limits[1L], 0, limits[2L])
+    ticks <- c(-tick_limit, 0, tick_limit)
     tick_labels <- scales::label_number(accuracy = .01, style_positive = "plus", style_negative = "minus")(ticks)
     tick_labels[2L] <- "0"
+    # Move the end labels inward so adjacent axes fit in the smaller gaps.
+    label_x <- unit(ticks, "native") + unit(c(1.3, 0, -1.3), "mm")
+    axis_edits <- gEditList(gEdit("labels", x = label_x))
     headings <- sub("^M1000 mean pooling$", "Mean pooling", comparators$label)
     for (i in seq_len(nrow(comparators))) {
       column <- 2L * i + 1L
@@ -145,7 +150,7 @@ write_tcga_panel <- function(pdf, pairs, axes) {
       grid.text(headings[i], y = model_y, gp = column_text)
       popViewport()
       pushViewport(viewport(layout.pos.row = 3, layout.pos.col = column, xscale = limits, yscale = row_limits))
-      guides <- unit(limits / 2, "native")
+      guides <- unit(c(-tick_limit, tick_limit) / 2, "native")
       grid.segments(x0 = guides, x1 = guides, y0 = 0, y1 = 1, gp = gpar(col = "#DDD9E0", lwd = .5))
       grid.segments(x0 = unit(0, "native"), x1 = unit(0, "native"), y0 = 0, y1 = 1,
                     gp = gpar(col = "#625D67", lwd = .7))
@@ -156,7 +161,8 @@ write_tcga_panel <- function(pdf, pairs, axes) {
       grid.rect(x = unit(bars / 2, "native"), y = unit(c(y, 1), "native"), width = unit(abs(bars), "native"),
                 height = unit(.62, "native"), gp = gpar(fill = c(ifelse(both_below, gray, aubergine), aubergine), col = NA))
       grid.text(sprintf("%+.3f", mean_delta), x = .99, y = unit(1, "native"), just = "right", gp = mean_text)
-      grid.xaxis(at = ticks, label = tick_labels, gp = gpar(col = ink, fontsize = 7.3, lwd = .6))
+      grid.xaxis(at = ticks, label = tick_labels, edits = axis_edits,
+                 gp = gpar(col = ink, fontsize = 7.3, lwd = .6))
       popViewport()
     }
     pushViewport(viewport(layout.pos.row = 4, layout.pos.col = 2))

@@ -10,11 +10,29 @@ Use this guide to redraw the paper panels, fourteen supplementary figures, and t
 | 2 · Low-rank bilinear prediction | [Figure 2 PDF](figures/Figure2.pdf) |
 | 4 · Cross-cohort survival prediction | [Figure 4 PDF](figures/Figure4.pdf) |
 
-From the repository root, run `python -B figure_scripts/scripts/assemble_figures.py` in the figure environment. An individual figure can be selected by number, for example `python -B figure_scripts/scripts/assemble_figures.py 4`. Use `--output DIRECTORY` to place a fresh set of PDFs elsewhere. The assembly uses PyMuPDF to embed the supplied artwork and the four-comparator panel 2c as PDF objects. Figure 1 places panels a–g on one portrait A4 page. The survival comparison (b) sits on the left, with mutation pooling (c) and the mutation boxplots (d) stacked on the right. Figure 2 places the bilinear diagram (a) and mutation plot (b) side by side above the full-width TCGA comparison (c). Matplotlib draws the quantitative panels from their released plotting inputs, including the anonymous paired-tumor marks in 1g. Model, cohort and checkpoint labels appear alongside the plotted values. Figure 4b uses the 17 colon, sarcoma and melanoma external cohorts in the standalone Coxnet (4b), BulkRNABERT (4c) and BulkFormer (4d) tables. Figure 4c uses all 15 leave-one-dataset-out cohorts from the standalone 4e table. [Assembly script](scripts/assemble_figures.py) · [Environment requirements](../paper_release/requirements-figures.txt)
+After setting up the figure environment below, run this from the repository root to assemble Figure 2 in a separate directory.
+
+```bash
+python -B figure_scripts/scripts/assemble_figures.py 2 --output paper_outputs/assemblies
+```
+
+Omit `2` to assemble Figures 1, 2 and 4.
+
+The assembly uses PyMuPDF to embed the supplied artwork and the four-comparator panel 2c as PDF objects. Figure 1 places panels a–g on one portrait A4 page. The survival comparison (b) sits on the left, with mutation pooling (c) and the mutation boxplots (d) stacked on the right. Figure 2 places the bilinear diagram (a) and mutation plot (b) side by side above the full-width TCGA comparison (c). Matplotlib draws the quantitative panels from their released plotting inputs, including the anonymous paired-tumor marks in 1g. Model, cohort and checkpoint labels appear alongside the plotted values. Figure 4b uses the 17 colon, sarcoma and melanoma external cohorts in the standalone Coxnet (4b), BulkRNABERT (4c) and BulkFormer (4d) tables. Figure 4c uses all 15 leave-one-dataset-out cohorts from the standalone 4e table. [Assembly script](scripts/assemble_figures.py) · [Environment requirements](../paper_release/requirements-figures.txt)
+
+## Set up the figure environment
+
+In a Python 3.11 environment, install the pinned packages from the repository root.
+
+```bash
+python -m pip install -r paper_release/requirements-figures.txt
+```
+
+For the R panels, use R with Cairo support and install `ggplot2` and `scales`. The paper figures used R 4.4.3, ggplot2 4.0.2, scales 1.4.0, and DejaVu Sans. Set `RSCRIPT` to the Rscript executable if it is outside your PATH. PDF comparison uses Ghostscript 10.07.0. Set `GS` if Ghostscript is outside your PATH.
 
 ## Redraw from a clone
 
-Run these commands from the repository root. Supply an empty or dedicated output directory. Commands also accept individual panel IDs, for example `redraw 1a 4e --output my_figures`.
+The clone includes the reference PDFs and the plotting tables needed for these commands. Run from the repository root and use a separate output directory. You can also select panels by ID, for example `redraw 1a 4e --output my_figures`.
 
 ```bash
 python -B figure_scripts/paper.py list
@@ -23,13 +41,11 @@ python -B figure_scripts/paper.py redraw --output my_figures
 python -B figure_scripts/paper.py verify --output my_verified_figures
 ```
 
-Set `RSCRIPT` to an Rscript executable if it is outside your PATH. Set `GS` to the Ghostscript executable if necessary. The Python process and R process can use separate environments. The tested Python environment used Python 3.11.14, NumPy 2.3.5, pandas 2.3.3, SciPy 1.16.3, scikit-learn 1.8.0, Matplotlib 3.10.8, threadpoolctl 3.6.0 and Pillow 12.0.0. The supplied artwork and final assemblies use PyMuPDF 1.26.5. R used 4.4.3 with ggplot2 4.0.2, ggrepel 0.9.8 and scales 1.4.0. Verification used Ghostscript 10.07.0. The Python figure scripts import the original study plotting helpers under `probes/m1000_trajectory/code`.
-
 `verify-inputs` checks the SHA‑256 of every plot input and saved PDF against [checksums.csv](checksums.csv). It also checks survival bar and cohort means, paired TCGA cancer means, and Supplementary 14 differences against their underlying scores. `verify` redraws each panel and compares the page count, size, text and pixels in page order. It copies the supplied panels from the checked references. The results in `verification.json` in the output directory record the largest pixel differences across a redrawn PDF's pages. At 110 dpi, the maximum permitted mean absolute RGB difference is 1.25 on a 0–255 scale, with at most 1.2% of pixels differing in luminance by more than 20. The pixel check allows small shifts in glyph placement and antialiasing between renderers. Plot-input checksums are exact.
 
 ## Recalculate plotting inputs
 
-Restore the study outputs required by the panels of interest. For the survival panels also install survival 3.8.9, timeROC 0.4.1, jsonlite 2.0.0 and digest in the R environment. Use a panel ID to rebuild and verify only its plotting inputs. The example below rebuilds Figure 2c from the saved TCGA predictions.
+Rebuilding Figure 2c requires authorized access to the saved TCGA predictions and their original fit records. Restore them to the paths in the survival release receipt. In the R environment, install `survival` (tested with 3.8.9), `timeROC` (0.4.1), `jsonlite` (2.0.0), and `digest` to check the prediction hashes. The example rebuilds and verifies the plotting tables for Figure 2c. [Access and restoration instructions](../survival_complete/PAPER_RELEASE.md#check-a-hydrated-installation)
 
 ```bash
 python -B figure_scripts/paper.py prepare 2c --output rebuilt_inputs
@@ -62,9 +78,9 @@ Panel 1b groups Coxnet, BulkRNABERT and BulkFormer by evaluation setting. It sho
 
 Supplementary Figure 7 shows the same three models, patients and evaluation settings as Figure 1b. Each dot is Harrell’s C-index for one held-out fold or cohort, using all observed follow-up. Each of the 27 means gives its folds or cohorts equal weight. [Supplementary Figure 7](figures/supp7.pdf) · [Held-out scores and pair counts](plot_data/supp7_audit.csv)
 
-Panel 2c places Coxnet, BulkRNABERT, M1000 mean pooling and BulkFormer beside the same FoundationDX score for each cancer. Rows are ordered by FoundationDX TD-AUC. Each bar shows FoundationDX minus comparator TD-AUC on a common scale from −0.25 to +0.25. A gray bar indicates that both unrounded scores are below 0.50. The highlighted mean weights cancers equally. A suffix such as 2/5 gives the number of eligible test folds under the five-case, five-control horizon rule. To redraw from the public tables, run `python -B figure_scripts/paper.py redraw 2c --output paper_redraw` from the repository root. [Figure 2c](figures/2c.pdf) · [Plot script](scripts/2c.R)
+Panel 2c places Coxnet, BulkRNABERT, M1000 mean pooling and BulkFormer beside the same FoundationDX score for each cancer. Rows are ordered by FoundationDX TD-AUC. Each bar shows FoundationDX minus comparator TD-AUC on a shared axis from −0.21 to +0.21, with ticks at −0.20, 0 and +0.20. A gray bar indicates that both unrounded scores are below 0.50. The highlighted mean weights cancers equally. A suffix such as 2/5 gives the number of eligible test folds under the five-case, five-control horizon rule. To redraw from the public tables, run `python -B figure_scripts/paper.py redraw 2c --output paper_redraw` from the repository root. [Figure 2c](figures/2c.pdf) · [Plot script](scripts/2c.R)
 
-The Figure 2 cancer scores average the eligible fold AUCs at their held-out-fold horizons. The TCGA benchmark report in `survival_complete/tcga/results/metrics.csv` pools the same saved out-of-fold risks and scores them at one horizon per cancer.
+Figure 2c averages the eligible fold AUCs at their respective held-out horizons. The TCGA rows in the published survival table pool the out-of-fold risks and evaluate them at one horizon per cancer. [Figure 2c fold scores](plot_data/2c_folds.csv) · [Published survival metrics](../survival_complete/reports/metrics.csv)
 
 In the supplementary figures, **FoundationDX** denotes the pretrained gene encoder paired with its supervised low-rank bilinear head. The **FoundationDX encoder** produces the 128-dimensional gene embeddings used for the pretraining probes and pooling comparisons.
 

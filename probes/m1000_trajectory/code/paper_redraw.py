@@ -24,7 +24,7 @@ def manifest():
 
 
 def required_members(figures):
-    """Raw inputs for Figure 3c and Supplementary Figure 2, using the installed methods."""
+    """Raw inputs for Figure 1g and Supplementary Figure 2, using the installed methods."""
     return sorted({name for figure in figures for name in figure["saved_inputs"]})
 
 

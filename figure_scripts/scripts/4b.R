@@ -162,7 +162,13 @@ draw_absolute <- function(rows, limits, arms, panel, legend_location, title, axi
   shapes <- setNames(c(21, 24, 15, 23)[order], arms$model)
   sizes <- setNames(c(3.15, 2.5, 1.75, 2.2)[order], arms$model)
   colors <- setNames(c("#216D80", "#62518B", "#AC501E", "#2B7251")[order], arms$model)
-  panel_label <- if (startsWith(panel, "supp")) sub("^supp", "S", panel) else sub("^[0-9]+", "", panel)
+  if (startsWith(panel, "supp")) {
+    panel_label <- sub("^supp", "S", panel)
+    reference <- arms$saved_model == "m1000_step558000_bilinear" & arms$correction == "none"
+    arms$label[reference] <- "FoundationDX (no ComBat)"
+  } else {
+    panel_label <- sub("^[0-9]+", "", panel)
+  }
   points <- do.call(rbind, lapply(arms$model, function(model) {
     transform(rows, arm = model, value = rows[[model]],
               point_size = sizes[[model]] * ifelse(is_mean, 1.4, 1))
@@ -238,7 +244,7 @@ run_cohort_panel <- function(panel, arms, comparison_names = arms$model[-1L],
 
   script_arg <- grep("^--file=", commandArgs(), value = TRUE)
   script_file <- normalizePath(sub("^--file=", "", script_arg), mustWork = TRUE)
-  source(file.path(dirname(script_file), "1a.R"), local = TRUE)
+  source(file.path(dirname(script_file), "survival_transfer.R"), local = TRUE)
   figure_root <- dirname(dirname(script_file))
   source(file.path(dirname(script_file), "plot_tables.R"), local = TRUE)
   suppressPackageStartupMessages(library(ggplot2))

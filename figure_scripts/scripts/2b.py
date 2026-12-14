@@ -10,4 +10,4 @@ Y_TICK = 0.025
 
 
 if __name__ == "__main__":
-    import_module("1d").run_panel("2b", methods=METHODS, title=TITLE, y_tick=Y_TICK, caption=None)
+    import_module("1c").run_panel("2b", methods=METHODS, title=TITLE, y_tick=Y_TICK, caption=None)

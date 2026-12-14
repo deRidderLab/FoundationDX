@@ -1,27 +1,12 @@
-# FoundationDX paper repository
+# FoundationDX
 
-FoundationDX is a bulk-transcriptome foundation model. The paper checkpoint is the 128-dimensional, single-slot model at **epoch 775 (558,000 optimizer updates)**, selected by minimum full-validation pretraining loss. The low-rank bilinear head is a downstream model fitted for each task. Commands below start at the repository root.
-
-| Goal | Start here |
-|---|---|
-| Redraw the paper | [Panel index](figure_scripts/index.csv), [figure instructions](figure_scripts/README.md), [selected probe figures](paper_release/REPRODUCTION.md#selected-probe-figures) |
-| Use your own data | [Epoch-775 quickstart](bring_your_own_data/README.md) and [notebook](bring_your_own_data/notebooks/BYOD_quickstart.ipynb) |
-| Reproduce an analysis | [Assets, access and environments](paper_release/REPRODUCTION.md), [survival](survival_complete/PAPER_RELEASE.md), [mutation](mutation_tasks/README.md), [pretraining comparisons](axis_study/README.md) |
-| Prepare a public release | [Local handoff, licensing and citation](paper_release/PUBLICATION.md) |
-
-## Redraw the paper figures
-
-The clone contains plotting scripts, final PDFs and the reviewed inputs for 16 numbered panels, thirteen supplements and two probe figures. Figure 3c uses group summaries and an anonymized artwork layer for individual tumor trajectories. Use the figure preparation command with authorized measurements to rebuild that layer. The A4 assemblies for Figures 1, 2 and 4 include the supplied artwork for panels 1c, 2a and 4f and have separate Markdown captions. [Final A4 figures and captions](figure_scripts/README.md#final-a4-figures)
-
-```bash
-python -B figure_scripts/paper.py list
-python -B figure_scripts/paper.py verify --output paper_outputs/figures
-python -B paper_release/probe_figures.py redraw --output paper_outputs/probes
-```
+This repository accompanies *Robust clinical cancer prediction with bulk gene expression embeddings*. FoundationDX learns a representation for each gene in the context of a bulk expression profile. We pretrain the encoder on ARCHS4 profiles, then freeze it and fit a low-rank bilinear head for each prediction task. In the paper, we evaluate mutation status and progression-free survival in TCGA and test how survival models transfer to independent cohorts.
 
 ## Run FoundationDX on your own data
 
-The FoundationDX BYOD wheel includes the frozen epoch-775 encoder and its 19,205-gene input definition. After downloading the wheel, install it in a Python 3.11+ environment and run the synthetic example.
+The Bring Your Own Data (BYOD) wheel includes the 128-dimensional M1000 encoder, its ordered list of 19,205 genes, and the frozen normalization statistics. The paper uses the checkpoint with the lowest pretraining validation loss, saved at epoch 775 (558,000 updates).
+
+Open the **v1.0.0** release and download `foundationdx_byod-1.0.0-py3-none-any.whl` under **Assets**. Run the following from the download directory in an active Python 3.11 or newer environment. [FoundationDX releases](https://github.com/deRidderLab/FoundationDX/releases)
 
 ```bash
 python -m pip install ./foundationdx_byod-1.0.0-py3-none-any.whl
@@ -31,13 +16,33 @@ foundationdx-byod run --config config.json --preflight-only
 foundationdx-byod run --config config.json
 ```
 
-The quickstart covers input formats, the notebook and running directly from a clone. [BYOD instructions](bring_your_own_data/README.md)
+Preflight checks gene coverage and the requested cross-validation splits, and estimates how much storage the embeddings will need. The example fits a binary classifier on 20 synthetic samples. Look in `outputs/<run_name>/` for `predictions.csv`, `metrics.csv`, and the fitted head in `deployment/`.
 
-## Verify published benchmark tables
+For your own data, provide a CSV or TSV with samples in rows and gene symbols in columns, plus an outcome table with the same sample IDs. In `config.json`, set the two file paths, the task and expression scale, and a new `run_name`. Set `input.allow_low_overlap` to `false` for real data. The example uses just 12 genes to illustrate the format.
+
+BYOD supports binary and multiclass classification, regression, and survival. The guide covers the Jupyter notebook created by `init`, the optional Ensembl mapping, and how to verify the wheel checksum. [BYOD guide](bring_your_own_data/README.md)
+
+## Reproduce the paper
+
+| What you want to inspect | Where to start |
+|---|---|
+| Paper figures and supplements | [Figure guide](figure_scripts/README.md) and [panel index](figure_scripts/index.csv) |
+| Progression-free survival across 25 TCGA cancers and survival in external cohorts | [Survival benchmark](survival_complete/PAPER_RELEASE.md) |
+| Mutation prediction across 100 TCGA tasks | [Mutation benchmark](mutation_tasks/README.md) |
+| How representations change during pretraining | [Probe results](probes/README.md) and [controlled pretraining comparisons](axis_study/README.md) |
+| Training setup and checkpoint selection | [M1000 model export](Pretraining/M1000_128D_best_validation_step_558000/README.md) |
+
+The checkout includes plotting inputs, reference PDFs for the main figures and fifteen supplements, and aggregate benchmark tables. After setting up the environments for the workflows you want to check, run these commands from the repository root. [Reproduction guide](paper_release/REPRODUCTION.md)
 
 ```bash
+python -B figure_scripts/paper.py verify --output paper_outputs/figures
+python -B paper_release/probe_figures.py redraw --output paper_outputs/probes
 python -B survival_complete/workflow/benchmark.py verify --current
 python -B mutation_tasks/paper.py verify
 ```
 
-These commands check the Git-distributed results. The study instructions describe the additional checks on individual predictions, folds and model inputs once those assets have been restored. Follow the [reproduction guide](paper_release/REPRODUCTION.md) for asset names, checksums and access routes.
+These checks use the files in the checkout. To rerun training or recompute scores from individual predictions, obtain the study inputs and locked folds through the access routes in the data inventory. The verification record describes the supplied artwork and which figures can be rebuilt from their measurements. [Data inventory](Datasets/README.md) · [Verification record](paper_release/VERIFICATION.md)
+
+## Citation and reuse
+
+If you use FoundationDX, cite the accompanying paper and record the software version and checkpoint you used. For the wheel above, report BYOD v1.0.0 and M1000 128D at epoch 775. [Citation notes](bring_your_own_data/CITATION.md) · [Redistribution notice](bring_your_own_data/REDISTRIBUTION_NOTICE.md)

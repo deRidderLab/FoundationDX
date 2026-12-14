@@ -14,7 +14,7 @@ from plot_inputs import figure_path, plot_input
 FIGURE_ROOT = Path(__file__).resolve().parents[1]
 SOURCE = FIGURE_ROOT.parent / "mutation_tasks" / "outputs"
 CHECKPOINT = "m1000_128d_best_validation_step558000"
-TITLE = "d   M1000 128D (epoch 775)"
+TITLE = "c   M1000 128D (epoch 775)"
 CAPTION = "Small markers show individual cancer–mutation tasks. Lines show bin means ± 1 SD."
 METHODS = {
     "max": ("Max pooling", "#2ca02c", "o"),
@@ -121,4 +121,4 @@ def run_panel(panel, *, methods, title, y_tick=0.1, caption=CAPTION):
 
 
 if __name__ == "__main__":
-    run_panel("1d", methods=METHODS, title=TITLE)
+    run_panel("1c", methods=METHODS, title=TITLE)

@@ -1,67 +1,199 @@
 "cancer","model","setting","test_set","source_model","correction","endpoint","time_unit","n_patients","n_events","concordant","discordant","tied_risk","comparable_pairs","cindex","status"
 "Colon","Coxnet",1,"Fold 1","raw_coxnet_fixed","none","PFS","days",91,28,"807","635","0","1442","0.55963938973647709","ok"
+"Colon","BulkRNABERT",1,"Fold 1","bulkrnabert_mlp_cox","none","PFS","days",91,28,"822","620","0","1442","0.5700416088765603","ok"
+"Colon","BulkFormer",1,"Fold 1","bulkformer_mean_cox","none","PFS","days",91,28,"818","624","0","1442","0.56726768377253811","ok"
 "Colon","Coxnet",1,"Fold 2","raw_coxnet_fixed","none","PFS","days",91,30,"904","661","0","1565","0.57763578274760385","ok"
+"Colon","BulkRNABERT",1,"Fold 2","bulkrnabert_mlp_cox","none","PFS","days",91,30,"1001","564","0","1565","0.63961661341853038","ok"
+"Colon","BulkFormer",1,"Fold 2","bulkformer_mean_cox","none","PFS","days",91,30,"873","692","0","1565","0.5578274760383386","ok"
 "Colon","Coxnet",1,"Fold 3","raw_coxnet_fixed","none","PFS","days",91,42,"1307","1002","0","2309","0.5660459073191858","ok"
+"Colon","BulkRNABERT",1,"Fold 3","bulkrnabert_mlp_cox","none","PFS","days",91,42,"1213","1096","0","2309","0.52533564313555647","ok"
+"Colon","BulkFormer",1,"Fold 3","bulkformer_mean_cox","none","PFS","days",91,42,"1295","1014","0","2309","0.56084885231702031","ok"
 "Colon","Coxnet",1,"Fold 4","raw_coxnet_fixed","none","PFS","days",91,23,"746","519","0","1265","0.58972332015810269","ok"
+"Colon","BulkRNABERT",1,"Fold 4","bulkrnabert_mlp_cox","none","PFS","days",91,23,"710","555","0","1265","0.56126482213438733","ok"
+"Colon","BulkFormer",1,"Fold 4","bulkformer_mean_cox","none","PFS","days",91,23,"723","542","0","1265","0.57154150197628462","ok"
 "Colon","Coxnet",1,"Fold 5","raw_coxnet_fixed","none","PFS","days",91,27,"630","863","0","1493","0.42196918955123908","ok"
+"Colon","BulkRNABERT",1,"Fold 5","bulkrnabert_mlp_cox","none","PFS","days",91,27,"975","518","0","1493","0.65304755525787006","ok"
+"Colon","BulkFormer",1,"Fold 5","bulkformer_mean_cox","none","PFS","days",91,27,"742","751","0","1493","0.49698593436034832","ok"
 "Colon","Coxnet",2,"GSE14333","raw_coxnet_fixed","none","recurrence_or_progression_free_survival","months",226,50,"4147","4065","0","8212","0.50499269361909405","ok"
+"Colon","BulkRNABERT",2,"GSE14333","bulkrnabert_mlp_cox","none","recurrence_or_progression_free_survival","months",226,50,"3499","4713","0","8212","0.42608377983438872","ok"
+"Colon","BulkFormer",2,"GSE14333","bulkformer_mean_cox","none","recurrence_or_progression_free_survival","months",226,50,"3617","4595","0","8212","0.44045299561617146","ok"
 "Colon","Coxnet",3,"GSE14333","raw_coxnet_fixed","combat_transductive","recurrence_or_progression_free_survival","months",226,50,"4206","4006","0","8212","0.51217730150998531","ok"
+"Colon","BulkRNABERT",3,"GSE14333","bulkrnabert_mlp_cox","combat_transductive","recurrence_or_progression_free_survival","months",226,50,"4633","3579","0","8212","0.56417437895762301","ok"
+"Colon","BulkFormer",3,"GSE14333","bulkformer_mean_cox","combat_transductive","recurrence_or_progression_free_survival","months",226,50,"3852","4360","0","8212","0.46906965416463708","ok"
 "Colon","Coxnet",2,"GSE33113","raw_coxnet_fixed","none","recurrence_or_progression_free_survival","months",88,17,"613","601","0","1214","0.50494233937397037","ok"
+"Colon","BulkRNABERT",2,"GSE33113","bulkrnabert_mlp_cox","none","recurrence_or_progression_free_survival","months",88,17,"545","669","0","1214","0.44892915980230641","ok"
+"Colon","BulkFormer",2,"GSE33113","bulkformer_mean_cox","none","recurrence_or_progression_free_survival","months",88,17,"460","754","0","1214","0.37891268533772648","ok"
 "Colon","Coxnet",3,"GSE33113","raw_coxnet_fixed","combat_transductive","recurrence_or_progression_free_survival","months",88,17,"542","672","0","1214","0.44645799011532128","ok"
+"Colon","BulkRNABERT",3,"GSE33113","bulkrnabert_mlp_cox","combat_transductive","recurrence_or_progression_free_survival","months",88,17,"767","447","0","1214","0.63179571663920919","ok"
+"Colon","BulkFormer",3,"GSE33113","bulkformer_mean_cox","combat_transductive","recurrence_or_progression_free_survival","months",88,17,"405","809","0","1214","0.33360790774299831","ok"
 "Colon","Coxnet",2,"GSE39582","raw_coxnet_fixed","none","recurrence_or_progression_free_survival","months",536,147,"30413","29818","0","60231","0.50493931696302563","ok"
+"Colon","BulkRNABERT",2,"GSE39582","bulkrnabert_mlp_cox","none","recurrence_or_progression_free_survival","months",536,147,"27275","32956","0","60231","0.45283989971941363","ok"
+"Colon","BulkFormer",2,"GSE39582","bulkformer_mean_cox","none","recurrence_or_progression_free_survival","months",536,147,"29796","30435","0","60231","0.49469542262290178","ok"
 "Colon","Coxnet",3,"GSE39582","raw_coxnet_fixed","combat_transductive","recurrence_or_progression_free_survival","months",536,147,"29824","30407","0","60231","0.49516029951353957","ok"
+"Colon","BulkRNABERT",3,"GSE39582","bulkrnabert_mlp_cox","combat_transductive","recurrence_or_progression_free_survival","months",536,147,"35091","25140","0","60231","0.5826069631917119","ok"
+"Colon","BulkFormer",3,"GSE39582","bulkformer_mean_cox","combat_transductive","recurrence_or_progression_free_survival","months",536,147,"30152","30079","0","60231","0.5006060002324384","ok"
 "Colon","Coxnet",2,"SILU","raw_coxnet_fixed","none","recurrence_or_progression_free_survival","months",348,109,"16972","12709","0","29681","0.57181361813955056","ok"
+"Colon","BulkRNABERT",2,"SILU","bulkrnabert_mlp_cox","none","recurrence_or_progression_free_survival","months",348,109,"15156","14524","1","29681","0.51064654155857281","ok"
+"Colon","BulkFormer",2,"SILU","bulkformer_mean_cox","none","recurrence_or_progression_free_survival","months",348,109,"15681","14000","0","29681","0.52831777905057109","ok"
 "Colon","Coxnet",3,"SILU","raw_coxnet_fixed","combat_transductive","recurrence_or_progression_free_survival","months",348,109,"17787","11894","0","29681","0.59927226171624948","ok"
+"Colon","BulkRNABERT",3,"SILU","bulkrnabert_mlp_cox","combat_transductive","recurrence_or_progression_free_survival","months",348,109,"17125","12556","0","29681","0.57696843098278361","ok"
+"Colon","BulkFormer",3,"SILU","bulkformer_mean_cox","combat_transductive","recurrence_or_progression_free_survival","months",348,109,"15931","13750","0","29681","0.53674067585323937","ok"
 "Soft tissue
 sarcoma","Coxnet",1,"Fold 1","raw_coxnet_fixed","none","PFS","days",52,37,"722","404","0","1126","0.6412078152753109","ok"
 "Soft tissue
+sarcoma","BulkRNABERT",1,"Fold 1","bulkrnabert_mlp_cox","none","PFS","days",52,37,"646","480","0","1126","0.57371225577264651","ok"
+"Soft tissue
+sarcoma","BulkFormer",1,"Fold 1","bulkformer_mean_cox","none","PFS","days",52,37,"662","464","0","1126","0.58792184724689167","ok"
+"Soft tissue
 sarcoma","Coxnet",1,"Fold 2","raw_coxnet_fixed","none","PFS","days",52,24,"442","296","0","738","0.59891598915989164","ok"
+"Soft tissue
+sarcoma","BulkRNABERT",1,"Fold 2","bulkrnabert_mlp_cox","none","PFS","days",52,24,"519","219","0","738","0.7032520325203252","ok"
+"Soft tissue
+sarcoma","BulkFormer",1,"Fold 2","bulkformer_mean_cox","none","PFS","days",52,24,"479","259","0","738","0.64905149051490518","ok"
 "Soft tissue
 sarcoma","Coxnet",1,"Fold 3","raw_coxnet_fixed","none","PFS","days",52,34,"689","397","0","1086","0.63443830570902393","ok"
 "Soft tissue
+sarcoma","BulkRNABERT",1,"Fold 3","bulkrnabert_mlp_cox","none","PFS","days",52,34,"672","414","0","1086","0.61878453038674031","ok"
+"Soft tissue
+sarcoma","BulkFormer",1,"Fold 3","bulkformer_mean_cox","none","PFS","days",52,34,"690","396","0","1086","0.63535911602209949","ok"
+"Soft tissue
 sarcoma","Coxnet",1,"Fold 4","raw_coxnet_fixed","none","PFS","days",52,25,"490","253","0","743","0.65948855989232835","ok"
+"Soft tissue
+sarcoma","BulkRNABERT",1,"Fold 4","bulkrnabert_mlp_cox","none","PFS","days",52,25,"502","241","0","743","0.6756393001345895","ok"
+"Soft tissue
+sarcoma","BulkFormer",1,"Fold 4","bulkformer_mean_cox","none","PFS","days",52,25,"518","225","0","743","0.69717362045760434","ok"
 "Soft tissue
 sarcoma","Coxnet",1,"Fold 5","raw_coxnet_fixed","none","PFS","days",51,33,"639","428","0","1067","0.59887535145267101","ok"
 "Soft tissue
+sarcoma","BulkRNABERT",1,"Fold 5","bulkrnabert_mlp_cox","none","PFS","days",51,33,"649","418","0","1067","0.60824742268041243","ok"
+"Soft tissue
+sarcoma","BulkFormer",1,"Fold 5","bulkformer_mean_cox","none","PFS","days",51,33,"625","442","0","1067","0.58575445173383311","ok"
+"Soft tissue
 sarcoma","Coxnet",2,"GSE21050","raw_coxnet_fixed","none","native_sts_survival","months",289,101,"10102","8138","0","18240","0.55383771929824555","ok"
+"Soft tissue
+sarcoma","BulkRNABERT",2,"GSE21050","bulkrnabert_mlp_cox","none","native_sts_survival","months",289,101,"10422","7818","0","18240","0.57138157894736841","ok"
+"Soft tissue
+sarcoma","BulkFormer",2,"GSE21050","bulkformer_mean_cox","none","native_sts_survival","months",289,101,"9819","8421","0","18240","0.53832236842105263","ok"
 "Soft tissue
 sarcoma","Coxnet",3,"GSE21050","raw_coxnet_fixed","combat_transductive","native_sts_survival","months",289,101,"9909","8331","0","18240","0.54325657894736845","ok"
 "Soft tissue
+sarcoma","BulkRNABERT",3,"GSE21050","bulkrnabert_mlp_cox","combat_transductive","native_sts_survival","months",289,101,"10582","7658","0","18240","0.58015350877192984","ok"
+"Soft tissue
+sarcoma","BulkFormer",3,"GSE21050","bulkformer_mean_cox","combat_transductive","native_sts_survival","months",289,101,"9574","8666","0","18240","0.52489035087719293","ok"
+"Soft tissue
 sarcoma","Coxnet",2,"GSE271517","raw_coxnet_fixed","none","native_sts_survival","months",44,17,"338","227","0","565","0.59823008849557524","ok"
+"Soft tissue
+sarcoma","BulkRNABERT",2,"GSE271517","bulkrnabert_mlp_cox","none","native_sts_survival","months",44,17,"323","242","0","565","0.57168141592920352","ok"
+"Soft tissue
+sarcoma","BulkFormer",2,"GSE271517","bulkformer_mean_cox","none","native_sts_survival","months",44,17,"333","232","0","565","0.58938053097345133","ok"
 "Soft tissue
 sarcoma","Coxnet",3,"GSE271517","raw_coxnet_fixed","combat_transductive","native_sts_survival","months",44,17,"344","221","0","565","0.60884955752212389","ok"
 "Soft tissue
+sarcoma","BulkRNABERT",3,"GSE271517","bulkrnabert_mlp_cox","combat_transductive","native_sts_survival","months",44,17,"268","297","0","565","0.47433628318584076","ok"
+"Soft tissue
+sarcoma","BulkFormer",3,"GSE271517","bulkformer_mean_cox","combat_transductive","native_sts_survival","months",44,17,"314","251","0","565","0.55575221238938055","ok"
+"Soft tissue
 sarcoma","Coxnet",2,"GSE30929","raw_coxnet_fixed","none","native_sts_survival","months",140,49,"2463","2240","0","4703","0.52370827131618114","ok"
+"Soft tissue
+sarcoma","BulkRNABERT",2,"GSE30929","bulkrnabert_mlp_cox","none","native_sts_survival","months",140,49,"2447","2256","0","4703","0.52030618753986824","ok"
+"Soft tissue
+sarcoma","BulkFormer",2,"GSE30929","bulkformer_mean_cox","none","native_sts_survival","months",140,49,"2662","2041","0","4703","0.56602168828407406","ok"
 "Soft tissue
 sarcoma","Coxnet",3,"GSE30929","raw_coxnet_fixed","combat_transductive","native_sts_survival","months",140,49,"2691","2012","0","4703","0.57218796512864123","ok"
 "Soft tissue
+sarcoma","BulkRNABERT",3,"GSE30929","bulkrnabert_mlp_cox","combat_transductive","native_sts_survival","months",140,49,"1612","3091","0","4703","0.34275994046353397","ok"
+"Soft tissue
+sarcoma","BulkFormer",3,"GSE30929","bulkformer_mean_cox","combat_transductive","native_sts_survival","months",140,49,"2782","1921","0","4703","0.5915373166064215","ok"
+"Soft tissue
 sarcoma","Coxnet",2,"GSE40018","raw_coxnet_fixed","none","native_sts_survival","months",34,17,"250","136","0","386","0.64766839378238339","ok"
+"Soft tissue
+sarcoma","BulkRNABERT",2,"GSE40018","bulkrnabert_mlp_cox","none","native_sts_survival","months",34,17,"256","130","0","386","0.66321243523316065","ok"
+"Soft tissue
+sarcoma","BulkFormer",2,"GSE40018","bulkformer_mean_cox","none","native_sts_survival","months",34,17,"258","128","0","386","0.66839378238341962","ok"
 "Soft tissue
 sarcoma","Coxnet",3,"GSE40018","raw_coxnet_fixed","combat_transductive","native_sts_survival","months",34,17,"226","160","0","386","0.58549222797927458","ok"
 "Soft tissue
+sarcoma","BulkRNABERT",3,"GSE40018","bulkrnabert_mlp_cox","combat_transductive","native_sts_survival","months",34,17,"256","130","0","386","0.66321243523316065","ok"
+"Soft tissue
+sarcoma","BulkFormer",3,"GSE40018","bulkformer_mean_cox","combat_transductive","native_sts_survival","months",34,17,"271","115","0","386","0.70207253886010368","ok"
+"Soft tissue
 sarcoma","Coxnet",2,"GSE40021","raw_coxnet_fixed","none","native_sts_survival","months",53,23,"547","274","0","821","0.66626065773447019","ok"
+"Soft tissue
+sarcoma","BulkRNABERT",2,"GSE40021","bulkrnabert_mlp_cox","none","native_sts_survival","months",53,23,"366","455","0","821","0.44579780755176612","ok"
+"Soft tissue
+sarcoma","BulkFormer",2,"GSE40021","bulkformer_mean_cox","none","native_sts_survival","months",53,23,"518","303","0","821","0.63093788063337397","ok"
 "Soft tissue
 sarcoma","Coxnet",3,"GSE40021","raw_coxnet_fixed","combat_transductive","native_sts_survival","months",53,23,"540","281","0","821","0.65773447015834352","ok"
 "Soft tissue
+sarcoma","BulkRNABERT",3,"GSE40021","bulkrnabert_mlp_cox","combat_transductive","native_sts_survival","months",53,23,"401","420","0","821","0.48842874543239956","ok"
+"Soft tissue
+sarcoma","BulkFormer",3,"GSE40021","bulkformer_mean_cox","combat_transductive","native_sts_survival","months",53,23,"453","368","0","821","0.55176613885505477","ok"
+"Soft tissue
 sarcoma","Coxnet",2,"GSE72545","raw_coxnet_fixed","none","native_sts_survival","months",64,22,"540","503","0","1043","0.51773729626078624","ok"
 "Soft tissue
+sarcoma","BulkRNABERT",2,"GSE72545","bulkrnabert_mlp_cox","none","native_sts_survival","months",64,22,"556","487","0","1043","0.53307766059443917","ok"
+"Soft tissue
+sarcoma","BulkFormer",2,"GSE72545","bulkformer_mean_cox","none","native_sts_survival","months",64,22,"529","514","0","1043","0.50719079578139981","ok"
+"Soft tissue
 sarcoma","Coxnet",3,"GSE72545","raw_coxnet_fixed","combat_transductive","native_sts_survival","months",64,22,"599","444","0","1043","0.57430488974113136","ok"
+"Soft tissue
+sarcoma","BulkRNABERT",3,"GSE72545","bulkrnabert_mlp_cox","combat_transductive","native_sts_survival","months",64,22,"576","467","0","1043","0.55225311601150529","ok"
+"Soft tissue
+sarcoma","BulkFormer",3,"GSE72545","bulkformer_mean_cox","combat_transductive","native_sts_survival","months",64,22,"560","483","0","1043","0.53691275167785235","ok"
 "Melanoma","Coxnet",1,"Fold 1","raw_coxnet_fixed","none","PFS","days",91,67,"1648","1497","0","3145","0.5240063593004769","ok"
+"Melanoma","BulkRNABERT",1,"Fold 1","bulkrnabert_mlp_cox","none","PFS","days",91,67,"1595","1550","0","3145","0.50715421303656605","ok"
+"Melanoma","BulkFormer",1,"Fold 1","bulkformer_mean_cox","none","PFS","days",91,67,"1754","1391","0","3145","0.55771065182829882","ok"
 "Melanoma","Coxnet",1,"Fold 2","raw_coxnet_fixed","none","PFS","days",91,59,"1500","1304","0","2804","0.53495007132667616","ok"
+"Melanoma","BulkRNABERT",1,"Fold 2","bulkrnabert_mlp_cox","none","PFS","days",91,59,"1351","1453","0","2804","0.48181169757489306","ok"
+"Melanoma","BulkFormer",1,"Fold 2","bulkformer_mean_cox","none","PFS","days",91,59,"1598","1206","0","2804","0.56990014265335232","ok"
 "Melanoma","Coxnet",1,"Fold 3","raw_coxnet_fixed","none","PFS","days",91,73,"1657","1613","0","3270","0.50672782874617739","ok"
+"Melanoma","BulkRNABERT",1,"Fold 3","bulkrnabert_mlp_cox","none","PFS","days",91,73,"1882","1388","0","3270","0.57553516819571859","ok"
+"Melanoma","BulkFormer",1,"Fold 3","bulkformer_mean_cox","none","PFS","days",91,73,"1818","1452","0","3270","0.55596330275229355","ok"
 "Melanoma","Coxnet",1,"Fold 4","raw_coxnet_fixed","none","PFS","days",91,63,"1459","1372","0","2831","0.51536559519604386","ok"
+"Melanoma","BulkRNABERT",1,"Fold 4","bulkrnabert_mlp_cox","none","PFS","days",91,63,"1494","1337","0","2831","0.52772871776757335","ok"
+"Melanoma","BulkFormer",1,"Fold 4","bulkformer_mean_cox","none","PFS","days",91,63,"1658","1173","0","2831","0.5856587778170258","ok"
 "Melanoma","Coxnet",1,"Fold 5","raw_coxnet_fixed","none","PFS","days",90,60,"1435","1301","0","2736","0.52448830409356728","ok"
+"Melanoma","BulkRNABERT",1,"Fold 5","bulkrnabert_mlp_cox","none","PFS","days",90,60,"1430","1306","0","2736","0.52266081871345027","ok"
+"Melanoma","BulkFormer",1,"Fold 5","bulkformer_mean_cox","none","PFS","days",90,60,"1549","1187","0","2736","0.56615497076023391","ok"
 "Melanoma","Coxnet",2,"liu_2019_pd1","raw_coxnet_fixed","none","OS","months",120,61,"2798","2142","0","4940","0.56639676113360327","ok"
+"Melanoma","BulkRNABERT",2,"liu_2019_pd1","bulkrnabert_mlp_cox","none","OS","months",120,61,"2719","2221","0","4940","0.55040485829959507","ok"
+"Melanoma","BulkFormer",2,"liu_2019_pd1","bulkformer_mean_cox","none","OS","months",120,61,"2557","2383","0","4940","0.51761133603238862","ok"
 "Melanoma","Coxnet",3,"liu_2019_pd1","raw_coxnet_fixed","combat_transductive","OS","months",120,61,"2794","2146","0","4940","0.56558704453441289","ok"
+"Melanoma","BulkRNABERT",3,"liu_2019_pd1","bulkrnabert_mlp_cox","combat_transductive","OS","months",120,61,"2481","2459","0","4940","0.50222672064777329","ok"
+"Melanoma","BulkFormer",3,"liu_2019_pd1","bulkformer_mean_cox","combat_transductive","OS","months",120,61,"2296","2644","0","4940","0.46477732793522264","ok"
 "Melanoma","Coxnet",2,"farshidfar_2022_gse190113","raw_coxnet_fixed","none","OS","months",101,49,"1344","1514","0","2858","0.47025892232330302","ok"
+"Melanoma","BulkRNABERT",2,"farshidfar_2022_gse190113","bulkrnabert_mlp_cox","none","OS","months",101,49,"1318","1540","0","2858","0.46116165150454869","ok"
+"Melanoma","BulkFormer",2,"farshidfar_2022_gse190113","bulkformer_mean_cox","none","OS","months",101,49,"1242","1616","0","2858","0.43456962911126662","ok"
 "Melanoma","Coxnet",3,"farshidfar_2022_gse190113","raw_coxnet_fixed","combat_transductive","OS","months",101,49,"1350","1508","0","2858","0.47235829251224637","ok"
+"Melanoma","BulkRNABERT",3,"farshidfar_2022_gse190113","bulkrnabert_mlp_cox","combat_transductive","OS","months",101,49,"1495","1363","0","2858","0.52309307207837641","ok"
+"Melanoma","BulkFormer",3,"farshidfar_2022_gse190113","bulkformer_mean_cox","combat_transductive","OS","months",101,49,"1276","1582","0","2858","0.44646606018194546","ok"
 "Melanoma","Coxnet",2,"jayawardana_2015_gse54467","raw_coxnet_fixed","none","OS","months",79,48,"1386","1090","0","2476","0.55977382875605819","ok"
+"Melanoma","BulkRNABERT",2,"jayawardana_2015_gse54467","bulkrnabert_mlp_cox","none","OS","months",79,48,"1437","1039","0","2476","0.5803715670436187","ok"
+"Melanoma","BulkFormer",2,"jayawardana_2015_gse54467","bulkformer_mean_cox","none","OS","months",79,48,"1155","1321","0","2476","0.46647819063004847","ok"
 "Melanoma","Coxnet",3,"jayawardana_2015_gse54467","raw_coxnet_fixed","combat_transductive","OS","months",79,48,"1417","1059","0","2476","0.57229402261712436","ok"
+"Melanoma","BulkRNABERT",3,"jayawardana_2015_gse54467","bulkrnabert_mlp_cox","combat_transductive","OS","months",79,48,"1006","1470","0","2476","0.40630048465266555","ok"
+"Melanoma","BulkFormer",3,"jayawardana_2015_gse54467","bulkformer_mean_cox","combat_transductive","OS","months",79,48,"1210","1266","0","2476","0.48869143780290791","ok"
 "Melanoma","Coxnet",2,"jonsson_2010_gse22153","raw_coxnet_fixed","none","OS","months",53,46,"638","708","0","1346","0.4739970282317979","ok"
+"Melanoma","BulkRNABERT",2,"jonsson_2010_gse22153","bulkrnabert_mlp_cox","none","OS","months",53,46,"703","643","0","1346","0.5222882615156017","ok"
+"Melanoma","BulkFormer",2,"jonsson_2010_gse22153","bulkformer_mean_cox","none","OS","months",53,46,"602","744","0","1346","0.44725111441307575","ok"
 "Melanoma","Coxnet",3,"jonsson_2010_gse22153","raw_coxnet_fixed","combat_transductive","OS","months",53,46,"656","690","0","1346","0.48736998514115903","ok"
+"Melanoma","BulkRNABERT",3,"jonsson_2010_gse22153","bulkrnabert_mlp_cox","combat_transductive","OS","months",53,46,"546","800","0","1346","0.40564635958395245","ok"
+"Melanoma","BulkFormer",3,"jonsson_2010_gse22153","bulkformer_mean_cox","combat_transductive","OS","months",53,46,"565","781","0","1346","0.41976225854383353","ok"
 "Melanoma","Coxnet",2,"riaz_2017_gse91061","raw_coxnet_fixed","none","OS","months",51,34,"587","501","0","1088","0.53952205882352944","ok"
+"Melanoma","BulkRNABERT",2,"riaz_2017_gse91061","bulkrnabert_mlp_cox","none","OS","months",51,34,"559","529","0","1088","0.51378676470588236","ok"
+"Melanoma","BulkFormer",2,"riaz_2017_gse91061","bulkformer_mean_cox","none","OS","months",51,34,"502","586","0","1088","0.46139705882352944","ok"
 "Melanoma","Coxnet",3,"riaz_2017_gse91061","raw_coxnet_fixed","combat_transductive","OS","months",51,34,"552","536","0","1088","0.50735294117647056","ok"
+"Melanoma","BulkRNABERT",3,"riaz_2017_gse91061","bulkrnabert_mlp_cox","combat_transductive","OS","months",51,34,"511","577","0","1088","0.46966911764705888","ok"
+"Melanoma","BulkFormer",3,"riaz_2017_gse91061","bulkformer_mean_cox","combat_transductive","OS","months",51,34,"532","556","0","1088","0.48897058823529416","ok"
 "Melanoma","Coxnet",2,"gide_2019_ici","raw_coxnet_fixed","none","OS","months",73,29,"717","755","0","1472","0.48709239130434778","ok"
+"Melanoma","BulkRNABERT",2,"gide_2019_ici","bulkrnabert_mlp_cox","none","OS","months",73,29,"599","873","0","1472","0.40692934782608692","ok"
+"Melanoma","BulkFormer",2,"gide_2019_ici","bulkformer_mean_cox","none","OS","months",73,29,"786","686","0","1472","0.53396739130434789","ok"
 "Melanoma","Coxnet",3,"gide_2019_ici","raw_coxnet_fixed","combat_transductive","OS","months",73,29,"711","761","0","1472","0.48301630434782605","ok"
+"Melanoma","BulkRNABERT",3,"gide_2019_ici","bulkrnabert_mlp_cox","combat_transductive","OS","months",73,29,"714","758","0","1472","0.48505434782608692","ok"
+"Melanoma","BulkFormer",3,"gide_2019_ici","bulkformer_mean_cox","combat_transductive","OS","months",73,29,"915","557","0","1472","0.62160326086956519","ok"
 "Melanoma","Coxnet",2,"vanallen_2015_ctla4","raw_coxnet_fixed","none","OS","months",40,27,"362","325","0","687","0.52692867540029109","ok"
+"Melanoma","BulkRNABERT",2,"vanallen_2015_ctla4","bulkrnabert_mlp_cox","none","OS","months",40,27,"404","283","0","687","0.58806404657933042","ok"
+"Melanoma","BulkFormer",2,"vanallen_2015_ctla4","bulkformer_mean_cox","none","OS","months",40,27,"304","383","0","687","0.44250363901018919","ok"
 "Melanoma","Coxnet",3,"vanallen_2015_ctla4","raw_coxnet_fixed","combat_transductive","OS","months",40,27,"361","326","0","687","0.52547307132459964","ok"
+"Melanoma","BulkRNABERT",3,"vanallen_2015_ctla4","bulkrnabert_mlp_cox","combat_transductive","OS","months",40,27,"342","345","0","687","0.49781659388646293","ok"
+"Melanoma","BulkFormer",3,"vanallen_2015_ctla4","bulkformer_mean_cox","combat_transductive","OS","months",40,27,"323","364","0","687","0.470160116448326","ok"

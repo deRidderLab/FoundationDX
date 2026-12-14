@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Plot same-CMS-subtype neighbors in TCGA colon cancer across M1000 pretraining."""
+"""Plot same-CMS-subtype neighbors in TCGA colon cancer across FoundationDX encoder pretraining."""
 
 import argparse
 from pathlib import Path

@@ -13,6 +13,7 @@ from tempfile import TemporaryDirectory
 FIGURE_ROOT = Path(__file__).resolve().parents[1]
 TRAJECTORY_CODE = FIGURE_ROOT.parent / "probes" / "m1000_trajectory" / "code"
 SOURCE = "cancer_pathway_patient_kich_kirc_relative_epochs"
+PAIRED_GRID = dict(left=.105, right=.965, bottom=.218, top=.714, wspace=.17)
 
 
 def example_values(probe, scores, labels, weights, contrast, epoch_labels):
@@ -42,8 +43,9 @@ def draw_panel(probe, data, measurements=None):
     from plot_inputs import DATA
 
     fig = plt.figure(figsize=(10.7, 5.05))
-    grid = fig.add_gridspec(1, 2, left=.105, right=.965, bottom=.218, top=.714, wspace=.17)
+    grid = fig.add_gridspec(1, 2, **PAIRED_GRID)
     axes = grid.subplots(sharey=True)
+    fig.text(.01, .943, "g", fontsize=16, weight="bold")
     fig.text(.048, .943, "Pathway neighborhoods in individual tumors", fontsize=16, weight="bold")
     handles = [
         Line2D([], [], lw=.9, marker="o", ms=3, color=probe.BLUE, alpha=.42, label="One tumor, paired"),
@@ -79,7 +81,7 @@ def draw_panel(probe, data, measurements=None):
     axes[0].set_ylabel("Excess same-pathway neighbors\nrelative to other cancers", labelpad=7)
     if measurements is None:
         layer = fig.add_axes((0, 0, 1, 1), zorder=-1)
-        layer.imshow(plt.imread(DATA / "3c_paired_marks.png"), extent=(0, 1, 0, 1), aspect="auto",
+        layer.imshow(plt.imread(DATA / "1g_paired_marks.png"), extent=(0, 1, 0, 1), aspect="auto",
                      interpolation="none")
         layer.set_axis_off()
     return fig
@@ -98,7 +100,7 @@ def write_marks(fig):
             paired_line = isinstance(artist, Line2D) and artist.get_alpha() == .20
             paired_point = isinstance(artist, PathCollection) and artist.get_alpha() == .40
             artist.set_visible(paired_line or paired_point)
-    fig.savefig(DATA / "3c_paired_marks.png", format="png", dpi=220, transparent=True)
+    fig.savefig(DATA / "1g_paired_marks.png", format="png", dpi=220, transparent=True)
 
 
 def run_pathway_panel(panel, source_name, description):
@@ -189,4 +191,4 @@ def run_pathway_panel(panel, source_name, description):
 
 
 if __name__ == "__main__":
-    run_pathway_panel("3c", SOURCE, __doc__)
+    run_pathway_panel("1g", SOURCE, __doc__)

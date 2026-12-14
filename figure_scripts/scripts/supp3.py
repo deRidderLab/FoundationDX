@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Plot annotated gene partner retrieval in Reactome and KEGG across M1000 pretraining."""
+"""Plot Reactome and KEGG gene partner retrieval across FoundationDX encoder pretraining."""
 
 import argparse
 from pathlib import Path

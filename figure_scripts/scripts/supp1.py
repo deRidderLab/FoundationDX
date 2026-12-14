@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draw the three M1000 pretraining probes from the saved 576k trajectory."""
+"""Draw three probes of the FoundationDX encoder over its pretraining trajectory."""
 
 import argparse
 from datetime import datetime, timezone
@@ -65,8 +65,8 @@ def draw(data):
                             top=1 - 0.94 / height, height_ratios=row_weights,
                             hspace=row_gap / (np.mean(row_weights) * row_unit), wspace=0.33)
     positions = (grid[0, 0], grid[0, 1], grid[1, 0], grid[1, 1], grid[2, :], grid[3, :])
-    fig.text(0.105, 1 - 0.42 / height, f"M1000 128D: three probes through {limit:,} updates",
-             fontsize=19, color=INK, fontweight="bold")
+    fig.text(0.105, 1 - 0.42 / height, f"Three probes of the 128D FoundationDX encoder over {limit:,} updates",
+             fontsize=17.5, color=INK, fontweight="bold")
     for (panel, title, ylabel), position in zip(PANELS, positions, strict=True):
         ax = fig.add_subplot(position)
         ax.set_title(title, loc="left", fontsize=11, fontweight="bold", color=INK, pad=12)

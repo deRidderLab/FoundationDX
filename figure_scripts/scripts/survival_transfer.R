@@ -126,7 +126,7 @@ evaluate_cancer <- function(cancer, read_panel_predictions, tcga_keys, external_
   if (!identical(sort(unique(tcga$fold)), 1:5) ||
       any(tcga$branch != "tcga" | tcga$correction != "none" | tcga$endpoint != "PFS" |
             tcga$cohort != paste0("TCGA_", tcga_code)) ||
-      anyDuplicated(tcga$patient_id) || anyDuplicated(tcga$sample_id)) {
+      anyDuplicated(tcga[c("model", "patient_id")]) || anyDuplicated(tcga[c("model", "sample_id")])) {
     stop("Expected five disjoint TCGA PFS test folds for ", tcga_keys$model, " in ", tcga_code, call. = FALSE)
   }
   folds <- lapply(1:5, function(fold) {
@@ -138,10 +138,11 @@ evaluate_cancer <- function(cancer, read_panel_predictions, tcga_keys, external_
   if (!setequal(external$cohort, cohorts) ||
       !setequal(external$correction, external_keys$correction) ||
       any(external$branch != "external" | external$task != task | external$fold != 0L) ||
-      anyDuplicated(external[c("correction", "cohort", "sample_id")])) {
+      anyDuplicated(external[c("model", "correction", "cohort", "sample_id")])) {
     stop("External predictions differ from the published TCGA-trained design for ", task, call. = FALSE)
   }
-  fits_per_arm <- vapply(split(external$source_job_id, external$correction), function(ids) {
+  fits <- interaction(external$model, external$correction, drop = TRUE)
+  fits_per_arm <- vapply(split(external$source_job_id, fits), function(ids) {
     length(unique(ids))
   }, integer(1))
   if (any(fits_per_arm != 1L)) stop("Expected one TCGA fit job per correction in ", task, call. = FALSE)
@@ -359,4 +360,7 @@ run_coxnet_panel <- function(panel, title, metric) {
                      colon_dirs = "colon/results", decimals = 4L, title = title, metric = metric)
 }
 
-if (sys.nframe() == 0L) run_coxnet_panel("1a", "a   Raw-expression Coxnet across domains", "auc")
+run_bulkrnabert_panel <- function(panel, title, metric) {
+  run_transfer_panel(panel = panel, model = "BulkRNABERT", family = "bulkrnabert",
+                     tcga_model = "bulkrnabert_mlp_cox", decimals = 4L, title = title, metric = metric)
+}

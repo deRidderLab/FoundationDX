@@ -2,7 +2,7 @@
   "access": {
     "full_model_training": "not rerun",
     "open_panel_sources": [
-      "1c",
+      "1a",
       "2a",
       "4f"
     ],
@@ -32,31 +32,41 @@
     "tensors_compared_to_training_state": 126
   },
   "paper_figures": {
-    "indexed_pdfs": 36,
+    "indexed_pdfs": 34,
     "panels": {
       "1a": {
-        "fraction_luminance_difference_over_20": 0.0,
-        "mean_absolute_rgb": 0.0,
-        "text_spans": 290
+        "sha256": "69f45ecf037cfbdc09fdccbd521a3153b324e2ce95928f218e13057df76b54c8",
+        "status": "supplied_artwork"
       },
       "1b": {
         "fraction_luminance_difference_over_20": 0.0,
         "mean_absolute_rgb": 0.0,
-        "text_spans": 280
+        "text_spans": 431
       },
       "1c": {
-        "sha256": "f818f0b5d10c8aa7d0e35cafff2c4079f8ff99942c74cee90b668f192e4ba386",
-        "status": "supplied_artwork"
-      },
-      "1d": {
         "fraction_luminance_difference_over_20": 0.0,
         "mean_absolute_rgb": 0.0,
         "text_spans": 34
       },
-      "1e": {
+      "1d": {
         "fraction_luminance_difference_over_20": 0.0,
         "mean_absolute_rgb": 0.0,
         "text_spans": 314
+      },
+      "1e": {
+        "fraction_luminance_difference_over_20": 0.0,
+        "mean_absolute_rgb": 0.0,
+        "text_spans": 36
+      },
+      "1f": {
+        "fraction_luminance_difference_over_20": 0.0,
+        "mean_absolute_rgb": 0.0,
+        "text_spans": 24
+      },
+      "1g": {
+        "fraction_luminance_difference_over_20": 0.0,
+        "mean_absolute_rgb": 0.0,
+        "text_spans": 38
       },
       "2a": {
         "sha256": "b6cf9860afe0834b6e0414ef8be054468d21aa8a33b8fe207c996c0965c9a910",
@@ -70,37 +80,7 @@
       "2c": {
         "fraction_luminance_difference_over_20": 0.0,
         "mean_absolute_rgb": 0.0,
-        "text_spans": 361
-      },
-      "2c-e": {
-        "fraction_luminance_difference_over_20": 0.0,
-        "mean_absolute_rgb": 0.0,
-        "text_spans": 442
-      },
-      "2d": {
-        "fraction_luminance_difference_over_20": 0.0,
-        "mean_absolute_rgb": 0.0,
-        "text_spans": 73
-      },
-      "2e": {
-        "fraction_luminance_difference_over_20": 0.0,
-        "mean_absolute_rgb": 0.0,
-        "text_spans": 74
-      },
-      "3a": {
-        "fraction_luminance_difference_over_20": 0.00612130525754605,
-        "mean_absolute_rgb": 0.6554501616236553,
-        "text_spans": 35
-      },
-      "3b": {
-        "fraction_luminance_difference_over_20": 0.0020989111898202808,
-        "mean_absolute_rgb": 0.25436817671666156,
-        "text_spans": 23
-      },
-      "3c": {
-        "fraction_luminance_difference_over_20": 0.006746514428219531,
-        "mean_absolute_rgb": 0.6102496082997663,
-        "text_spans": 37
+        "text_spans": 478
       },
       "4a": {
         "fraction_luminance_difference_over_20": 0.0,
@@ -134,47 +114,62 @@
       "Figure1": {
         "fraction_luminance_difference_over_20": 0.0,
         "mean_absolute_rgb": 0.0,
-        "text_spans": 662
+        "text_spans": 228
       },
       "Figure2": {
         "fraction_luminance_difference_over_20": 0.0,
         "mean_absolute_rgb": 0.0,
-        "text_spans": 502
+        "text_spans": 487
       },
       "Figure4": {
         "fraction_luminance_difference_over_20": 0.0,
         "mean_absolute_rgb": 0.0,
-        "text_spans": 163
+        "text_spans": 131
       },
       "supp1": {
         "fraction_luminance_difference_over_20": 0.0,
         "mean_absolute_rgb": 0.0,
-        "text_spans": 104
+        "text_spans": 105
       },
       "supp10": {
         "fraction_luminance_difference_over_20": 0.0,
         "mean_absolute_rgb": 0.0,
-        "text_spans": 461
+        "text_spans": 459
       },
       "supp11": {
         "fraction_luminance_difference_over_20": 0.0,
         "mean_absolute_rgb": 0.0,
-        "text_spans": 472
+        "text_spans": 470
       },
       "supp12": {
         "fraction_luminance_difference_over_20": 0.0,
         "mean_absolute_rgb": 0.0,
-        "text_spans": 475
+        "text_spans": 473
       },
       "supp13": {
         "fraction_luminance_difference_over_20": 0.0,
         "mean_absolute_rgb": 0.0,
-        "text_spans": 797
+        "text_spans": 793
       },
       "supp14": {
         "fraction_luminance_difference_over_20": 0.0,
         "mean_absolute_rgb": 0.0,
-        "text_spans": 2598
+        "text_spans": 2742
+      },
+      "supp15": {
+        "fraction_luminance_difference_over_20": 0.0,
+        "mean_absolute_rgb": 0.0,
+        "text_spans": 242
+      },
+      "supp16": {
+        "fraction_luminance_difference_over_20": 0.0,
+        "mean_absolute_rgb": 0.0,
+        "text_spans": 340
+      },
+      "supp17": {
+        "fraction_luminance_difference_over_20": 0.0,
+        "mean_absolute_rgb": 0.0,
+        "text_spans": 431
       },
       "supp2": {
         "fraction_luminance_difference_over_20": 0.0,
@@ -194,31 +189,27 @@
       "supp5": {
         "fraction_luminance_difference_over_20": 0.0,
         "mean_absolute_rgb": 0.0,
-        "text_spans": 147
+        "text_spans": 149
       },
       "supp7": {
         "fraction_luminance_difference_over_20": 0.0,
         "mean_absolute_rgb": 0.0,
-        "text_spans": 289
-      },
-      "supp8": {
-        "fraction_luminance_difference_over_20": 0.0,
-        "mean_absolute_rgb": 0.0,
-        "text_spans": 291
+        "text_spans": 435
       },
       "supp9": {
         "fraction_luminance_difference_over_20": 0.0,
         "mean_absolute_rgb": 0.0,
-        "text_spans": 281
+        "text_spans": 280
       }
     },
-    "plot_input_bytes": 906899,
-    "public_input_manifest_sha256": "0a44c01fe295dfe8d28f25cf6d2148789596fed3fd5de333ddfdde5c2c72e6c2",
-    "public_plot_inputs": 70,
-    "tcga_2c_to_2e": {
+    "plot_input_bytes": 1948605,
+    "public_input_manifest_sha256": "bc7301dd64c29b635def0bd3ad51c144675fd83a431be26b63bb4cc7388c7996",
+    "public_plot_inputs": 55,
+    "tcga_2c": {
       "cancers": 25,
+      "comparators": 4,
       "evaluated_folds_per_model": 118,
-      "input_tables_rebuilt_byte_identical": 9,
+      "input_tables_rebuilt_byte_identical": 3,
       "scheduled_folds_per_model": 125
     }
   },

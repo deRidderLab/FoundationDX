@@ -30,7 +30,7 @@
 !/figure_scripts/scripts/*.R
 !/figure_scripts/scripts/*.py
 !/figure_scripts/figures/*.pdf
-!/figure_scripts/figures/Figure[124].md
+/figure_scripts/figures/**/*.md
 !/figure_scripts/*.md
 !/figure_scripts/*.py
 !/figure_scripts/index.csv
@@ -154,7 +154,8 @@ archive/
 !/probes/m1000_trajectory/results/figure_verification/four_probes_probe2_between_0_to_576000.npz
 
 # Exact additional release evidence and aggregate figure artwork.
-!/figure_scripts/plot_data/3c_paired_marks.png
+!/figure_scripts/plot_data/1g_paired_marks.png
+!/figure_scripts/plot_data/bulk_expression_workflow.pdf
 !/mutation_tasks/paper.py
 !/mutation_tasks/outputs/tasks/task_panel_top100.csv
 !/Pretraining/M1000_128D_best_validation_step_558000/EXPORT_MANIFEST.json

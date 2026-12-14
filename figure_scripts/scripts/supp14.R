@@ -4,7 +4,7 @@ script_arg <- grep("^--file=", commandArgs(), value = TRUE)
 script_file <- normalizePath(sub("^--file=", "", script_arg), mustWork = TRUE)
 figure_root <- dirname(dirname(script_file))
 source(file.path(dirname(script_file), "4e.R"), local = TRUE)
-source(file.path(dirname(script_file), "1a.R"), local = TRUE)
+source(file.path(dirname(script_file), "survival_transfer.R"), local = TRUE)
 source(file.path(dirname(script_file), "plot_tables.R"), local = TRUE)
 
 ablation_arms <- rbind(
@@ -17,7 +17,7 @@ ablation_arms <- rbind(
     route = "direct",
     correction = "none",
     setting = 2:5,
-    label = c("Mean pooling", "Max pooling", "Epoch-0 M1000 + bilinear",
+    label = c("Mean pooling", "Max pooling", "Untrained encoder + bilinear",
               "Fixed 128D random projection + bilinear"),
     prediction_root = c(rep(".", 3L), "reports/random_projection")
   )
@@ -48,7 +48,7 @@ draw_ablation <- function(cohorts, design, metric, limits) {
   rows <- cohort_rows(cohorts, means, delta_columns)
   comparators <- ablation_arms$model[-1L]
   pooling <- comparators[1:2]
-  headings <- c("Pooling\nSame checkpoint", "Pretraining\nEpoch 0 + bilinear",
+  headings <- c("Pooling\nSame checkpoint", "Untrained encoder\nEpoch 0 + bilinear",
                 "Random projection\nFixed 128D + bilinear")
   columns <- setNames(factor(headings[c(1L, 1L, 2L, 3L)], levels = headings), comparators)
   colors <- setNames(c("#593B5E", "#A45124", "#216D80", "#216D80"), comparators)
@@ -89,10 +89,10 @@ draw_ablation <- function(cohorts, design, metric, limits) {
     scale_size_identity() +
     guides(colour = guide_legend(override.aes = list(size = 2.7))) +
     coord_cartesian(xlim = limits) +
-    labs(title = "S14   M1000 survival ablations",
+    labs(title = "S14   FoundationDX survival ablations",
          subtitle = paste(design_labels[[design]], metric_labels[[metric]], sep = "  |  "),
-         x = "Pretrained bilinear − comparator", y = NULL,
-         caption = "Checkpoint at 558,000 updates. Direct inputs without ComBat. Cohort means weight cohorts equally.") +
+         x = "FoundationDX − comparator", y = NULL,
+         caption = "FoundationDX and pooling use the encoder at 558,000 updates. Direct inputs without ComBat. Cohort means weight cohorts equally.") +
     theme_minimal(base_size = 10, base_family = "sans") +
     theme(
       text = element_text(colour = ink), axis.text = element_text(colour = ink),

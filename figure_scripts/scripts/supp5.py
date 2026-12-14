@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draw Supplementary Figure 5 from the released M1000 128D model configuration."""
+"""Draw Supplementary Figure 5 from the released 128D FoundationDX encoder configuration."""
 
 import argparse
 import json
@@ -32,7 +32,7 @@ def read_release():
                 "decoder": "mlp", "loss": "combined", "disjoint": True}
     if (model["architecture"] != "shared_encoder" or arm["context_genes"] != arm["target_genes"]
             or any(arm[key] != value for key, value in expected.items())):
-        raise ValueError("The release does not match the shared M1000 pretraining architecture")
+        raise ValueError("The release does not match the shared FoundationDX encoder architecture")
     return model, arm, config["loss"], info
 
 
@@ -251,9 +251,9 @@ def draw():
     FigureCanvasAgg(fig)
     ax = fig.add_axes((0, 0, 1, 1), xlim=(0, WIDTH), ylim=(HEIGHT, 0))
     ax.set_axis_off()
-    label(ax, 27, 30, f"M1000 {model['d_model']}D architecture and pretraining", 22.5, bold=True)
+    label(ax, 27, 30, f"Architecture of the {model['d_model']}D FoundationDX encoder", 22.5, bold=True)
     label(ax, WIDTH - 27, 30, "Supplementary Figure 5", 10.5, color=MUTED, align="right")
-    label(ax, 27, 55, f"Validation-selected checkpoint  ·  Epoch {info['epoch']:g}  ·  "
+    label(ax, 27, 55, f"Pretraining checkpoint selected by validation  ·  Epoch {info['epoch']:g}  ·  "
           f"{info['step']:,} updates  ·  {info['parameters']:,} parameters", 11, color=MUTED)
     line(ax, [(27, 72), (WIDTH - 27, 72)])
     draw_encoder(ax, model, arm)
@@ -282,7 +282,7 @@ def main():
         with mpl.rc_context({"font.family": "DejaVu Sans", "pdf.fonttype": 42}):
             fig = draw()
             pdf = work / "supp5.pdf"
-            fig.savefig(pdf, format="pdf", metadata={"Title": "M1000 128D architecture and pretraining",
+            fig.savefig(pdf, format="pdf", metadata={"Title": "Architecture of the 128D FoundationDX encoder",
                                                      "CreationDate": None, "ModDate": None})
             pdf.replace(output)
     print(f"Wrote {output}")

@@ -29,4 +29,4 @@ def draw_panel(probe, data):
 
 
 if __name__ == "__main__":
-    import_module("3c").run_pathway_panel("supp2", SOURCE, __doc__)
+    import_module("1g").run_pathway_panel("supp2", SOURCE, __doc__)

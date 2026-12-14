@@ -2,7 +2,7 @@
 
 script_arg <- grep("^--file=", commandArgs(), value = TRUE)
 script_file <- normalizePath(sub("^--file=", "", script_arg), mustWork = TRUE)
-source(file.path(dirname(script_file), "1a.R"), local = TRUE)
+source(file.path(dirname(script_file), "survival_transfer.R"), local = TRUE)
 
 run_m1000_bilinear_panel <- function(panel, title, metric) {
   run_transfer_panel(panel = panel, model = "M1000 bilinear", family = "m1000",

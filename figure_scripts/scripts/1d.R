@@ -65,6 +65,14 @@ load_scores <- function(summary_path, random_forest_sources) {
   list(rows = scores, n_tasks = nrow(reference), random_forest_source = rf_source)
 }
 
+load_benchmark_scores <- function(figure_root) {
+  m1000 <- dirname(figure_root)
+  load_scores(file.path(m1000, "mutation_tasks/outputs/results/all_summary_long.csv"), c(
+    file.path(m1000, "mutation_tasks/outputs/metrics/raw_expression/summary.csv"),
+    file.path(dirname(m1000), "foundationDX_d64/figure2_complete_final/outputs/results/all_summary_long.csv")
+  ))
+}
+
 draw_panel <- function(data) {
   ink <- "#24323C"
   ggplot(data$rows, aes(x = method, y = mean_auprc, fill = method)) +
@@ -74,7 +82,7 @@ draw_panel <- function(data) {
     scale_x_discrete(labels = setNames(methods$axis_label, methods$label)) +
     scale_y_continuous(limits = c(0, 1), breaks = seq(0, 1, by = 0.2), expand = expansion(add = 0.018)) +
     labs(
-      title = "e   TCGA mutation prediction",
+      title = "d   TCGA mutation prediction",
       x = NULL, y = "Mean AUPRC (trapezoidal)",
       caption = sprintf("Each box summarizes %d matched cancer–mutation tasks. Each task score averages five held-out folds.",
                         data$n_tasks)
@@ -95,7 +103,7 @@ draw_panel <- function(data) {
 main <- function() {
   args <- commandArgs(trailingOnly = TRUE)
   if (identical(args, "--help")) {
-    cat("Usage: Rscript 1e.R [--check]\nRun in r_env. --check reports task and method coverage.\n")
+    cat("Usage: Rscript 1d.R [--check]\nRun in r_env. --check reports task and method coverage.\n")
     return(invisible(NULL))
   }
   if (length(args) && !identical(args, "--check")) stop("Expected --check or no arguments.", call. = FALSE)
@@ -106,26 +114,21 @@ main <- function() {
   source(file.path(dirname(script_file), "plot_tables.R"), local = TRUE)
   suppressPackageStartupMessages(library(ggplot2))
   if (figure_mode == "redraw") {
-    rows <- read_table("1e", "scores")
+    rows <- read_table("1d", "scores")
     rows$method <- factor(rows$method, levels = methods$label)
     data <- list(rows = rows, n_tasks = length(unique(rows$task_id)))
   } else {
-    m1000 <- dirname(figure_root)
-    summary <- file.path(m1000, "mutation_tasks/outputs/results/all_summary_long.csv")
-    data <- load_scores(summary, c(
-      file.path(m1000, "mutation_tasks/outputs/metrics/raw_expression/summary.csv"),
-      file.path(dirname(m1000), "foundationDX_d64/figure2_complete_final/outputs/results/all_summary_long.csv")
-    ))
+    data <- load_benchmark_scores(figure_root)
     cat(nlevels(data$rows$method), "boxes across", data$n_tasks, "matched tasks\n")
     cat("Random forest source", data$random_forest_source, "\n")
     if (figure_mode == "prepare") {
-      save_table("1e", "scores", data$rows[c("task_id", "method", "mean_auprc")])
+      save_table("1d", "scores", data$rows[c("task_id", "method", "mean_auprc")])
       return(invisible(NULL))
     }
     if (identical(args, "--check")) return(invisible(NULL))
   }
-  pdf <- file.path(pdf_dir, "1e.pdf")
-  staged <- tempfile(".1e-", tmpdir = dirname(pdf), fileext = ".pdf")
+  pdf <- file.path(pdf_dir, "1d.pdf")
+  staged <- tempfile(".1d-", tmpdir = dirname(pdf), fileext = ".pdf")
   on.exit(unlink(staged))
   ggsave(staged, draw_panel(data), device = grDevices::cairo_pdf, width = 7.1, height = 4.85, units = "in")
   if (!file.rename(staged, pdf)) stop("Could not publish ", pdf, call. = FALSE)

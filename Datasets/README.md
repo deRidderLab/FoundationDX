@@ -2,7 +2,7 @@
 
 You can check the aggregate results in the paper using the tables included in this repository. Follow the [survival](../survival_complete/PAPER_RELEASE.md#check-the-public-results) or [mutation](../mutation_tasks/README.md#verify-the-paper-tables) verification instructions. These checks do not require patient-level data.
 
-[Data sources and citations](#data-sources-and-citations) · [File inventory](#finding-and-verifying-files) · [Benchmark inputs](#reproducing-the-benchmarks)
+[Data sources and citations](#data-sources-and-citations) · [ARCHS4 subset](#archs4-cancer-subset-for-pretraining) · [File inventory](#finding-and-verifying-files) · [Benchmark inputs](#reproducing-the-benchmarks)
 
 ## Data sources and citations
 
@@ -12,7 +12,7 @@ The links below point to the original studies, data archives and author-released
 
 | Data | Where to find them | Citation |
 | --- | --- | --- |
-| Human RNA-seq profiles used for pretraining | [ARCHS4 downloads](https://archs4.org/download) | [Lachmann et al., *Nature Communications* (2018)](https://doi.org/10.1038/s41467-018-03751-6) |
+| Human RNA-seq profiles used for pretraining | [ARCHS4 human gene-level v2.5](#archs4-cancer-subset-for-pretraining) | [Lachmann et al., *Nature Communications* (2018)](https://doi.org/10.1038/s41467-018-03751-6) |
 | The Cancer Genome Atlas (TCGA) | [NCI Genomic Data Commons (GDC)](https://portal.gdc.cancer.gov/) | [The Cancer Genome Atlas Research Network, *Nature Genetics* (2013)](https://doi.org/10.1038/ng.2764) |
 | TCGA clinical outcome reference | [Pan-Cancer Atlas](https://gdc.cancer.gov/about-data/publications/pancanatlas) | [Liu et al., *Cell* (2018)](https://doi.org/10.1016/j.cell.2018.02.052) |
 | Cancer driver gene reference | [IntOGen catalogue](https://www.intogen.org/download) | [Martínez-Jiménez et al., *Nature Reviews Cancer* (2020)](https://doi.org/10.1038/s41568-020-0290-x) |
@@ -24,7 +24,30 @@ The survival benchmark covers 25 TCGA projects. The mutation benchmark uses 16 o
 | Survival and mutation | [BLCA](https://portal.gdc.cancer.gov/projects/TCGA-BLCA), [BRCA](https://portal.gdc.cancer.gov/projects/TCGA-BRCA), [CESC](https://portal.gdc.cancer.gov/projects/TCGA-CESC), [COAD](https://portal.gdc.cancer.gov/projects/TCGA-COAD), [ESCA](https://portal.gdc.cancer.gov/projects/TCGA-ESCA), [HNSC](https://portal.gdc.cancer.gov/projects/TCGA-HNSC), [KIRC](https://portal.gdc.cancer.gov/projects/TCGA-KIRC), [LGG](https://portal.gdc.cancer.gov/projects/TCGA-LGG), [LIHC](https://portal.gdc.cancer.gov/projects/TCGA-LIHC), [LUAD](https://portal.gdc.cancer.gov/projects/TCGA-LUAD), [LUSC](https://portal.gdc.cancer.gov/projects/TCGA-LUSC), [PAAD](https://portal.gdc.cancer.gov/projects/TCGA-PAAD), [SARC](https://portal.gdc.cancer.gov/projects/TCGA-SARC), [STAD](https://portal.gdc.cancer.gov/projects/TCGA-STAD), [THCA](https://portal.gdc.cancer.gov/projects/TCGA-THCA), [UCEC](https://portal.gdc.cancer.gov/projects/TCGA-UCEC) |
 | Survival only | [GBM](https://portal.gdc.cancer.gov/projects/TCGA-GBM), [KIRP](https://portal.gdc.cancer.gov/projects/TCGA-KIRP), [OV](https://portal.gdc.cancer.gov/projects/TCGA-OV), [PCPG](https://portal.gdc.cancer.gov/projects/TCGA-PCPG), [PRAD](https://portal.gdc.cancer.gov/projects/TCGA-PRAD), [READ](https://portal.gdc.cancer.gov/projects/TCGA-READ), [SKCM](https://portal.gdc.cancer.gov/projects/TCGA-SKCM), [TGCT](https://portal.gdc.cancer.gov/projects/TCGA-TGCT), [THYM](https://portal.gdc.cancer.gov/projects/TCGA-THYM) |
 
-We pretrained FoundationDX on a subset of ARCHS4 and used curated TCGA expression matrices and labels for evaluation. The [asset inventory](asset_inventory.csv) identifies the prepared benchmark files. The clinical and driver gene references above provide background on the annotations. The repository does not include the full procedure for deriving the benchmark labels from the original records.
+We used curated TCGA expression matrices and labels for evaluation. The [asset inventory](asset_inventory.csv) identifies the prepared benchmark files. The clinical and driver gene references above provide background on the annotations. The repository does not include the full procedure for deriving the benchmark labels from the original records.
+
+### ARCHS4 cancer subset for pretraining
+
+We used the human gene-level **ARCHS4 v2.5** file, `human_gene_v2.5.h5`. This release uses Ensembl 107 annotations. The ARCHS4 release page lists its SHA-1 as `ae96de0519b9f008b0dc3a9f944ee9007daf2f6a`. [ARCHS4 versioned downloads](https://maayanlab.cloud/archs4/download.html)
+
+1. Read the HDF5 sample metadata and retain `transcriptomic` libraries with an ARCHS4 single-cell probability below 0.5. Require a tissue mention in the sample characteristics or source name. Exclude samples mentioning a cell line or cell type in the characteristics, source name, or title. This left 137,640 profiles.
+2. Expand the 50 most frequent descriptors in the GEO characteristics and combine the disease and disease-state fields. Exclude whole-name matches to human cell lines from Cellosaurus 51.0, using case-sensitive matching and skipping numeric names, `N`, and `NA`. Then exclude organoid and xenograft or explant mentions. These stages left 128,947, 126,941, and 124,666 profiles, respectively. [Cellosaurus release 51](https://zenodo.org/records/14527217) · [Bairoch (2018)](https://doi.org/10.7171/jbt.18-2902-002)
+3. Classify the remaining profiles by metadata keywords. Explicit healthy or cancer-adjacent normal terms take precedence over cancer terms, which take precedence over other disease terms. The notebook labeled unmatched profiles as healthy. The output contained **25,627 cancer**, 73,383 healthy, and 25,656 other-disease profiles. FoundationDX used the profiles classified as cancer by these rules.
+
+The original `ARCHS4_cleaning_cleaned2.ipynb` export from 10 February 2025 produced `cancer_samples_indices_20250210.txt`. It has one column of zero-based HDF5 sample indices, with 25,627 unique rows. Its SHA-256 is `a1764890fbcdd256103fd134adb246a7444a5ad856fdc4f3713df6bd97184e27`. The [standalone selector](archs4_cancer_subset.py) reproduced that index file byte for byte using the original ARCHS4 HDF5 and Cellosaurus inputs. Download `cellosaurus.txt` from release 51. The notebook copy uses LF line endings and the archived Zenodo copy uses CRLF. Their text matches after line-ending normalization.
+
+From the repository root, install the selector’s dependencies and run it with local copies of both inputs.
+
+```bash
+python -m pip install h5py numpy 'polars==1.33.1'
+python -B Datasets/archs4_cancer_subset.py \
+  --archs4 /path/to/human_gene_v2.5.h5 \
+  --cellosaurus /path/to/cellosaurus.txt \
+  --output cancer_samples_indices.tsv
+sha256sum cancer_samples_indices.tsv
+```
+
+The selector produces sample membership. Pretraining took log1p-transformed TPM from `archs4_cancer_tpm_protein_coding_log1p_transposed.csv`, selected 19,205 genes in the frozen order, and standardized them using training-set statistics. The frozen split contains 23,064 training profiles and 2,563 validation profiles. For exact continuation, use the original normalized arrays and their checksums described in the [pretraining guide](../Pretraining/README.md).
 
 ### External survival cohorts
 

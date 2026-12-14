@@ -162,6 +162,7 @@ archive/
 !/Pretraining/M1000_128D_best_validation_step_558000/EXPORT_MANIFEST.json
 !/figure_scripts/checksums.csv
 !/Datasets/build_asset_inventory.py
+!/Datasets/archs4_cancer_subset.py
 # Prune entire local-only trees so normal git status does not scan study outputs.
 /Datasets/*/
 /bring_your_own_data/outputs/

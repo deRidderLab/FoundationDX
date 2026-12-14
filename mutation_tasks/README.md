@@ -19,6 +19,8 @@ This checks the frozen task panel and published checksums, then recomputes 1,100
 - [Task-level means](outputs/results/all_summary_long.csv), [paired differences from raw logistic regression](outputs/results/delta_vs_raw.csv), and [summary of paired differences](outputs/results/paired_summary_vs_raw_lr.csv)
 - [Methods](outputs/results/methods.md) and [release receipt](outputs/manifest/release.json)
 
+Git contains aggregate results. The participant identifiers, binary labels, and fold assignments described in the original methods are in the authorized benchmark inputs and prediction export. [Verify individual predictions](#verify-individual-predictions)
+
 The paper includes [Figure 1c](../figure_scripts/figures/1c.pdf), [Figure 1d](../figure_scripts/figures/1d.pdf), [Figure 2b](../figure_scripts/figures/2b.pdf), and [Supplementary Figures 15](../figure_scripts/figures/supp15.pdf) and [16](../figure_scripts/figures/supp16.pdf). Collecting a completed run generates additional plots and bin values in `mutation_tasks/outputs/plots/`.
 
 ### Verify individual predictions

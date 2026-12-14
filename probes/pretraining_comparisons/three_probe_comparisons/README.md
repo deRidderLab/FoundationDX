@@ -8,11 +8,11 @@ Each page overlays the models for one pretraining axis on a shared set of six pa
 |---|---|
 | A and B · Probe 1 | Reactome and KEGG pathway-neighbor matches above analytic chance among the top 20, aggregated across 32 patients in each of 33 TCGA cancers. |
 | C and D · Probe 2 | Raw mean between-CMS cosine distance, with the six subtype-pair means weighted equally, in 370 TCGA COAD patients. C uses full contextual gene tokens. D uses each model’s native PMA slot at 64 or 128 dimensions. A–D show the saved pointwise 95% patient-bootstrap intervals. |
-| E and F · Probe 3 | Native matching energies for the same patient, another patient of the same cancer, and other cancers, followed by the two differences. This corresponds to Probe 4 in the original axis scoring files. The panel equally weights the 33 cancers. Native energy magnitudes depend on the trained loss and its scale. |
+| E and F · Probe 3 | E shows matching energy for the same patient, another patient of the same cancer, and a patient of another cancer. F shows the same-cancer energy minus self energy, and the other-cancer energy minus same-cancer energy. The calculation weights the 33 cancers equally. |
 
-The legend identifies the models on each page. For axes with several disjoint pairs, each pair has one color and its two models use different line styles and markers. Panel E separates the three matching conditions and panel F separates the two gap definitions. The plots within each panel share a vertical scale. On pages with several native energy objectives, interpret raw energy magnitudes within the objective listed for each model.
+The legend identifies the models on each page. When an axis has several disjoint pairs, each pair has one color and its two models use different line styles and markers. The plots within each panel share a vertical scale. The original measurements call patient matching Probe 4. Raw matching energy depends on the training objective and its scale, so interpret it within the objective listed for each model.
 
-Page 9 compares M1000 at 64D and 128D. The registered configurations differ only in embedding width. The 64D arm is the M1000 model also shown on page 5. The 128D pathway and energy scores come from the width study, and its raw between-CMS distances come from the trajectory export for the same checkpoints. These six ages have all measurements at both widths.
+Page 9 compares M1000 at 64D and 128D. The registered configurations differ only in embedding width. The 64D arm is the M1000 model also shown on page 5. The 128D pathway and energy scores come from the width study, and its raw between-CMS distances come from the trajectory export for the same checkpoints. All six checkpoints have measurements at both widths.
 
 | PDF page | Axis | Compared models |
 |---|---|---|
@@ -26,4 +26,4 @@ Page 9 compares M1000 at 64D and 128D. The registered configurations differ only
 | 8 | Expression decoder | B vs Q1 |
 | 9 | M1000 embedding width | M1000 64D vs M1000 128D |
 
-Reconstructing the table from the nine aggregate inputs requires the study archive. See the [input guide](../../provenance/RERUN_INPUTS.md) and [study asset manifest](../../../paper_release/study_assets.json).
+Redraw the nine-page PDF from the plotted values in GitHub. To reconstruct and verify that table, restore `probe-aggregate-sources.zip`, which contains the nine original aggregate inputs. [Redraw command](../../README.md#redraw-from-saved-measurements) · [Rerun inputs](../../provenance/RERUN_INPUTS.md)

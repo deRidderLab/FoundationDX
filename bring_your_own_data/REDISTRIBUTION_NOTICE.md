@@ -1,7 +1,9 @@
 # Release permissions
 
-The private release candidate contains M1000 parameters, model implementation, gene order, preprocessing constants, validation summaries and a synthetic reference. The separate training checkpoint includes optimizer state. Before public distribution, record permission and applicable licenses for the weights and code, pretraining-source conditions, and final authorship and citation.
+The BYOD wheel and Git checkout include the epoch-775 inference weights, model implementation, gene order, preprocessing statistics, and a synthetic reference. The original training checkpoint is a separate artifact and includes optimizer state.
 
-For provenance, the checksum-pinned preprocessing JSON retains the original training input path. Inference reads its bundled numeric statistics.
+The checksum-pinned preprocessing JSON retains the original training input path for provenance. Inference uses the bundled numerical statistics.
 
-The Ensembl mapping is acquired separately by authorized users. Its annotation source and redistribution terms are pending confirmation. The synthetic CSVs in this package are examples. Training, prediction and deployment outputs created with a reader’s own data belong in the reader’s workspace.
+Gene-symbol inputs work with the bundled model. Ensembl inputs require an authorized copy of the specific mapping used in the paper. Keep user-supplied expression, outcomes, predictions, and fitted downstream models in your own workspace. [Optional Ensembl mapping](assets/mappings/README.md)
+
+The project license, checkpoint and artwork redistribution permissions, applicable source-data terms, and final citation are tracked in the publication checklist. [Publication handoff](https://github.com/deRidderLab/FoundationDX/blob/main/paper_release/PUBLICATION.md#before-making-the-repository-public)

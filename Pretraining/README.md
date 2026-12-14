@@ -32,7 +32,7 @@ We used the name M1000 for FoundationDX during training. For BulkFormer and Bulk
 
 | Directory | What it contains |
 | --- | --- |
-| [M1000_128D_best_validation_step_558000](M1000_128D_best_validation_step_558000/) | Encoder, training and extraction code, configuration and validation history for the selected model. |
+| [M1000_128D_best_validation_step_558000](M1000_128D_best_validation_step_558000/) | Encoder, training and extraction code, configuration and validation history for the selected model. For the weights and smoke-test files used by these scripts, follow the restoration steps below. |
 | [M1000_128D_epoch0_reconstructed](M1000_128D_epoch0_reconstructed/provenance.json) | Record of how we reconstructed the untrained, seed-0 comparator. |
 | [M1000_128D_step_072000](M1000_128D_step_072000/config.json) | Configuration used to reconstruct epoch 0. Git includes only the configuration for this step. |
 | [autoencoders](autoencoders/model_code/AE_model.py) | Our ARCHS4 masked autoencoder baseline with a 1,028-dimensional latent representation. |
@@ -41,7 +41,7 @@ We used the name M1000 for FoundationDX during training. For BulkFormer and Bulk
 
 ## Restoring the training files
 
-The [original export instructions](M1000_128D_best_validation_step_558000/README.md) assume a complete model export. **Restore the export before running its smoke tests or extraction scripts.** The GitHub checkout includes the inference files under [BYOD](../bring_your_own_data/), but the training directory needs additional files.
+The README inside the checkpoint directory is part of the original portable export and describes that complete archive. In a GitHub checkout, the inference checkpoint, gene order, and preprocessing statistics are bundled under BYOD. **Restore the portable export before running its own smoke tests, feature extractor, or training script.** For the installable workflow on your own data, use the BYOD package. [Original export instructions](M1000_128D_best_validation_step_558000/README.md) · [BYOD quickstart](../bring_your_own_data/README.md#install-and-run-the-example)
 
 Obtain `m1000-epoch775-inference.zip`, `m1000-epoch775-training.pt` and `pretraining-support.zip` from the study’s authorized mirror. The [reproduction guide](../paper_release/REPRODUCTION.md#research-assets) lists the contents of each file. Place all three in one directory and run this command from the repository root.
 

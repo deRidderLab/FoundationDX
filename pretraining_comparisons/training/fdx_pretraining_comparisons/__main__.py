@@ -1,4 +1,4 @@
-"""Public commands for the registered axis study."""
+"""Public commands for the registered pretraining comparisons."""
 import argparse
 import json
 import os

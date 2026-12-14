@@ -27,7 +27,7 @@ def read_rows(relative):
 def members():
     packs = {}
     for name, registry, expected in (
-        ("axis-single-slot-checkpoints", "axis_study/checkpoints/registry.csv", 84),
+        ("axis-single-slot-checkpoints", "pretraining_comparisons/checkpoints/registry.csv", 84),
         ("m1000-trajectory-checkpoints", "probes/m1000_trajectory/checkpoints/registry.csv", 10),
     ):
         rows = [r for r in read_rows(registry) if r["weights"] == "installed"]
@@ -88,12 +88,23 @@ def transfer(src, dest=None):
     return checksum.hexdigest()
 
 
+def archive_member(path):
+    """Keep the original ZIP layout and checksums when building or reading study bundles."""
+    for current, original in (
+        ("pretraining_comparisons/checkpoints/", "axis_study/checkpoints/"),
+        ("probes/pretraining_comparisons/", "probes/axis_models/"),
+    ):
+        if path.startswith(current):
+            return original + path[len(current):]
+    return path
+
+
 def validate_layout(archive, entries):
     names = archive.namelist()
-    if sorted(names) != sorted(entries):
+    if sorted(names) != sorted(map(archive_member, entries)):
         raise ValueError("Unexpected ZIP inventory")
     for rel, record in entries.items():
-        if archive.getinfo(rel).file_size != record["bytes"]:
+        if archive.getinfo(archive_member(rel)).file_size != record["bytes"]:
             raise ValueError(f"Wrong size: {rel}")
 
 
@@ -101,15 +112,16 @@ def validate_members(bundle, entries):
     with zipfile.ZipFile(bundle) as archive:
         validate_layout(archive, entries)
         for rel, record in entries.items():
-            with archive.open(rel) as stream:
+            with archive.open(archive_member(rel)) as stream:
                 if transfer(stream) != record["sha256"]:
                     raise ValueError(f"Content mismatch: {rel}")
 
 
 def write_bundle(path, entries):
     with zipfile.ZipFile(path, "x", allowZip64=True) as archive:
-        for rel, expected in entries.items():
-            header = zipfile.ZipInfo(rel)
+        for rel in sorted(entries, key=archive_member):
+            expected = entries[rel]
+            header = zipfile.ZipInfo(archive_member(rel))
             header.create_system = 3
             header.external_attr = 0o100644 << 16
             source = checked_path(rel, ROOT)
@@ -190,7 +202,7 @@ def restore(bundle, destination, verify_only=False):
                     continue
                 stage = Path(temp) / rel
                 stage.parent.mkdir(parents=True, exist_ok=True)
-                with archive.open(rel) as src, stage.open("xb") as out:
+                with archive.open(archive_member(rel)) as src, stage.open("xb") as out:
                     if transfer(src, out) != record["sha256"]:
                         raise ValueError(f"Content mismatch: {rel}")
                 staged.append((stage, dest, record["sha256"]))

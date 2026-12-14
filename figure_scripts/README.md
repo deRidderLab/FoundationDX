@@ -1,6 +1,6 @@
 # Paper figures
 
-The panel index covers the numbered panels, fifteen supplements and three A4 layouts. Panels 1a, 2a and 4f use supplied PDF artwork. Supplementary 1 shows the selected three-probe training trajectory. The nine-page axis comparison has its own script and measured values. [Panel index](index.csv) · [Axis comparison](../probes/axis_models/three_probe_comparisons/README.md)
+The panel index covers the numbered panels, fifteen supplements and three A4 layouts. Panels 1a, 2a and 4f use supplied PDF artwork. Supplementary 1 shows the selected three-probe training trajectory. The nine-page pretraining comparison has its own script and measured values. [Panel index](index.csv) · [Pretraining comparisons](../probes/pretraining_comparisons/three_probe_comparisons/README.md)
 
 ## Final A4 figures
 

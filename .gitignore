@@ -42,10 +42,10 @@
 !/probes/README.md
 !/probes/shared/replay.py
 !/probes/shared/code/**/*.py
-!/probes/axis_models/**/*.py
-!/probes/axis_models/three_probe_comparisons/README.md
-!/probes/axis_models/three_probe_comparisons/plotted_values.csv
-!/probes/axis_models/three_probe_comparisons/axis_study_three_probes.pdf
+!/probes/pretraining_comparisons/**/*.py
+!/probes/pretraining_comparisons/three_probe_comparisons/README.md
+!/probes/pretraining_comparisons/three_probe_comparisons/plotted_values.csv
+!/probes/pretraining_comparisons/three_probe_comparisons/pretraining_comparisons_three_probes.pdf
 !/probes/m1000_trajectory/code/**/*.py
 !/probes/m1000_trajectory/README.md
 !/probes/m1000_trajectory/checkpoints/registry.csv
@@ -55,12 +55,12 @@
 !/probes/provenance/RERUN_INPUTS.md
 !/probes/provenance/files.csv
 !/probes/provenance/EXPORT_MANIFEST.json
-!/axis_study/README.md
-!/axis_study/checkpoints/registry.csv
-!/axis_study/training/**/*.py
-!/axis_study/training/**/*.sbatch
-!/axis_study/training/fdx_axis_study/config.json
-!/axis_study/training/fdx_axis_study/science_protocol.json
+!/pretraining_comparisons/README.md
+!/pretraining_comparisons/checkpoints/registry.csv
+!/pretraining_comparisons/training/**/*.py
+!/pretraining_comparisons/training/**/*.sbatch
+!/pretraining_comparisons/training/fdx_pretraining_comparisons/config.json
+!/pretraining_comparisons/training/fdx_pretraining_comparisons/science_protocol.json
 
 !/Pretraining/README.md
 !/Pretraining/M1000_128D_best_validation_step_558000/**/*.py

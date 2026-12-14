@@ -1,4 +1,4 @@
-"""Stage and verify the checksum-bound 64D axis training runtime in a separate directory."""
+"""Stage and verify the checksum-bound 64D pretraining comparisons runtime in a separate directory."""
 import argparse
 import contextlib
 import csv
@@ -71,8 +71,15 @@ def candidates(name, row, mirror, export, overlay):
         path = safe_path(ROOT, row["path"], allow_internal_links=True)
         if path.is_file():
             yield lambda: path.open("rb")
-        if overlay and row["path"] in overlay.NameToInfo:
-            yield lambda: overlay.open(row["path"])
+        if overlay:
+            # Earlier replacement archives used the original installation layout.
+            current = row["path"]
+            legacy = current.replace("pretraining_comparisons/training/fdx_pretraining_comparisons/",
+                                     "axis_study/training/fdx_axis_study/").replace(
+                                         "probes/pretraining_comparisons/", "probes/axis_models/")
+            for member in dict.fromkeys((current, legacy)):
+                if member in overlay.NameToInfo:
+                    yield lambda member=member: overlay.open(member)
     if mirror:
         path = safe_path(mirror, name)
         if path.is_file():

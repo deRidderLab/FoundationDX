@@ -15,10 +15,10 @@ import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-AXIS = ROOT / "probes/axis_models/three_probe_comparisons"
+AXIS = ROOT / "probes/pretraining_comparisons/three_probe_comparisons"
 TRAJECTORY = ROOT / "probes/m1000_trajectory"
 SELECTED = "three_probes_probe2_between_0_to_576000"
-LAYOUT = Path(__file__).with_name("probe_axis_layout.json")
+LAYOUT = Path(__file__).with_name("pretraining_comparisons_layout.json")
 TABLE = AXIS / "plotted_values.csv"
 
 
@@ -48,7 +48,7 @@ def draw_axis(output):
 
     layout = json.loads(LAYOUT.read_text())
     if hashlib.sha256(TABLE.read_bytes()).hexdigest() != layout["table_sha256"]:
-        raise ValueError("Changed axis-study measurements")
+        raise ValueError("Changed pretraining comparison measurements")
     axes, models = layout["axes"], layout["models"]
     groups = defaultdict(list)
     keys = set()
@@ -59,11 +59,11 @@ def draw_axis(output):
                 if row[name] != "":
                     row[name] = float(row[name])
                     if not math.isfinite(row[name]):
-                        raise ValueError("Invalid axis-study measurement")
+                        raise ValueError("Invalid pretraining comparison measurement")
             key = row["arm"], row["panel"], row["metric"]
             identity = (*key, row["step"])
             if identity in keys:
-                raise ValueError("Duplicate axis-study measurement")
+                raise ValueError("Duplicate pretraining comparison measurement")
             keys.add(identity)
             groups[key].append(row)
     if (len(axes), len(models), len(keys)) != (9, 15, 810) or axes[-1]["axis"] != "embedding_width":
@@ -72,7 +72,7 @@ def draw_axis(output):
         group.sort(key=lambda r: r["step"])
     mod = axis_module()
     plt.rcParams.update({"font.family":"DejaVu Sans", "pdf.fonttype":42})
-    name = "axis_study_three_probes.pdf"
+    name = "pretraining_comparisons_three_probes.pdf"
     with PdfPages(output / name, metadata={"Title":"Three probes across single-slot PMA pretraining models"}) as pdf:
         for axis in axes:
             mod.draw_axis(plt, pdf, axis, models, groups)

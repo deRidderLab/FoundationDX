@@ -36,7 +36,7 @@ class PaperSource:
     @contextmanager
     def stage(self, output, members):
         output = Path(output).resolve()
-        protected = [self.home / name for name in ("Pretraining", "probes", "axis_study")]
+        protected = [self.home / name for name in ("Pretraining", "probes", "pretraining_comparisons")]
         if any(output == p or p in output.parents for p in protected):
             raise ValueError("Choose a redraw output outside the installed source directories")
         output.mkdir(parents=True, exist_ok=True)

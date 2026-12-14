@@ -40,7 +40,7 @@ def read_sources():
     for key in (INDEX, P1, P2, ENERGIES, WIDTH_STUDY, *WIDTH_CONFIGS.values(), WIDTH_METRICS, WIDTH_BETWEEN):
         path = M1000 / manifest[key]["path"]
         if hashlib.sha256(path.read_bytes()).hexdigest() != manifest[key]["sha256"]:
-            raise ValueError(f"Changed axis-study source: {key}")
+            raise ValueError(f"Changed pretraining comparison source: {key}")
         sources[key] = path
     index = json.loads(sources[INDEX].read_text())
     models = {r["arm"]: dict(r, embedding_dim=64) for r in index["models"] if int(r["pma_slots"]) == 1}
@@ -305,7 +305,7 @@ def main():
         import matplotlib.pyplot as plt
         from matplotlib.backends.backend_pdf import PdfPages
         plt.rcParams.update({"font.family":"DejaVu Sans","pdf.fonttype":42})
-        name="axis_study_three_probes.pdf"
+        name="pretraining_comparisons_three_probes.pdf"
         with PdfPages(temp/name,metadata={"Title":"Three probes across single-slot PMA pretraining models"}) as pdf:
             for spec in axes:
                 draw_axis(plt, pdf, spec, models, groups)

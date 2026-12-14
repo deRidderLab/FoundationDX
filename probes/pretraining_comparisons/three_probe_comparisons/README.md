@@ -1,6 +1,6 @@
-# Three probes across single-slot PMA pretraining models
+# Pretraining comparisons across three probes
 
-[Open the nine-page figure PDF](axis_study_three_probes.pdf) · [Plotted values](plotted_values.csv) · [Redraw script](plot.py)
+[Open the nine-page figure PDF](pretraining_comparisons_three_probes.pdf) · [Plotted values](plotted_values.csv) · [Redraw script](plot.py)
 
 Each page overlays the models for one pretraining axis on a shared set of six panels. The nine axes cover 16 registered pairwise comparisons and 15 distinct models, each with a single PMA slot. All pages use seed 0 at 0, 1,800, 3,600, 7,200, 18,000 and 36,000 optimizer updates. Models used in several comparisons appear once in the data table, which contains 810 measurements across 90 model/checkpoint positions.
 

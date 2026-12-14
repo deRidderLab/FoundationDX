@@ -217,13 +217,11 @@
   },
   "pretraining_comparisons_replay": {
     "arm": "M1000",
-    "missing_or_wrong_digest": [
-      "fdx_attention_study/biology/prepared/programs.npz"
-    ],
+    "missing_or_wrong_digest": [],
     "required_inputs": 48,
-    "training_ready": false,
+    "training_ready": true,
     "verified_from_checkout_and_archives": 43,
-    "verified_with_local_source_mirror": 47,
+    "verified_with_local_source_mirror": 48,
     "verified_with_shared_pretraining_arrays": 45
   },
   "probe_figures": {

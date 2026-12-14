@@ -46,6 +46,6 @@ python -B paper_release/probe_figures.py redraw --output paper_outputs/probes
 
 **Restore checkpoints.** The [registry](checkpoints/registry.csv) lists six checkpoints for each of the 14 core models. The `installed` flag describes the original study environment. Git includes the registry and [checksums](../paper_release/study_assets.json). To obtain the 84 weight files, follow the [restoration instructions](../paper_release/REPRODUCTION.md#research-assets) for `axis-single-slot-checkpoints.zip`.
 
-**Rerun training.** The [replay guide](../paper_release/PRETRAINING_COMPARISONS_REPLAY.md) explains how to verify the inputs and restart a 64-dimensional model. With the probe archives and the verified source mirror, staging and check verified 47 of 48 required files. The original `programs.npz` is the remaining requirement.
+**Rerun training.** The [replay guide](../paper_release/PRETRAINING_COMPARISONS_REPLAY.md) explains how to verify the inputs and restart a 64-dimensional model. With the probe archives and the verified source mirror, staging and check verified all 48 required files.
 
 [Training code](training/fdx_pretraining_comparisons/train.py) · [Model definitions](training/fdx_pretraining_comparisons/models.py) · [Scientific protocol](training/fdx_pretraining_comparisons/science_protocol.json)

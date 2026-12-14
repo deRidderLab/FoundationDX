@@ -4,15 +4,11 @@ This guide covers the registered 64D comparisons. The native arms used 36,000 up
 
 ## Check which inputs you have
 
-A fresh checkout with the original probe export and the single-slot replacement ZIP stages **43 of the 48** required files. With the verified shared ARCHS4 `train.npy` and `val.npy`, staging reaches **45 of 48**. A full training replay needs these three additional files at their original paths.
+A fresh checkout with the original probe export and the single-slot replacement ZIP stages **43 of the 48** required files. The verified source mirror adds the shared ARCHS4 `train.npy` and `val.npy`, the frozen KEGG library and the TCGA annotation workbook. Staging with that mirror reaches **47 of 48**.
 
-| Relative path in the source mirror | Role |
-|---|---|
-| `enrichr_libraries/KEGG_2021_Human.gmt` | Frozen pathway annotation |
-| `fdx_attention_study/biology/prepared/programs.npz` | Frozen biological program arrays |
-| `fdx_tcga_probes/TCGA.annot.xlsx` | Frozen TCGA annotation workbook |
+The only outstanding file is `fdx_attention_study/biology/prepared/programs.npz`. Its expected SHA-256 is `db35cc3a046e33be0290fadca725d7a493f44cde03228796766b859a339d81cb`. Supply the original array bundle under that path in the mirror. [Scientific protocol](../pretraining_comparisons/training/fdx_pretraining_comparisons/science_protocol.json)
 
-Use the original files that match the [scientific protocol](../pretraining_comparisons/training/fdx_pretraining_comparisons/science_protocol.json). The current [Enrichr download](https://maayanlab.cloud/Enrichr/geneSetLibrary?mode=text&libraryName=KEGG_2021_Human) returned a different SHA-256 from the archived GMT.
+The frozen `KEGG_2021_Human.gmt` was recovered from the `fdx_two_probes_with_pathways` export. The recovered `TCGA.annot.xlsx` workbook also matches its pinned hash. Both belong in the authorized source mirror.
 
 ### How this relates to the 128D model
 
@@ -24,7 +20,7 @@ Use the original files that match the [scientific protocol](../pretraining_compa
 
 The probe export and the 128D portable ZIP record identical SHA-256 hashes for `train.npy` and `val.npy`. Both models use these same normalized ARCHS4 arrays, with 23,064 training profiles and 2,563 validation profiles over 19,205 genes. Get a single verified copy from the original preparation. Neither ZIP includes the arrays. The additional KEGG, biological program and TCGA annotation requirements belong to the 64D replay protocol. [ARCHS4 cohort preparation](../Datasets/README.md#archs4-cancer-subset-for-pretraining)
 
-Request the original probe export, the curated replacement ZIP and the shared prepared arrays from the study data custodian. To complete staging, supply the remaining three checksum-matched files in the authorized source mirror. [Input inventory and access](../probes/provenance/RERUN_INPUTS.md)
+Request the original probe export, the curated replacement ZIP, and the authorized mirror from the study data custodian. The mirror should supply the shared prepared arrays, frozen KEGG annotation, and TCGA workbook. Add the remaining `programs.npz` to complete staging. [Input inventory and access](../probes/provenance/RERUN_INPUTS.md)
 
 ## Stage and verify the inputs
 

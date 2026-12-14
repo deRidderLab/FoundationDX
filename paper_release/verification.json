@@ -218,13 +218,12 @@
   "pretraining_comparisons_replay": {
     "arm": "M1000",
     "missing_or_wrong_digest": [
-      "enrichr_libraries/KEGG_2021_Human.gmt",
-      "fdx_attention_study/biology/prepared/programs.npz",
-      "fdx_tcga_probes/TCGA.annot.xlsx"
+      "fdx_attention_study/biology/prepared/programs.npz"
     ],
     "required_inputs": 48,
     "training_ready": false,
     "verified_from_checkout_and_archives": 43,
+    "verified_with_local_source_mirror": 47,
     "verified_with_shared_pretraining_arrays": 45
   },
   "probe_figures": {

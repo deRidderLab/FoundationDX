@@ -11,22 +11,30 @@ The general limit is 10 MiB per file. The index checker allows the specific 16.9
 
 Public distribution is pending lab approval of the project license, checkpoint redistribution terms, supplied artwork credits and final citation. BulkFormer includes an MIT license. BulkRNABERT includes a CC BY-NC-SA 4.0 notice. Review those terms for the bundled source and preserve both notices. The Ensembl mapping is supplied separately by authorized users. Record the approved access routes and version-specific identifiers when they are available. [Redistribution notice](../bring_your_own_data/REDISTRIBUTION_NOTICE.md)
 
-## BYOD 1.0.0 draft release
+## Verify the BYOD assets
 
-Build the wheel from the packaging commit in a clean export. From the repository root, use a Python 3.11+ build environment with `build` installed. These commands create the wheel and checksum in `dist/v1.0.0/`.
+From `bring_your_own_data/`, run `python install_assets.py` to check the 13 bundled inference files against the [asset manifest](../bring_your_own_data/assets/release.json). The 16.99 MiB checkpoint matches all 126 learned tensors in the step-558,000 training checkpoint. The separate training checkpoint includes AdamW and recovery state.
+
+Run `python -m pytest -q tests` from the same directory in the BYOD environment. The reference test checks preprocessing and contextual and pooled embeddings against the original synthetic fixture. It also fits a bilinear head on two synthetic samples and checks the predictions after reloading the saved bundle. [Verification record](VERIFICATION.md)
+
+From a checkout with the complete original training export, `python -B bring_your_own_data/build_release.py` reproduces the inference ZIP mirrors and the separate training checkpoint in `release_assets/` when run from the repository root.
+
+## BYOD wheel release
+
+Build the wheel from the tagged packaging commit in a clean export. From the repository root, use a Python 3.11+ build environment with `build` installed. These commands build the v1.0.0 wheel and generate its checksum in `dist/v1.0.0/`.
 
 ```bash
 release_dir="$PWD/dist/v1.0.0"
 mkdir -p "$release_dir"
 build_dir=$(mktemp -d)
-git archive HEAD bring_your_own_data | tar -xf - -C "$build_dir"
+git archive 063636931c459891211910913e908c52a75dee14 bring_your_own_data | tar -xf - -C "$build_dir"
 python -m build --wheel --outdir "$release_dir" "$build_dir/bring_your_own_data"
 (cd "$release_dir" && sha256sum foundationdx_byod-1.0.0-py3-none-any.whl > SHA256SUMS)
 ```
 
 The build verifies every inference file against the release manifest and checks wheel contents against the source. Before uploading, install the wheel in a fresh environment outside the checkout, then follow the reader quickstart. Compare the 20 synthetic held-out predictions with the checkout run, including sample IDs, fold assignments, classes and probabilities. [Reader quickstart](../bring_your_own_data/README.md)
 
-From the tested packaging commit, a maintainer authenticated to GitHub with write access can push the commit, create the draft, and check the uploaded bytes. Use a fresh download directory for verification. The tag and package version are both 1.0.0.
+The published v1.0.0 release contains the wheel and its checksum. The commands below record its upload workflow. For a future release, update the version, tag, and asset paths, and run from the tested packaging commit. Use a fresh download directory to verify the uploaded bytes. [FoundationDX BYOD v1.0.0](https://github.com/deRidderLab/FoundationDX/releases/tag/v1.0.0)
 
 ```bash
 set -e

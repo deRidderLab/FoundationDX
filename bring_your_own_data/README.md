@@ -1,10 +1,10 @@
 # Bring your own data to FoundationDX
 
-Use the frozen 128-dimensional M1000 encoder and a supervised low-rank bilinear head for binary classification, multiclass classification, regression, or survival. The encoder was selected by minimum full-validation pretraining loss at epoch 775, step 558,000. Its ordered input contains 19,205 genes. Deployment, scaling and fitting use the same local Python package in the CLI and notebook.
+FoundationDX BYOD fits a low-rank bilinear head for binary classification, multiclass classification, regression, or survival. It uses the frozen 128-dimensional M1000 encoder selected by pretraining validation loss at epoch 775 (558,000 updates).
 
-## Quickstart
+## Install and run the example
 
-Download the version 1.0.0 wheel and `SHA256SUMS` from the FoundationDX GitHub release. In a Python 3.11+ environment, run these commands from the download directory. The wheel includes the frozen encoder, gene order and normalization statistics.
+Download `foundationdx_byod-1.0.0-py3-none-any.whl` and `SHA256SUMS` from the release. The wheel includes the encoder, its gene order, and its frozen normalization statistics. Use Python 3.11 or later and run these commands from the download directory. [FoundationDX BYOD v1.0.0](https://github.com/deRidderLab/FoundationDX/releases/tag/v1.0.0)
 
 ```bash
 sha256sum --check SHA256SUMS
@@ -15,28 +15,56 @@ foundationdx-byod run --config config.json --preflight-only
 foundationdx-byod run --config config.json
 ```
 
-The example fits a binary classification head on 20 synthetic samples. Find the held-out scores in `outputs/<run_name>/predictions.csv` and the fitted head in `outputs/<run_name>/deployment/`. To use the notebook, install the wheel with its notebook extra (`python -m pip install './foundationdx_byod-1.0.0-py3-none-any.whl[notebook]'` from the download directory) and open `notebooks/BYOD_quickstart.ipynb` in your study.
+The example uses 20 synthetic samples for binary classification. The run writes held-out predictions to `outputs/<run_name>/predictions.csv`, evaluation scores to `metrics.csv`, and a fitted model bundle to `deployment/` in the same run directory.
 
-For your own data, set `input.expression` and `input.outcomes` in the study’s `config.json`, choose a new `run_name`, and configure the task columns and expression scale. The example uses just 12 genes to illustrate the file format. **Set `input.allow_low_overlap` to `false` for real data.** Preflight reports how many of the 19,205 genes matched and estimates token storage. Once the dependencies are installed, the gene-symbol workflow runs offline.
+For Jupyter, add the notebook dependencies by installing the wheel with `python -m pip install './foundationdx_byod-1.0.0-py3-none-any.whl[notebook]'` from the download directory. Open `notebooks/BYOD_quickstart.ipynb` in the study created by `init`.
 
-### Run directly from a checkout
+## Use your own data
 
-From `bring_your_own_data/`, the original commands also run the bundled example.
+Supply two CSV or TSV files for training. Give each sample a unique ID and put one numeric column per gene in the expression file. Put outcomes in a separate file with the same sample IDs. These two rows illustrate the layout used by the binary example.
 
-```bash
-conda env create -f environment.yml
-conda activate foundationdx-byod
-python run_byod.py --preflight-only
-python run_byod.py
+**Expression**
+
+```csv
+sample_id,A1BG,A1CF,A2M
+S01,2.10,0.21,7.02
+S02,2.42,0.20,7.31
 ```
 
-## Inputs and evaluation
+**Outcomes**
 
-Supply a CSV or TSV with one sample per row, a unique sample-ID column and one numeric column per gene. Supply labels or survival outcomes in a separate table keyed by sample ID. Gene symbols work immediately. Ensembl IDs require the original, checksum-pinned annotation mapping. Point `FOUNDATIONDX_ENSEMBL_MAPPING` at an authorized copy, for example with `export FOUNDATIONDX_ENSEMBL_MAPPING=/path/to/ensembl_to_symbol.csv`. The CLI and deployment API verify its SHA-256 when reading Ensembl inputs. The mapping provenance is recorded under [assets/mappings](assets/mappings/README.md).
+```csv
+sample_id,response
+S01,nonresponder
+S02,responder
+```
 
-Declare the expression scale as TPM, natural-log log1p TPM, log2(TPM + 1), or preprocessed log-expression using the corresponding option in the notebook. The encoder applies its frozen pretraining statistics. Missing model genes receive standardized zero. The schema requires explicit positive and negative labels for binary tasks. Survival data require a binary event indicator and strictly positive follow-up time.
+In `config.json`, set `input.expression`, `input.outcomes`, and `input.sample_id_column`. Relative paths are resolved from the directory containing the config. Choose a new `run_name` and set `task.type` and `task.columns` for your outcome. Binary classification requires explicit positive and negative labels in `task.mappings`. For survival, supply strictly positive follow-up times and an event column with `1` for observed events and `0` for censoring.
 
-Use `nested_cv` for out-of-fold evaluation and a deployment refit, `external_validation` to tune on the training cohort and score an independent cohort, and `predict_only` to score new samples using a previously saved head. The notebook and [configuration schema](schemas/config.schema.json) document fields for all modes.
+Choose `input.scale` to match the expression values you supply.
+
+| `input.scale` | Expression values |
+|---|---|
+| `tpm` | TPM |
+| `log1p_tpm` | Natural log of TPM + 1 |
+| `log2_tpm_plus_1` | Base-2 log of TPM + 1 |
+| `log_expression` | Preprocessed log-expression, such as log-transformed microarray intensities |
+
+The encoder uses its frozen pretraining statistics and gives missing model genes standardized zero. The synthetic example uses only 12 genes. **Set `input.allow_low_overlap` to `false` for your data.** Preflight reports how many of the 19,205 genes matched and estimates token storage. Once the dependencies are installed, the gene-symbol workflow runs offline.
+
+For Ensembl IDs, point `FOUNDATIONDX_ENSEMBL_MAPPING` at an authorized copy of the mapping. The package checks its SHA-256 when loading it. [Mapping provenance](assets/mappings/README.md)
+
+```bash
+export FOUNDATIONDX_ENSEMBL_MAPPING=/path/to/ensembl_to_symbol.csv
+```
+
+## Choose how to evaluate
+
+- `nested_cv` scores held-out folds and fits a deployment model on all labeled samples.
+- `external_validation` tunes and fits on the training cohort and scores an independent cohort supplied in `external.expression` and `external.outcomes`.
+- `predict_only` scores new samples using a previously saved bundle in `deployment.bundle`.
+
+Survival evaluation reports Harrell’s C-index. You can also load a saved bundle from Python. [Configuration schema](schemas/config.schema.json)
 
 ```python
 from foundationdx_byod import load_deployment, predict
@@ -45,10 +73,15 @@ model = load_deployment("outputs/my_run/deployment")
 predictions = predict(model, "new_expression.tsv", output_path="new_predictions.csv")
 ```
 
-## Validation and packaging
+## Run from a checkout
 
-Run `python -m pytest -q tests` in the BYOD environment. The paper test verifies native preprocessing, contextual token and pooled embeddings against the original synthetic fixture, then fits and saves a two-sample synthetic bilinear head. It reloads the deployment and checks its predictions on the same input.
+The FoundationDX Git checkout includes the inference files. From `bring_your_own_data/`:
 
-[Asset identities](assets/release.json) pin the 13 inference files. The 16.99 MiB checkpoint contains all 126 learned tensors from the best-validation training state. The original training file also contained AdamW and recovery state. Run `python install_assets.py` to verify every bundled file. Maintainers with the complete original training export can use `build_release.py` to reproduce the optional distribution archives.
+```bash
+conda env create -f environment.yml
+conda activate foundationdx-byod
+python run_byod.py --preflight-only
+python run_byod.py
+```
 
-The [redistribution notice](REDISTRIBUTION_NOTICE.md) and [citation](CITATION.md) describe pending public release metadata and permissions.
+See the [maintainer guide](../paper_release/PUBLICATION.md#verify-the-byod-assets) for package verification, and the [citation notes](CITATION.md) and [redistribution notice](REDISTRIBUTION_NOTICE.md) for reuse.

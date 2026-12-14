@@ -1,19 +1,83 @@
-# Benchmark data
+# Datasets and references
 
-The public [asset inventory](asset_inventory.csv) records the expected relative path, source, access route, size and SHA-256 for the benchmark tables, cohort matrices, reference files and authorized input manifests. It covers both survival and mutation. Per-specimen source filenames, clinical records and fold assignments live in the authorized input mirrors. A hydrated installation can reproduce this inventory with `python -B Datasets/build_asset_inventory.py --data-root /path/to/authorized/repository` from the M1000 root.
+You can check the aggregate results in the paper using the tables included in this repository. Follow the [survival](../survival_complete/PAPER_RELEASE.md#check-the-public-results) or [mutation](../mutation_tasks/README.md#verify-the-paper-tables) verification instructions. These checks do not require patient-level data.
 
-## External and leave-one-dataset-out survival
+[Data sources and citations](#data-sources-and-citations) · [File inventory](#finding-and-verifying-files) · [Benchmark inputs](#reproducing-the-benchmarks)
 
-The selected clinical tables, frozen expression panels and original study-level source provenance live under `melanoma/`, `soft_tissue_sarcoma/`, `breast/` and `colon/` in an authorized installation. The executable cohort inventory gives clinical paths, source types, grouping, and eligibility. Study accession identifiers appear there when applicable. [Cohort inventory](../survival_complete/workflow/config/datasets.json)
+## Data sources and citations
 
-Restore the study-specific `m1000` and `native` matrices together with their ordered samples, genes, and preprocessing records. The staged GSE21050 and GSE30929 cohorts each have both panels. The colon release excludes GSE17537 (six events). The GSE40018/GSE40021 and Liu/Van Allen group assignments must be preserved across folds. The benchmarks use references under `references/`, including expression for external-transfer training, annotation maps, gene lists and the frozen ARCHS4 normalization reference.
+The links below point to the original studies, data archives and author-released files. If you reuse a dataset, cite the linked study and report the accession or release you used. Some archives require an access application.
 
-## TCGA progression-free survival
+### Pretraining and TCGA
 
-The original 25-cancer benchmark uses the registered TCGA expression, PFS labels, and locked fold files documented in the frozen input inventory. Entries beginning with `../foundationDX_d64/` give their locations relative to M1000 in the hydrated layout. The workspace also has a separate `PFS_TCGA/` source label collection (32 CSVs). The expanded SKCM pipeline consumes `PFS_TCGA/pfs_SKCM.csv`, together with the primary, metastatic and annotation inputs pinned by `workflow/config/tcga_skcm.json`. Place authorized expression copies in `PFS_TCGA/skcm_source_expression/` using the registered filenames. The current SKCM benchmark includes 454 patients and 322 PFS events. [SKCM input contract](../survival_complete/workflow/config/tcga_skcm.json)
+| Data | Where to find them | Citation |
+| --- | --- | --- |
+| Human RNA-seq profiles used for pretraining | [ARCHS4 downloads](https://archs4.org/download) | [Lachmann et al., *Nature Communications* (2018)](https://doi.org/10.1038/s41467-018-03751-6) |
+| The Cancer Genome Atlas (TCGA) | [NCI Genomic Data Commons (GDC)](https://portal.gdc.cancer.gov/) | [The Cancer Genome Atlas Research Network, *Nature Genetics* (2013)](https://doi.org/10.1038/ng.2764) |
+| TCGA clinical outcome reference | [Pan-Cancer Atlas](https://gdc.cancer.gov/about-data/publications/pancanatlas) | [Liu et al., *Cell* (2018)](https://doi.org/10.1016/j.cell.2018.02.052) |
+| Cancer driver gene reference | [IntOGen catalogue](https://www.intogen.org/download) | [Martínez-Jiménez et al., *Nature Reviews Cancer* (2020)](https://doi.org/10.1038/s41568-020-0290-x) |
 
-## Access and verification
+The survival benchmark covers 25 TCGA projects. The mutation benchmark uses 16 of those projects. Each code below links to its GDC project page.
 
-The canonical survival split and detailed input manifests are `survival_complete/workflow/config/jobs.json` and `input_records.json`. The latter contains per-specimen filenames and 1,017 input records spanning the external TCGA inputs, Datasets, models and survival inputs. Its exact bytes and checksum are in the public inventory. For mutation, the protected `mutation_tasks/outputs/manifest/import_manifest.json` lists the complete 27,667-file imported benchmark, including 16 tumor-type TPM matrices. Restore controlled inputs from the originating study or its authorized project mirror.
+| Benchmarks | TCGA projects |
+| --- | --- |
+| Survival and mutation | [BLCA](https://portal.gdc.cancer.gov/projects/TCGA-BLCA), [BRCA](https://portal.gdc.cancer.gov/projects/TCGA-BRCA), [CESC](https://portal.gdc.cancer.gov/projects/TCGA-CESC), [COAD](https://portal.gdc.cancer.gov/projects/TCGA-COAD), [ESCA](https://portal.gdc.cancer.gov/projects/TCGA-ESCA), [HNSC](https://portal.gdc.cancer.gov/projects/TCGA-HNSC), [KIRC](https://portal.gdc.cancer.gov/projects/TCGA-KIRC), [LGG](https://portal.gdc.cancer.gov/projects/TCGA-LGG), [LIHC](https://portal.gdc.cancer.gov/projects/TCGA-LIHC), [LUAD](https://portal.gdc.cancer.gov/projects/TCGA-LUAD), [LUSC](https://portal.gdc.cancer.gov/projects/TCGA-LUSC), [PAAD](https://portal.gdc.cancer.gov/projects/TCGA-PAAD), [SARC](https://portal.gdc.cancer.gov/projects/TCGA-SARC), [STAD](https://portal.gdc.cancer.gov/projects/TCGA-STAD), [THCA](https://portal.gdc.cancer.gov/projects/TCGA-THCA), [UCEC](https://portal.gdc.cancer.gov/projects/TCGA-UCEC) |
+| Survival only | [GBM](https://portal.gdc.cancer.gov/projects/TCGA-GBM), [KIRP](https://portal.gdc.cancer.gov/projects/TCGA-KIRP), [OV](https://portal.gdc.cancer.gov/projects/TCGA-OV), [PCPG](https://portal.gdc.cancer.gov/projects/TCGA-PCPG), [PRAD](https://portal.gdc.cancer.gov/projects/TCGA-PRAD), [READ](https://portal.gdc.cancer.gov/projects/TCGA-READ), [SKCM](https://portal.gdc.cancer.gov/projects/TCGA-SKCM), [TGCT](https://portal.gdc.cancer.gov/projects/TCGA-TGCT), [THYM](https://portal.gdc.cancer.gov/projects/TCGA-THYM) |
 
-Public aggregate checks and authorized reproduction commands are documented in the [survival guide](../survival_complete/PAPER_RELEASE.md) and [mutation guide](../mutation_tasks/README.md).
+We pretrained FoundationDX on a subset of ARCHS4 and used curated TCGA expression matrices and labels for evaluation. The [asset inventory](asset_inventory.csv) identifies the prepared benchmark files. The clinical and driver gene references above provide background on the annotations. The repository does not include the full procedure for deriving the benchmark labels from the original records.
+
+### External survival cohorts
+
+| Cancer | Dataset and access | Citation |
+| --- | --- | --- |
+| Breast | METABRIC · [EGA EGAS00000000083](https://ega-archive.org/studies/EGAS00000000083) · [cBioPortal](https://www.cbioportal.org/study/summary?id=brca_metabric) | [Curtis et al., *Nature* (2012)](https://doi.org/10.1038/nature10983) · [Pereira et al., *Nature Communications* (2016)](https://doi.org/10.1038/ncomms11479) · [Rueda et al., *Nature* (2019)](https://doi.org/10.1038/s41586-019-1007-8) |
+| Breast | SCAN-B · [GEO GSE96058](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE96058) | [Brueffer et al., *JCO Precision Oncology* (2018)](https://doi.org/10.1200/PO.17.00135) |
+| Colon | [GEO GSE14333](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE14333) | [Jorissen et al., *Clinical Cancer Research* (2009)](https://doi.org/10.1158/1078-0432.CCR-09-1431) |
+| Colon | [GEO GSE33113](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE33113) | [de Sousa e Melo et al., *Cell Stem Cell* (2011)](https://doi.org/10.1016/j.stem.2011.10.008) |
+| Colon | [GEO GSE39582](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE39582) | [Marisa et al., *PLOS Medicine* (2013)](https://doi.org/10.1371/journal.pmed.1001453) |
+| Colon | Sidra–LUMC AC-ICAM (SILU) · [cBioPortal](https://www.cbioportal.org/study/summary?id=coad_silu_2022) | [Roelands et al., *Nature Medicine* (2023)](https://doi.org/10.1038/s41591-023-02324-5) |
+| Melanoma | [GEO GSE22153](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE22153) | [Jönsson et al., *Clinical Cancer Research* (2010)](https://doi.org/10.1158/1078-0432.CCR-09-2509) |
+| Melanoma | [GEO GSE54467](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE54467) | [Jayawardana et al., *International Journal of Cancer* (2015)](https://doi.org/10.1002/ijc.29047) |
+| Melanoma | Anti-CTLA-4 · [Expression](https://github.com/vanallenlab/VanAllen_CTLA4_Science_RNASeq_TPM) · [Clinical data](https://www.cbioportal.org/study/summary?id=skcm_dfci_2015) | [Van Allen et al., *Science* (2015)](https://doi.org/10.1126/science.aad0095) |
+| Melanoma | [GEO GSE91061](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE91061) | [Riaz et al., *Cell* (2017)](https://doi.org/10.1016/j.cell.2017.09.028) |
+| Melanoma | [ENA PRJEB23709](https://www.ebi.ac.uk/ena/browser/view/PRJEB23709) · [Expression](https://github.com/miabioinformatics/Gide_Quek_CancerCell2019) · [Clinical data](https://www.cbioportal.org/study/summary?id=mel_iatlas_gide_2019) | [Gide et al., *Cancer Cell* (2019)](https://doi.org/10.1016/j.ccell.2019.01.003) |
+| Melanoma | Anti-PD-1 · [Supplementary Data 2 and clinical tables](https://www.nature.com/articles/s41591-019-0654-5#Sec32) | [Liu et al., *Nature Medicine* (2019)](https://doi.org/10.1038/s41591-019-0654-5) |
+| Melanoma | [GEO GSE190113](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE190113) | [Farshidfar et al., *Nature Communications* (2022)](https://doi.org/10.1038/s41467-022-28566-4) |
+| Soft tissue sarcoma | [GEO GSE21050](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE21050) | [Chibon et al., *Nature Medicine* (2010)](https://doi.org/10.1038/nm.2174) |
+| Soft tissue sarcoma | [GEO GSE30929](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE30929) | [Gobble et al., *Cancer Research* (2011)](https://doi.org/10.1158/0008-5472.CAN-10-3588) |
+| Soft tissue sarcoma | [GEO GSE40018](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE40018) and [GSE40021](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE40021) | [Lagarde et al., *Journal of Clinical Oncology* (2013)](https://doi.org/10.1200/JCO.2012.46.0147) |
+| Soft tissue sarcoma | [GEO GSE72545](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE72545) | [Okada et al., *Cancer Discovery* (2016)](https://doi.org/10.1158/2159-8290.CD-15-1481) |
+| Soft tissue sarcoma | [GEO GSE271517](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE271517) | [Chen et al., *Advanced Science* (2024)](https://doi.org/10.1002/advs.202404510) |
+
+For leave-one-dataset-out evaluation, we held out the Liu and Van Allen melanoma cohorts together because they share [dbGaP phs000452](https://www.ncbi.nlm.nih.gov/projects/gap/cgi-bin/study.cgi?study_id=phs000452). We also held out GSE40018 and GSE40021 together as parts of the same [GEO SuperSeries GSE40025](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE40025).
+
+### Reference data for the representation probes
+
+| Reference | Resource | Citation |
+| --- | --- | --- |
+| Reactome pathways | [Reactome downloads](https://reactome.org/download/) | [Milacic et al., *Nucleic Acids Research* (2024)](https://doi.org/10.1093/nar/gkad1025) |
+| KEGG pathways | [KEGG PATHWAY](https://www.kegg.jp/kegg/pathway.html) · [KEGG_2021_Human in Enrichr](https://maayanlab.cloud/Enrichr/geneSetLibrary?mode=text&libraryName=KEGG_2021_Human) | [Kanehisa and Goto, *Nucleic Acids Research* (2000)](https://doi.org/10.1093/nar/28.1.27) |
+| Colorectal cancer consensus molecular subtypes (CMS) | [Study and supplementary files](https://www.nature.com/articles/nm.3967#Sec19) | [Guinney et al., *Nature Medicine* (2015)](https://doi.org/10.1038/nm.3967) |
+
+## Finding and verifying files
+
+The [asset inventory](asset_inventory.csv) lists the files used in both benchmarks. The `access` column tells you where to get each file.
+
+| Access | Where to find the file |
+| --- | --- |
+| `Git` | Included in this repository. |
+| `authorized source` | Obtain the file from the study or collection named in the `source` column, subject to its access requirements. |
+| `authorized mirror` | Request the exact file used in the paper from the study’s data custodian. |
+
+Use `expected_path` to locate each file relative to the repository root. Compare its size in bytes and SHA-256 checksum with the `bytes` and `sha256` columns. For a manifest, these values describe the manifest itself.
+
+## Reproducing the benchmarks
+
+To rerun training, use the same prepared inputs and fixed patient folds as the paper. The original study downloads alone do not include these fold assignments.
+
+- **Survival.** The [cohort sources](../figure_scripts/README.md#survival-cohort-labels) link the figure labels to the original studies. The [cohort configuration](../survival_complete/workflow/config/datasets.json) records eligibility and grouping. Follow the [survival guide](../survival_complete/PAPER_RELEASE.md#preview-or-rerun-a-study) to restore the inputs and folds.
+- **Mutation.** Follow the [mutation guide](../mutation_tasks/README.md#restore-benchmark-inputs) to restore and verify the prepared inputs from an authorized mirror.
+
+### TCGA melanoma (SKCM)
+
+The 25-cancer survival benchmark includes both primary and metastatic melanoma samples (454 patients, 322 progression-free survival events). Place the labels at `Datasets/PFS_TCGA/pfs_SKCM.csv` and the two expression matrices and annotation file in `Datasets/PFS_TCGA/skcm_source_expression/`. The [SKCM configuration](../survival_complete/workflow/config/tcga_skcm.json) lists the filenames and checksums.

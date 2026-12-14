@@ -32,7 +32,7 @@ BYOD supports binary and multiclass classification, regression, and survival. Th
 | How representations change during pretraining | [Probe results](probes/README.md) and [pretraining comparisons](pretraining_comparisons/README.md) |
 | Training setup and checkpoint selection | [FoundationDX pretraining](Pretraining/README.md) |
 
-The checkout includes plotting inputs, reference PDFs for the main figures and fifteen supplements, and aggregate benchmark tables. After setting up the environments for the workflows you want to check, run these commands from the repository root. [Reproduction guide](paper_release/REPRODUCTION.md)
+The checkout includes plotting inputs, reference PDFs for the main figures and fourteen supplements, and aggregate benchmark tables. After setting up the environments for the workflows you want to check, run these commands from the repository root. [Reproduction guide](paper_release/REPRODUCTION.md)
 
 ```bash
 python -B figure_scripts/paper.py verify --output paper_outputs/figures

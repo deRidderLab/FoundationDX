@@ -32,7 +32,7 @@
     "tensors_compared_to_training_state": 126
   },
   "paper_figures": {
-    "indexed_pdfs": 34,
+    "indexed_pdfs": 33,
     "panels": {
       "1a": {
         "sha256": "69f45ecf037cfbdc09fdccbd521a3153b324e2ce95928f218e13057df76b54c8",
@@ -166,11 +166,6 @@
         "mean_absolute_rgb": 0.0,
         "text_spans": 340
       },
-      "supp17": {
-        "fraction_luminance_difference_over_20": 0.0,
-        "mean_absolute_rgb": 0.0,
-        "text_spans": 431
-      },
       "supp2": {
         "fraction_luminance_difference_over_20": 0.0,
         "mean_absolute_rgb": 0.0,
@@ -203,7 +198,7 @@
       }
     },
     "plot_input_bytes": 1948605,
-    "public_input_manifest_sha256": "bc7301dd64c29b635def0bd3ad51c144675fd83a431be26b63bb4cc7388c7996",
+    "public_input_manifest_sha256": "dbdc14dcc27b0de3c5d92efe5c078f5e074d4ff4a0755c554b32aecde30648aa",
     "public_plot_inputs": 55,
     "tcga_2c": {
       "cancers": 25,

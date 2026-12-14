@@ -1,6 +1,6 @@
 # Paper figures
 
-The panel index covers the numbered panels, fifteen supplements and three A4 layouts. Panels 1a, 2a and 4f use supplied PDF artwork. Supplementary 1 shows the selected three-probe training trajectory. The nine-page pretraining comparison has its own script and measured values. [Panel index](index.csv) · [Pretraining comparisons](../probes/pretraining_comparisons/three_probe_comparisons/README.md)
+Use this guide to redraw the paper panels, fourteen supplementary figures, and the A4 layouts for Figures 1, 2 and 4. Panels 1a, 2a and 4f use supplied PDF artwork. Supplementary 1 shows the three-probe training trajectory. The nine-page pretraining comparison has its own script and plotted values. [Panel index](index.csv) · [Pretraining comparisons](../probes/pretraining_comparisons/three_probe_comparisons/README.md)
 
 ## Final A4 figures
 
@@ -29,11 +29,11 @@ Set `RSCRIPT` to an Rscript executable if it is outside your PATH. Set `GS` to t
 
 ## Recalculate plotting inputs
 
-Restore the study outputs required by the panels of interest. For the survival panels also install survival 3.8.9, timeROC 0.4.1, jsonlite 2.0.0 and digest in the R environment. Run the existing full-source calculations against the files in their recorded locations, then independently compare the new public files with the release.
+Restore the study outputs required by the panels of interest. For the survival panels also install survival 3.8.9, timeROC 0.4.1, jsonlite 2.0.0 and digest in the R environment. Use a panel ID to rebuild and verify only its plotting inputs. The example below rebuilds Figure 2c from the saved TCGA predictions.
 
 ```bash
-python -B figure_scripts/paper.py prepare --output rebuilt_inputs
-python -B figure_scripts/paper.py verify-inputs --output rebuilt_inputs
+python -B figure_scripts/paper.py prepare 2c --output rebuilt_inputs
+python -B figure_scripts/paper.py verify-inputs 2c --output rebuilt_inputs
 ```
 
 | Standalone plots | Inputs used by the full calculation | Published plotting data |
@@ -55,7 +55,6 @@ python -B figure_scripts/paper.py verify-inputs --output rebuilt_inputs
 | Supplementary 10–12 | The same 19 held-out cohorts and models as 4b (Coxnet), 4c (BulkRNABERT), and 4d (BulkFormer), respectively | Full-follow-up Harrell’s C-index by cohort, comparable-pair counts, and equal-weight within-cancer means |
 | Supplementary 13 | The same 15 LODO cohorts and models as 4e, plus the saved Coxnet train-only ComBat fits | TD-AUC at the 4e cohort-specific horizons on page 1 and full-follow-up Harrell’s C-index on page 2 |
 | Supplementary 14 | Direct, no-ComBat predictions from FoundationDX and its four comparators for the 19 external cohorts from 4b and the 15 LODO cohorts from 4e | Four matched cohort tables with model scores, support counts and differences from FoundationDX |
-| Supplementary 17 | Standard epoch-10 TCGA PFS benchmark used in Figure 2c | Figure 2c fold counts and the FoundationDX and Coxnet cancer-level TD-AUCs |
 
 In panels 1b and 4a and Supplementary Figures 7 and 9, each marker lies on its bar’s centerline. Close or identical scores can overlap. The mean is printed directly below each bar and gives equal weight to each of five TCGA folds or each external cohort within a cancer and correction arm. The C-index counts higher predicted risk as earlier failure and gives half credit to tied risk scores.
 
@@ -76,8 +75,6 @@ Supplementary 14 shows external TD-AUC, external Harrell’s C-index, LODO TD-AU
 Supplementary 15 plots one point per TCGA cancer–mutation task. The x-axis gives raw-expression logistic regression’s mean trapezoidal AUPRC across five held-out folds, and the y-axis gives random forest’s mean over the same folds. Pearson and Spearman correlations are calculated across the 100 task pairs. The dashed diagonal marks equal AUPRC. [Supplementary Figure 15](figures/supp15.pdf) · [Plot script](scripts/supp15.R)
 
 Supplementary 16 compares mean pooling, trainable attention, max pooling and pooling by multihead attention (PMA) on embeddings from the FoundationDX encoder at pretraining step 558,000. Each lower-triangle cell contains the same 100 cancer–mutation tasks, matched by ID. The diagonal shows the distributions of five-fold mean trapezoidal AUPRC with a common Gaussian kernel bandwidth. Upper-triangle cells give the Pearson correlations between heads. [Supplementary Figure 16](figures/supp16.pdf) · [Plot script](scripts/supp16.R)
-
-Supplementary 17 plots one point per TCGA cancer. The x-axis counts observed progression-free survival (PFS) events across all five disjoint test folds, counting each patient once. The y-axis gives the Figure 2c FoundationDX minus Coxnet difference in mean TD-AUC. PCPG and THYM each contributed two eligible folds to TD-AUC, TGCT contributed four, and the other 22 cancers contributed five. The line gives the unweighted linear fit across 25 cancers, with a pointwise 95% confidence band for its mean. [Supplementary Figure 17](figures/supp17.pdf) · [Plot script](scripts/supp17.R)
 
 Source prediction checks cover the endpoints, risk direction as supplied to the AUC calculation, fold or cohort membership, matched subjects across arms, support at the selected time horizon, and equal weighting of the applicable test sets. Panel 1b requires ten cases and ten controls. Panel 2c requires five of each and averages the eligible folds. Labels identify cancers with fewer than five. Public checksums bind the output to the data used for the paper. New source data or different numerical library versions can change the rebuilt values and should be investigated before replacing any released file.
 

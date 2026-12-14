@@ -1,58 +1,84 @@
-# M1000 TCGA mutation benchmark
+# FoundationDX TCGA mutation benchmark
 
-This workspace evaluates M1000 128D at **step 558,000, epoch 775**, the minimum of the recorded pretraining validation loss. The frozen Figure 2 panel contains 100 cancer–mutation tasks in 16 TCGA cohorts. All methods use the same five held-out patient folds. M1000 uses the checkpoint's frozen ARCHS4 normalization and gene order.
-
-The benchmark includes M1000 PMA, mean and max pooling, trainable attention, bilinear, and dual PCA with logistic regression. The imported comparisons are raw-expression logistic regression and random forest, ARCHS4 autoencoder, BulkRNABERT, and BulkFormer. Preparation checks each copied fold's patient IDs, labels, predictions, AUROC, and trapezoidal AUPRC before launching M1000.
+We evaluated the frozen 128-dimensional M1000 encoder at pretraining step 558,000 (epoch 775) on 100 cancer–driver mutation tasks in 16 TCGA cohorts. For each task, all 11 methods share the same five held-out patient folds. The benchmark includes six FoundationDX heads and five comparisons. [Methods and metric definitions](outputs/results/methods.md)
 
 ## Verify the paper tables
 
-From the M1000 repository root, run `python -B mutation_tasks/paper.py verify`. This checks the published checksums, 100 frozen tasks across 16 cohorts, five folds per method, and the 1,100 means recomputed from all 5,500 fold metrics. The aggregate test reads the nonidentifying task panel and reports the total held-out support across methods.
+From the repository root, use a Python 3.11 environment with the CPU verification dependencies.
 
-For authorized evaluation with individual predictions, restore `outputs/results/all_predictions.csv` and `outputs/folds/fold_assignments.csv` from the exact benchmark release. Run `python -B mutation_tasks/paper.py verify --predictions` to validate all patient and fold assignments and replay AUROC and trapezoidal AUPRC from the 496,738 saved scores. The [asset inventory](../Datasets/asset_inventory.csv) identifies exact paths and hashes.
+```bash
+python -m pip install numpy==2.3.5 pandas==2.3.3 scipy==1.16.3 scikit-learn==1.8.0
+python -B mutation_tasks/paper.py verify
+```
+
+This checks the frozen task panel and published checksums, then recomputes 1,100 task-level means from 5,500 fold metric rows. The reported prediction support counts held-out scores across all methods and tasks.
+
+### Files in Git
+
+- [Task panel](outputs/tasks/task_panel_top100.csv) and [fold metrics](outputs/results/all_fold_metrics.csv)
+- [Task-level means](outputs/results/all_summary_long.csv), [paired differences from raw logistic regression](outputs/results/delta_vs_raw.csv), and [summary of paired differences](outputs/results/paired_summary_vs_raw_lr.csv)
+- [Methods](outputs/results/methods.md) and [release receipt](outputs/manifest/release.json)
+
+The paper includes [Figure 1c](../figure_scripts/figures/1c.pdf), [Figure 1d](../figure_scripts/figures/1d.pdf), [Figure 2b](../figure_scripts/figures/2b.pdf), and [Supplementary Figures 15](../figure_scripts/figures/supp15.pdf) and [16](../figure_scripts/figures/supp16.pdf). Collecting a completed run generates additional plots and bin values in `mutation_tasks/outputs/plots/`.
+
+### Verify individual predictions
+
+Obtain `mutation_tasks/outputs/results/all_predictions.csv` from the authorized results mirror and the matching `mutation_tasks/outputs/folds/fold_assignments.csv` from the authorized benchmark inputs. The input restore command below installs the fold assignments. Request the saved prediction export separately. [File inventory and checksums](../Datasets/asset_inventory.csv)
+
+```bash
+python -B mutation_tasks/paper.py verify --predictions
+```
+
+This checks patient membership and labels against the frozen folds and recalculates AUROC and trapezoidal area under the precision–recall curve (AUPRC) from the 496,738 saved scores.
 
 ## Restore benchmark inputs
 
-The Git release provides the scientific code, runtime contract, task panel and public aggregate readouts. Training requires the authenticated input inventory, expression, the locked TCGA folds, baseline representations, weights, annotations, and the reference Figure 2 evaluation artifacts. The frozen import manifest describes 27,667 files. Obtain the completed `mutation_tasks` input mirror through the study's data custodian with the applicable access permissions. The mirror can be mounted at any location. Preview its contents and then restore them locally:
+For a rerun, obtain the sealed `mutation_tasks` input mirror from the study data custodian. Its manifest covers 27,667 files, including expression, the locked folds, baseline features and weights, annotations, and the original evaluation artifacts. From the repository root, preview the file count and copy size, then restore the inputs.
 
 ```bash
 python -B mutation_tasks/paper.py restore --mirror /path/to/authorized/mutation_tasks --dry-run
 python -B mutation_tasks/paper.py restore --mirror /path/to/authorized/mutation_tasks
 ```
 
-The installer validates the frozen inventory hash and every copied file, reuses matching local files, and installs the manifest after all inputs pass. Set `M1000_MUTATION_PYTHON` to the intended Python executable. After restoration, run the standard launcher without `--bootstrap`. The original-source bootstrap is also available to users with the upstream inputs.
+The installer verifies the manifest and copied files, reuses matching local files, and installs the manifest after the files pass. The sealed inputs occupy about 40 GiB. Allow about 100 GiB for the inputs, cached representations, and fitted outputs.
 
 ## Run on Slurm
 
-From the M1000 repository root, preview the job commands and submit the approved job graph.
+The training pipeline checks the exact package versions in the [runtime record](config/runtime_versions.json), including PyTorch 2.6.0 with CUDA 12.6. The worker uses `python` from the active environment. To select a different installation, export `M1000_MUTATION_PYTHON` with the path to its Python executable before submitting.
+
+The launcher uses partitions named `cpu` and `gpu` and requests one `gpu:2g.20gb:1` resource per GPU job. Check these settings in the [launcher](slurm/submit_pipeline.py) for your cluster. After restoring the input mirror, run the dry run from the repository root to inspect the job graph, then submit it.
 
 ```bash
 python -B mutation_tasks/slurm/submit_pipeline.py --dry-run
 python -B mutation_tasks/slurm/submit_pipeline.py --submit
 ```
 
-Bootstrap reads the published Figure 2 artifacts, the packaged M1000 and baseline models, and the recorded TCGA source files. It stages regular files under this directory and records their source and SHA-256 in `outputs/manifest/import_manifest.json`. For `--bootstrap`, set `FOUNDATIONDX_MUTATION_FIGURE_INPUTS` to the original Figure 2 outputs directory, `FOUNDATIONDX_MUTATION_EXPRESSION` to the pinned pan-TCGA expression CSV, and `FOUNDATIONDX_MUTATION_RAW` to the directory containing `TCGA_driverMutations.csv` and the original `tcga_<cohort>` subdirectories. Set `FOUNDATIONDX_MUTATION_PRETRAINING` if the fully restored pretraining assets are outside the repository’s `Pretraining` directory. Bootstrap also copies the 16 per-cancer BulkRNABERT source TPM matrices recorded in the Figure 2 provenance. Allow about 100 GiB for the inputs, frozen representations, and fitted artifacts.
+Preparation checks the published baseline predictions, labels and scores against the frozen folds. The pipeline then runs a GPU smoke test, extracts features, fits the FoundationDX heads, and collects the results. Matching artifacts are reused. The workers stop and report any identity or checksum mismatch.
 
-Once staging succeeds, use `--dry-run` and `--submit` without `--bootstrap` for a standalone run. Existing, matching outputs are validated and reused by the jobs. An incomplete M1000 head resumes from the last committed result. If a committed identity or checksum differs, the worker reports the path and fails. After diagnosis, `--extract-indices` and `--fit-indices` accept comma-separated indices for retried array elements. Extraction uses the lexicographically sorted cancer codes and fitting uses zero-based panel rank.
-
-`state/submission.json` records the submitted job IDs and commands. Inspect the matching `.err` and `.out` files under `logs/slurm` for worker status and for messages marked `VALIDATED`, `FIT`, or `COMPLETE`. To recheck a finished package, preview and submit the CPU verification stage with `--verify-only`.
-
-The workers use `python` from the active environment. Set `M1000_MUTATION_PYTHON` for another installation with the versions in `config/runtime_versions.json` and the PyTorch 2.6.0 CUDA 12.6 build. The original Figure 2 software record is under `provenance/figure2`.
+Find job IDs in `mutation_tasks/state/submission.json` and logs in `mutation_tasks/logs/slurm/`. To retry selected elements, use `--extract-indices` or `--fit-indices` with comma-separated indices. Extraction indices follow sorted cancer codes. Fit indices use zero-based task-panel order. Add `--verify-only` to preview or run the CPU check of a completed package.
 
 ## Reproduce a baseline independently
 
-In an approved Slurm CPU allocation from this package directory, invoke the worker with the model key. This writes to `reproduction/<model>` and fits on the same locked panel using the packaged expression or cached features. Allocate 16 CPU cores for the random forest fit.
+After restoring the inputs, run this from the repository root in a Slurm CPU allocation with 16 cores for random forest.
 
 ```bash
+cd mutation_tasks
 bash slurm/worker.sh reproduce --model raw_expression
 ```
 
-The other keys are `autoencoder_archs4`, `bulkrnabert_tcga`, and `bulkformer_tcga`. The original extraction scripts and their checkpoint, gene-order, and mapping assets live under `assets/`. For a separate extraction experiment, use the upstream environments specified in those assets and supply local expression and output paths explicitly. BulkRNABERT uses `--raw-root inputs/bulkrnabert`. BulkFormer uses `--expression-path inputs/tcga/cleaned_TCGA33.csv`. The baseline refits consume the packaged, validated cache snapshots. Five BulkRNABERT CSV snapshots have different byte checksums from the source manifest, with matching float32 train and test representations on the locked folds required at preparation.
+Other model keys are `autoencoder_archs4`, `bulkrnabert_tcga`, and `bulkformer_tcga`. Each refit uses the frozen folds and writes to `reproduction/<model>/`. The restored `assets/` directory holds each baseline’s extraction code and configuration. Separate embedding extraction uses the corresponding upstream environment and explicit local input and output paths. BulkRNABERT accepts `--raw-root inputs/bulkrnabert`, and BulkFormer accepts `--expression-path inputs/tcga/cleaned_TCGA33.csv`.
 
-## Paper outputs
+The refits use the packaged cache snapshots. Five BulkRNABERT CSVs differ in file bytes from their original manifest entries. Preparation checks that these copies contain the same float32 representations on the locked training and test folds.
 
-- `outputs/results/all_fold_metrics.csv` and `all_predictions.csv` provide 5,500 metrics and 496,738 held-out predictions.
-- `outputs/results/all_summary_long.csv` has the 1,100 task-level means across five folds.
-- `outputs/results/delta_vs_raw.csv` pairs each method with raw logistic regression for the same task. `paired_summary_vs_raw_lr.csv` summarizes the task deltas.
-- `outputs/plots` holds editable PDF and SVG figures, PNG previews, and the plotted bin values.
-- `outputs/results/methods.md` explains the selection, preprocessing, head tuning, and metric definitions.
-- `outputs/manifest/release.json` records the verified run, counts, and final hashes.
+## Bootstrap from the original sources
+
+The authorized input mirror is the standard rerun route. For users with the original Figure 2 inputs, the one-time bootstrap reconstructs the staged package. Set these paths before running the launcher.
+
+| Environment variable | Source |
+|---|---|
+| `FOUNDATIONDX_MUTATION_FIGURE_INPUTS` | Original Figure 2 outputs directory |
+| `FOUNDATIONDX_MUTATION_EXPRESSION` | Pinned pan-TCGA expression CSV |
+| `FOUNDATIONDX_MUTATION_RAW` | Directory with `TCGA_driverMutations.csv` and the original `tcga_<cohort>` directories |
+| `FOUNDATIONDX_MUTATION_PRETRAINING` | Fully restored pretraining assets, if located outside the repository’s `Pretraining/` directory |
+
+Preview with `python -B mutation_tasks/slurm/submit_pipeline.py --dry-run --bootstrap`. To stage inputs and run the benchmark, use `--submit --bootstrap` in the same environment. Bootstrap copies the 16 per-cancer BulkRNABERT TPM matrices and records imported file identities in `outputs/manifest/import_manifest.json`. The imported Figure 2 software record is under `provenance/figure2/`.

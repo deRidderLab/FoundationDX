@@ -62,6 +62,7 @@
 !/axis_study/training/fdx_axis_study/config.json
 !/axis_study/training/fdx_axis_study/science_protocol.json
 
+!/Pretraining/README.md
 !/Pretraining/M1000_128D_best_validation_step_558000/**/*.py
 !/Pretraining/M1000_128D_best_validation_step_558000/*.slurm
 !/Pretraining/M1000_128D_best_validation_step_558000/requirements.txt

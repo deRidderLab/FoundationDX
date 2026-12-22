@@ -153,7 +153,7 @@ evaluate_cancer <- function(cancer, read_panel_predictions, tcga_keys, external_
   do.call(rbind, c(folds, transfer))
 }
 
-plot_page <- function(bars, points, score_floor, title, subtitle, y_label, compact) {
+plot_page <- function(bars, points, score_floor, title, subtitle, y_label, compact, main = FALSE) {
   ink <- "#24323C"
   bar_fill <- "#593B5E"
   tcga_background <- "#EAE2F0"
@@ -178,7 +178,7 @@ plot_page <- function(bars, points, score_floor, title, subtitle, y_label, compa
   caption <- if (!compact) paste(
     sprintf("Bars average test folds or cohorts. Each test-set horizon requires at least %d cases and %d controls.",
             minimum_auc_support, minimum_auc_support),
-    "TCGA folds use PFS. External endpoints vary by cohort. Pooled ComBat uses external expression.",
+    "TCGA folds use PFS. External endpoints vary by cohort. ComBat uses training and external expression.",
     sep = "\n"
   )
   ggplot() +
@@ -190,11 +190,11 @@ plot_page <- function(bars, points, score_floor, title, subtitle, y_label, compa
     geom_point(data = points, aes(x = x, y = value), shape = 21, fill = "white", color = dot_outline,
                size = if (compact) 1.65 else 1.9, stroke = 0.35) +
     geom_text(data = bars, aes(x = setting + label_offset, label = mean_label), y = mean_y,
-              hjust = if (compact) 0.5 else 0, color = ink, size = 3, fontface = "bold") +
+              hjust = if (compact) 0.5 else 0, color = ink, size = if (main) 7 / .pt else 3, fontface = if (main) "plain" else "bold") +
     facet_grid(rows = vars(cancer), switch = "y") +
     scale_x_continuous(
       position = "top", breaks = 1:3, limits = c(0.5, 3.5), expand = expansion(0),
-      labels = c("TCGA\n5-fold CV", "External\nNo ComBat", "External\nPooled ComBat")
+      labels = c("TCGA\n5-fold CV", "External\nNo ComBat", "External\nComBat")
     ) +
     scale_y_continuous(limits = c(min(0, panel_bottom), 1), breaks = axis_breaks, expand = expansion(0),
                        labels = axis_labels) +
@@ -206,7 +206,7 @@ plot_page <- function(bars, points, score_floor, title, subtitle, y_label, compa
       panel.spacing.y = grid::unit(if (compact) 6 else 10, "pt"), strip.placement = "outside",
       strip.text.y.left = element_text(angle = 0, hjust = 0, face = "bold",
                                        margin = margin(r = if (compact) 4 else 9)),
-      axis.text.x.top = element_text(color = ink, face = "bold", size = if (compact) 7.8,
+      axis.text.x.top = element_text(color = ink, face = "bold", size = if (compact) 7.0,
                                      lineheight = 1.05, margin = margin(b = if (compact) 4 else 5)),
       axis.text.y = element_text(color = ink),
       axis.title.y = element_text(margin = margin(r = if (compact) 5 else 8)),
@@ -227,10 +227,19 @@ write_figure <- function(path, bars, points, title, subtitle, decimals, metric, 
   bars$mean_label <- sprintf("%.*f", decimals, bars$value)
   staged <- tempfile(paste0(".", basename(path), "-"), tmpdir = dirname(path), fileext = ".pdf")
   on.exit(unlink(staged))
-  grDevices::cairo_pdf(staged, width = if (compact) 3.9 else 7.1, height = if (compact) 4.75 else 5.65,
+  main <- basename(path) == "4a.pdf"
+  if (main) {
+    script <- normalizePath(sub("^--file=", "", grep("^--file=", commandArgs(), value = TRUE)))
+    source(file.path(dirname(script), "figure_type.R"), local = TRUE)
+  }
+  if (main) main_device(staged, 3.9, 4.75) else
+    grDevices::cairo_pdf(staged, width = if (compact) 3.9 else 7.1, height = if (compact) 4.75 else 5.65,
                        onefile = TRUE, family = "sans")
-  tryCatch(print(plot_page(bars, points, score_floor, title, subtitle, y_label, compact)),
-           finally = grDevices::dev.off())
+  tryCatch({
+    plot <- plot_page(bars, points, score_floor, title, subtitle, y_label, compact, main)
+    print(if (main) plot + main_theme() else plot)
+  }, finally = grDevices::dev.off())
+  if (main) main_letter(staged, "A")
   if (!file.rename(staged, path)) stop("Could not publish ", path, call. = FALSE)
 }
 

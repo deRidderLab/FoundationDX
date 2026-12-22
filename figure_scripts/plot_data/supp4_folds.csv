@@ -1,0 +1,626 @@
+"cancer","model","setting","test_set","source_model","correction","endpoint","time_unit","n_patients","n_events","concordant","discordant","tied_risk","comparable_pairs","cindex","status","fold"
+"BLCA","FoundationDX",1,"Fold 1","m1000_step558000_bilinear","none","PFS","days",82,42,"1059","867","0","1926","0.54984423676012462","ok",1
+"BLCA","Coxnet",1,"Fold 1","raw_coxnet_fixed","none","PFS","days",82,42,"937","989","0","1926","0.48650051921079962","ok",1
+"BLCA","BulkRNABERT",1,"Fold 1","bulkrnabert_mlp_cox","none","PFS","days",82,42,"1131","795","0","1926","0.58722741433021808","ok",1
+"BLCA","Mean pooling",1,"Fold 1","m1000_step558000_mean","none","PFS","days",82,42,"1061","865","0","1926","0.55088265835929384","ok",1
+"BLCA","BulkFormer",1,"Fold 1","bulkformer_mean_cox","none","PFS","days",82,42,"1068","858","0","1926","0.55451713395638635","ok",1
+"BRCA","FoundationDX",1,"Fold 1","m1000_step558000_bilinear","none","PFS","days",219,29,"2042","705","0","2747","0.74335638878776844","ok",1
+"BRCA","Coxnet",1,"Fold 1","raw_coxnet_fixed","none","PFS","days",219,29,"1894","853","0","2747","0.68947943210775398","ok",1
+"BRCA","BulkRNABERT",1,"Fold 1","bulkrnabert_mlp_cox","none","PFS","days",219,29,"1536","1211","0","2747","0.5591554423006917","ok",1
+"BRCA","Mean pooling",1,"Fold 1","m1000_step558000_mean","none","PFS","days",219,29,"1847","900","0","2747","0.67236985802693849","ok",1
+"BRCA","BulkFormer",1,"Fold 1","bulkformer_mean_cox","none","PFS","days",219,29,"1844","903","0","2747","0.67127775755369501","ok",1
+"CESC","FoundationDX",1,"Fold 1","m1000_step558000_bilinear","none","PFS","days",61,19,"426","280","0","706","0.60339943342776203","ok",1
+"CESC","Coxnet",1,"Fold 1","raw_coxnet_fixed","none","PFS","days",61,19,"436","270","0","706","0.61756373937677056","ok",1
+"CESC","BulkRNABERT",1,"Fold 1","bulkrnabert_mlp_cox","none","PFS","days",61,19,"417","289","0","706","0.59065155807365444","ok",1
+"CESC","Mean pooling",1,"Fold 1","m1000_step558000_mean","none","PFS","days",61,19,"384","322","0","706","0.5439093484419264","ok",1
+"CESC","BulkFormer",1,"Fold 1","bulkformer_mean_cox","none","PFS","days",61,19,"419","287","0","706","0.59348441926345608","ok",1
+"COAD","FoundationDX",1,"Fold 1","m1000_step558000_bilinear","none","PFS","days",91,28,"823","619","0","1442","0.57073509015256585","ok",1
+"COAD","Coxnet",1,"Fold 1","raw_coxnet_fixed","none","PFS","days",91,28,"807","635","0","1442","0.55963938973647709","ok",1
+"COAD","BulkRNABERT",1,"Fold 1","bulkrnabert_mlp_cox","none","PFS","days",91,28,"822","620","0","1442","0.5700416088765603","ok",1
+"COAD","Mean pooling",1,"Fold 1","m1000_step558000_mean","none","PFS","days",91,28,"872","570","0","1442","0.60471567267683768","ok",1
+"COAD","BulkFormer",1,"Fold 1","bulkformer_mean_cox","none","PFS","days",91,28,"818","624","0","1442","0.56726768377253811","ok",1
+"ESCA","FoundationDX",1,"Fold 1","m1000_step558000_bilinear","none","PFS","days",37,19,"223","172","0","395","0.56455696202531647","ok",1
+"ESCA","Coxnet",1,"Fold 1","raw_coxnet_fixed","none","PFS","days",37,19,"185","210","0","395","0.46835443037974689","ok",1
+"ESCA","BulkRNABERT",1,"Fold 1","bulkrnabert_mlp_cox","none","PFS","days",37,19,"151","244","0","395","0.38227848101265827","ok",1
+"ESCA","Mean pooling",1,"Fold 1","m1000_step558000_mean","none","PFS","days",37,19,"207","188","0","395","0.52405063291139242","ok",1
+"ESCA","BulkFormer",1,"Fold 1","bulkformer_mean_cox","none","PFS","days",37,19,"145","250","0","395","0.36708860759493667","ok",1
+"GBM","FoundationDX",1,"Fold 1","m1000_step558000_bilinear","none","PFS","days",31,26,"238","168","0","406","0.5862068965517242","ok",1
+"GBM","Coxnet",1,"Fold 1","raw_coxnet_fixed","none","PFS","days",31,26,"210","196","0","406","0.51724137931034475","ok",1
+"GBM","BulkRNABERT",1,"Fold 1","bulkrnabert_mlp_cox","none","PFS","days",31,26,"194","212","0","406","0.47783251231527091","ok",1
+"GBM","Mean pooling",1,"Fold 1","m1000_step558000_mean","none","PFS","days",31,26,"170","236","0","406","0.41871921182266014","ok",1
+"GBM","BulkFormer",1,"Fold 1","bulkformer_mean_cox","none","PFS","days",31,26,"253","153","0","406","0.62315270935960587","ok",1
+"HNSC","FoundationDX",1,"Fold 1","m1000_step558000_bilinear","none","PFS","days",101,53,"2075","1256","0","3331","0.62293605523866713","ok",1
+"HNSC","Coxnet",1,"Fold 1","raw_coxnet_fixed","none","PFS","days",101,53,"1963","1368","0","3331","0.58931251876313417","ok",1
+"HNSC","BulkRNABERT",1,"Fold 1","bulkrnabert_mlp_cox","none","PFS","days",101,53,"1893","1438","0","3331","0.56829780846592615","ok",1
+"HNSC","Mean pooling",1,"Fold 1","m1000_step558000_mean","none","PFS","days",101,53,"2060","1271","0","3331","0.61843290303212251","ok",1
+"HNSC","BulkFormer",1,"Fold 1","bulkformer_mean_cox","none","PFS","days",101,53,"2004","1327","0","3331","0.60162113479435608","ok",1
+"KIRC","FoundationDX",1,"Fold 1","m1000_step558000_bilinear","none","PFS","days",106,39,"1713","852","0","2565","0.66783625730994156","ok",1
+"KIRC","Coxnet",1,"Fold 1","raw_coxnet_fixed","none","PFS","days",106,39,"1551","1014","0","2565","0.60467836257309937","ok",1
+"KIRC","BulkRNABERT",1,"Fold 1","bulkrnabert_mlp_cox","none","PFS","days",106,39,"1735","830","0","2565","0.6764132553606238","ok",1
+"KIRC","Mean pooling",1,"Fold 1","m1000_step558000_mean","none","PFS","days",106,39,"1604","961","0","2565","0.62534113060428853","ok",1
+"KIRC","BulkFormer",1,"Fold 1","bulkformer_mean_cox","none","PFS","days",106,39,"1677","888","0","2565","0.65380116959064327","ok",1
+"KIRP","FoundationDX",1,"Fold 1","m1000_step558000_bilinear","none","PFS","days",58,17,"382","191","0","573","0.66666666666666663","ok",1
+"KIRP","Coxnet",1,"Fold 1","raw_coxnet_fixed","none","PFS","days",58,17,"467","106","0","573","0.81500872600349039","ok",1
+"KIRP","BulkRNABERT",1,"Fold 1","bulkrnabert_mlp_cox","none","PFS","days",58,17,"448","125","0","573","0.78184991273996507","ok",1
+"KIRP","Mean pooling",1,"Fold 1","m1000_step558000_mean","none","PFS","days",58,17,"407","166","0","573","0.71029668411867364","ok",1
+"KIRP","BulkFormer",1,"Fold 1","bulkformer_mean_cox","none","PFS","days",58,17,"411","162","0","573","0.7172774869109948","ok",1
+"LGG","FoundationDX",1,"Fold 1","m1000_step558000_bilinear","none","PFS","days",103,37,"1240","621","0","1861","0.66630843632455672","ok",1
+"LGG","Coxnet",1,"Fold 1","raw_coxnet_fixed","none","PFS","days",103,37,"1156","705","0","1861","0.62117141321869962","ok",1
+"LGG","BulkRNABERT",1,"Fold 1","bulkrnabert_mlp_cox","none","PFS","days",103,37,"1317","544","0","1861","0.70768404083825898","ok",1
+"LGG","Mean pooling",1,"Fold 1","m1000_step558000_mean","none","PFS","days",103,37,"1388","473","0","1861","0.74583557227297148","ok",1
+"LGG","BulkFormer",1,"Fold 1","bulkformer_mean_cox","none","PFS","days",103,37,"1230","631","0","1861","0.66093498119290706","ok",1
+"LIHC","FoundationDX",1,"Fold 1","m1000_step558000_bilinear","none","PFS","days",74,48,"1102","847","0","1949","0.56541816316059523","ok",1
+"LIHC","Coxnet",1,"Fold 1","raw_coxnet_fixed","none","PFS","days",74,48,"1141","808","0","1949","0.58542842483324775","ok",1
+"LIHC","BulkRNABERT",1,"Fold 1","bulkrnabert_mlp_cox","none","PFS","days",74,48,"1075","874","0","1949","0.55156490507952793","ok",1
+"LIHC","Mean pooling",1,"Fold 1","m1000_step558000_mean","none","PFS","days",74,48,"1021","928","0","1949","0.52385838891739356","ok",1
+"LIHC","BulkFormer",1,"Fold 1","bulkformer_mean_cox","none","PFS","days",74,48,"1030","919","0","1949","0.52847614161108258","ok",1
+"LUAD","FoundationDX",1,"Fold 1","m1000_step558000_bilinear","none","PFS","days",102,48,"1571","1049","0","2620","0.59961832061068709","ok",1
+"LUAD","Coxnet",1,"Fold 1","raw_coxnet_fixed","none","PFS","days",102,48,"1529","1091","0","2620","0.583587786259542","ok",1
+"LUAD","BulkRNABERT",1,"Fold 1","bulkrnabert_mlp_cox","none","PFS","days",102,48,"1576","1044","0","2620","0.60152671755725184","ok",1
+"LUAD","Mean pooling",1,"Fold 1","m1000_step558000_mean","none","PFS","days",102,48,"1680","940","0","2620","0.64122137404580148","ok",1
+"LUAD","BulkFormer",1,"Fold 1","bulkformer_mean_cox","none","PFS","days",102,48,"1604","1016","0","2620","0.61221374045801524","ok",1
+"LUSC","FoundationDX",1,"Fold 1","m1000_step558000_bilinear","none","PFS","days",100,50,"1438","1283","0","2721","0.52848217567070932","ok",1
+"LUSC","Coxnet",1,"Fold 1","raw_coxnet_fixed","none","PFS","days",100,50,"1342","1379","0","2721","0.49320102903344354","ok",1
+"LUSC","BulkRNABERT",1,"Fold 1","bulkrnabert_mlp_cox","none","PFS","days",100,50,"1575","1146","0","2721","0.5788313120176406","ok",1
+"LUSC","Mean pooling",1,"Fold 1","m1000_step558000_mean","none","PFS","days",100,50,"1349","1372","0","2721","0.49577361264241093","ok",1
+"LUSC","BulkFormer",1,"Fold 1","bulkformer_mean_cox","none","PFS","days",100,50,"1468","1253","0","2721","0.53950753399485485","ok",1
+"OV","FoundationDX",1,"Fold 1","m1000_step558000_bilinear","none","PFS","days",84,64,"1344","1206","0","2550","0.5270588235294118","ok",1
+"OV","Coxnet",1,"Fold 1","raw_coxnet_fixed","none","PFS","days",84,64,"1476","1074","0","2550","0.57882352941176474","ok",1
+"OV","BulkRNABERT",1,"Fold 1","bulkrnabert_mlp_cox","none","PFS","days",84,64,"1578","972","0","2550","0.61882352941176477","ok",1
+"OV","Mean pooling",1,"Fold 1","m1000_step558000_mean","none","PFS","days",84,64,"1317","1233","0","2550","0.51647058823529413","ok",1
+"OV","BulkFormer",1,"Fold 1","bulkformer_mean_cox","none","PFS","days",84,64,"1433","1117","0","2550","0.56196078431372554","ok",1
+"PAAD","FoundationDX",1,"Fold 1","m1000_step558000_bilinear","none","PFS","days",36,24,"311","171","0","482","0.64522821576763489","ok",1
+"PAAD","Coxnet",1,"Fold 1","raw_coxnet_fixed","none","PFS","days",36,24,"279","203","0","482","0.57883817427385886","ok",1
+"PAAD","BulkRNABERT",1,"Fold 1","bulkrnabert_mlp_cox","none","PFS","days",36,24,"293","189","0","482","0.60788381742738595","ok",1
+"PAAD","Mean pooling",1,"Fold 1","m1000_step558000_mean","none","PFS","days",36,24,"342","140","0","482","0.70954356846473032","ok",1
+"PAAD","BulkFormer",1,"Fold 1","bulkformer_mean_cox","none","PFS","days",36,24,"328","154","0","482","0.68049792531120334","ok",1
+"PCPG","FoundationDX",1,"Fold 1","m1000_step558000_bilinear","none","PFS","days",36,2,"42","3","0","45","0.93333333333333335","ok",1
+"PCPG","Coxnet",1,"Fold 1","raw_coxnet_fixed","none","PFS","days",36,2,"38","7","0","45","0.84444444444444444","ok",1
+"PCPG","BulkRNABERT",1,"Fold 1","bulkrnabert_mlp_cox","none","PFS","days",36,2,"43","2","0","45","0.95555555555555549","ok",1
+"PCPG","Mean pooling",1,"Fold 1","m1000_step558000_mean","none","PFS","days",36,2,"34","11","0","45","0.75555555555555554","ok",1
+"PCPG","BulkFormer",1,"Fold 1","bulkformer_mean_cox","none","PFS","days",36,2,"45","0","0","45","1","ok",1
+"PRAD","FoundationDX",1,"Fold 1","m1000_step558000_bilinear","none","PFS","days",100,16,"543","259","0","802","0.67705735660847877","ok",1
+"PRAD","Coxnet",1,"Fold 1","raw_coxnet_fixed","none","PFS","days",100,16,"507","295","0","802","0.63216957605985036","ok",1
+"PRAD","BulkRNABERT",1,"Fold 1","bulkrnabert_mlp_cox","none","PFS","days",100,16,"526","276","0","802","0.65586034912718205","ok",1
+"PRAD","Mean pooling",1,"Fold 1","m1000_step558000_mean","none","PFS","days",100,16,"546","256","0","802","0.68079800498753118","ok",1
+"PRAD","BulkFormer",1,"Fold 1","bulkformer_mean_cox","none","PFS","days",100,16,"529","273","0","802","0.65960099750623447","ok",1
+"READ","FoundationDX",1,"Fold 1","m1000_step558000_bilinear","none","PFS","days",33,11,"121","56","0","177","0.68361581920903958","ok",1
+"READ","Coxnet",1,"Fold 1","raw_coxnet_fixed","none","PFS","days",33,11,"128","49","0","177","0.7231638418079096","ok",1
+"READ","BulkRNABERT",1,"Fold 1","bulkrnabert_mlp_cox","none","PFS","days",33,11,"81","96","0","177","0.4576271186440678","ok",1
+"READ","Mean pooling",1,"Fold 1","m1000_step558000_mean","none","PFS","days",33,11,"109","68","0","177","0.61581920903954801","ok",1
+"READ","BulkFormer",1,"Fold 1","bulkformer_mean_cox","none","PFS","days",33,11,"98","79","0","177","0.5536723163841808","ok",1
+"SARC","FoundationDX",1,"Fold 1","m1000_step558000_bilinear","none","PFS","days",52,37,"607","519","0","1126","0.53907637655417406","ok",1
+"SARC","Coxnet",1,"Fold 1","raw_coxnet_fixed","none","PFS","days",52,37,"722","404","0","1126","0.6412078152753109","ok",1
+"SARC","BulkRNABERT",1,"Fold 1","bulkrnabert_mlp_cox","none","PFS","days",52,37,"646","480","0","1126","0.57371225577264651","ok",1
+"SARC","Mean pooling",1,"Fold 1","m1000_step558000_mean","none","PFS","days",52,37,"595","531","0","1126","0.52841918294849022","ok",1
+"SARC","BulkFormer",1,"Fold 1","bulkformer_mean_cox","none","PFS","days",52,37,"662","464","0","1126","0.58792184724689167","ok",1
+"SKCM","FoundationDX",1,"Fold 1","m1000_step558000_bilinear","none","PFS","days",91,67,"1727","1418","0","3145","0.5491255961844197","ok",1
+"SKCM","Coxnet",1,"Fold 1","raw_coxnet_fixed","none","PFS","days",91,67,"1648","1497","0","3145","0.5240063593004769","ok",1
+"SKCM","BulkRNABERT",1,"Fold 1","bulkrnabert_mlp_cox","none","PFS","days",91,67,"1595","1550","0","3145","0.50715421303656605","ok",1
+"SKCM","Mean pooling",1,"Fold 1","m1000_step558000_mean","none","PFS","days",91,67,"1757","1388","0","3145","0.55866454689984102","ok",1
+"SKCM","BulkFormer",1,"Fold 1","bulkformer_mean_cox","none","PFS","days",91,67,"1754","1391","0","3145","0.55771065182829882","ok",1
+"STAD","FoundationDX",1,"Fold 1","m1000_step558000_bilinear","none","PFS","days",83,37,"937","764","0","1701","0.55085243974132858","ok",1
+"STAD","Coxnet",1,"Fold 1","raw_coxnet_fixed","none","PFS","days",83,37,"1001","700","0","1701","0.58847736625514402","ok",1
+"STAD","BulkRNABERT",1,"Fold 1","bulkrnabert_mlp_cox","none","PFS","days",83,37,"942","759","0","1701","0.55379188712522043","ok",1
+"STAD","Mean pooling",1,"Fold 1","m1000_step558000_mean","none","PFS","days",83,37,"908","793","0","1701","0.53380364491475607","ok",1
+"STAD","BulkFormer",1,"Fold 1","bulkformer_mean_cox","none","PFS","days",83,37,"916","785","0","1701","0.53850676072898296","ok",1
+"TGCT","FoundationDX",1,"Fold 1","m1000_step558000_bilinear","none","PFS","days",27,9,"79","92","0","171","0.46198830409356728","ok",1
+"TGCT","Coxnet",1,"Fold 1","raw_coxnet_fixed","none","PFS","days",27,9,"72","99","0","171","0.42105263157894735","ok",1
+"TGCT","BulkRNABERT",1,"Fold 1","bulkrnabert_mlp_cox","none","PFS","days",27,9,"72","99","0","171","0.42105263157894735","ok",1
+"TGCT","Mean pooling",1,"Fold 1","m1000_step558000_mean","none","PFS","days",27,9,"88","83","0","171","0.51461988304093564","ok",1
+"TGCT","BulkFormer",1,"Fold 1","bulkformer_mean_cox","none","PFS","days",27,9,"64","107","0","171","0.3742690058479532","ok",1
+"THCA","FoundationDX",1,"Fold 1","m1000_step558000_bilinear","none","PFS","days",101,14,"470","402","0","872","0.53899082568807333","ok",1
+"THCA","Coxnet",1,"Fold 1","raw_coxnet_fixed","none","PFS","days",101,14,"498","374","0","872","0.57110091743119273","ok",1
+"THCA","BulkRNABERT",1,"Fold 1","bulkrnabert_mlp_cox","none","PFS","days",101,14,"484","388","0","872","0.55504587155963303","ok",1
+"THCA","Mean pooling",1,"Fold 1","m1000_step558000_mean","none","PFS","days",101,14,"457","415","0","872","0.52408256880733939","ok",1
+"THCA","BulkFormer",1,"Fold 1","bulkformer_mean_cox","none","PFS","days",101,14,"463","409","0","872","0.53096330275229353","ok",1
+"THYM","FoundationDX",1,"Fold 1","m1000_step558000_bilinear","none","PFS","days",24,4,"31","7","0","38","0.81578947368421051","ok",1
+"THYM","Coxnet",1,"Fold 1","raw_coxnet_fixed","none","PFS","days",24,4,"23","15","0","38","0.60526315789473684","ok",1
+"THYM","BulkRNABERT",1,"Fold 1","bulkrnabert_mlp_cox","none","PFS","days",24,4,"24","14","0","38","0.63157894736842102","ok",1
+"THYM","Mean pooling",1,"Fold 1","m1000_step558000_mean","none","PFS","days",24,4,"31","7","0","38","0.81578947368421051","ok",1
+"THYM","BulkFormer",1,"Fold 1","bulkformer_mean_cox","none","PFS","days",24,4,"31","7","0","38","0.81578947368421051","ok",1
+"UCEC","FoundationDX",1,"Fold 1","m1000_step558000_bilinear","none","PFS","days",108,33,"1499","756","0","2255","0.66474501108647455","ok",1
+"UCEC","Coxnet",1,"Fold 1","raw_coxnet_fixed","none","PFS","days",108,33,"1354","901","0","2255","0.60044345898004436","ok",1
+"UCEC","BulkRNABERT",1,"Fold 1","bulkrnabert_mlp_cox","none","PFS","days",108,33,"1331","924","0","2255","0.59024390243902436","ok",1
+"UCEC","Mean pooling",1,"Fold 1","m1000_step558000_mean","none","PFS","days",108,33,"1290","965","0","2255","0.57206208425720617","ok",1
+"UCEC","BulkFormer",1,"Fold 1","bulkformer_mean_cox","none","PFS","days",108,33,"1509","746","0","2255","0.66917960088691797","ok",1
+"BLCA","FoundationDX",1,"Fold 2","m1000_step558000_bilinear","none","PFS","days",82,51,"1415","969","0","2384","0.59354026845637586","ok",2
+"BLCA","Coxnet",1,"Fold 2","raw_coxnet_fixed","none","PFS","days",82,51,"1493","891","0","2384","0.62625838926174493","ok",2
+"BLCA","BulkRNABERT",1,"Fold 2","bulkrnabert_mlp_cox","none","PFS","days",82,51,"1442","942","0","2384","0.60486577181208057","ok",2
+"BLCA","Mean pooling",1,"Fold 2","m1000_step558000_mean","none","PFS","days",82,51,"1363","1021","0","2384","0.57172818791946312","ok",2
+"BLCA","BulkFormer",1,"Fold 2","bulkformer_mean_cox","none","PFS","days",82,51,"1421","963","0","2384","0.59605704697986583","ok",2
+"BRCA","FoundationDX",1,"Fold 2","m1000_step558000_bilinear","none","PFS","days",219,35,"2339","1377","0","3716","0.62944025834230355","ok",2
+"BRCA","Coxnet",1,"Fold 2","raw_coxnet_fixed","none","PFS","days",219,35,"2382","1334","0","3716","0.64101184068891282","ok",2
+"BRCA","BulkRNABERT",1,"Fold 2","bulkrnabert_mlp_cox","none","PFS","days",219,35,"2274","1442","0","3716","0.61194833153928951","ok",2
+"BRCA","Mean pooling",1,"Fold 2","m1000_step558000_mean","none","PFS","days",219,35,"2079","1637","0","3716","0.55947255113024763","ok",2
+"BRCA","BulkFormer",1,"Fold 2","bulkformer_mean_cox","none","PFS","days",219,35,"2195","1521","0","3716","0.59068891280947255","ok",2
+"CESC","FoundationDX",1,"Fold 2","m1000_step558000_bilinear","none","PFS","days",61,20,"536","140","0","676","0.79289940828402372","ok",2
+"CESC","Coxnet",1,"Fold 2","raw_coxnet_fixed","none","PFS","days",61,20,"433","243","0","676","0.64053254437869822","ok",2
+"CESC","BulkRNABERT",1,"Fold 2","bulkrnabert_mlp_cox","none","PFS","days",61,20,"498","178","0","676","0.73668639053254437","ok",2
+"CESC","Mean pooling",1,"Fold 2","m1000_step558000_mean","none","PFS","days",61,20,"514","162","0","676","0.76035502958579881","ok",2
+"CESC","BulkFormer",1,"Fold 2","bulkformer_mean_cox","none","PFS","days",61,20,"537","139","0","676","0.79437869822485208","ok",2
+"COAD","FoundationDX",1,"Fold 2","m1000_step558000_bilinear","none","PFS","days",91,30,"964","601","0","1565","0.61597444089456865","ok",2
+"COAD","Coxnet",1,"Fold 2","raw_coxnet_fixed","none","PFS","days",91,30,"904","661","0","1565","0.57763578274760385","ok",2
+"COAD","BulkRNABERT",1,"Fold 2","bulkrnabert_mlp_cox","none","PFS","days",91,30,"1001","564","0","1565","0.63961661341853038","ok",2
+"COAD","Mean pooling",1,"Fold 2","m1000_step558000_mean","none","PFS","days",91,30,"869","696","0","1565","0.55527156549520762","ok",2
+"COAD","BulkFormer",1,"Fold 2","bulkformer_mean_cox","none","PFS","days",91,30,"873","692","0","1565","0.5578274760383386","ok",2
+"ESCA","FoundationDX",1,"Fold 2","m1000_step558000_bilinear","none","PFS","days",37,29,"377","182","0","559","0.67441860465116277","ok",2
+"ESCA","Coxnet",1,"Fold 2","raw_coxnet_fixed","none","PFS","days",37,29,"286","273","0","559","0.51162790697674421","ok",2
+"ESCA","BulkRNABERT",1,"Fold 2","bulkrnabert_mlp_cox","none","PFS","days",37,29,"234","325","0","559","0.41860465116279066","ok",2
+"ESCA","Mean pooling",1,"Fold 2","m1000_step558000_mean","none","PFS","days",37,29,"334","225","0","559","0.5974955277280859","ok",2
+"ESCA","BulkFormer",1,"Fold 2","bulkformer_mean_cox","none","PFS","days",37,29,"338","221","0","559","0.60465116279069764","ok",2
+"GBM","FoundationDX",1,"Fold 2","m1000_step558000_bilinear","none","PFS","days",31,28,"208","221","0","429","0.48484848484848486","ok",2
+"GBM","Coxnet",1,"Fold 2","raw_coxnet_fixed","none","PFS","days",31,28,"221","208","0","429","0.51515151515151514","ok",2
+"GBM","BulkRNABERT",1,"Fold 2","bulkrnabert_mlp_cox","none","PFS","days",31,28,"183","246","0","429","0.42657342657342656","ok",2
+"GBM","Mean pooling",1,"Fold 2","m1000_step558000_mean","none","PFS","days",31,28,"207","222","0","429","0.4825174825174825","ok",2
+"GBM","BulkFormer",1,"Fold 2","bulkformer_mean_cox","none","PFS","days",31,28,"223","206","0","429","0.51981351981351986","ok",2
+"HNSC","FoundationDX",1,"Fold 2","m1000_step558000_bilinear","none","PFS","days",100,46,"1659","1105","0","2764","0.60021707670043423","ok",2
+"HNSC","Coxnet",1,"Fold 2","raw_coxnet_fixed","none","PFS","days",100,46,"1639","1125","0","2764","0.59298118668596245","ok",2
+"HNSC","BulkRNABERT",1,"Fold 2","bulkrnabert_mlp_cox","none","PFS","days",100,46,"1581","1183","0","2764","0.5719971056439942","ok",2
+"HNSC","Mean pooling",1,"Fold 2","m1000_step558000_mean","none","PFS","days",100,46,"1581","1183","0","2764","0.5719971056439942","ok",2
+"HNSC","BulkFormer",1,"Fold 2","bulkformer_mean_cox","none","PFS","days",100,46,"1644","1120","0","2764","0.59479015918958034","ok",2
+"KIRC","FoundationDX",1,"Fold 2","m1000_step558000_bilinear","none","PFS","days",106,43,"1995","709","0","2704","0.73779585798816572","ok",2
+"KIRC","Coxnet",1,"Fold 2","raw_coxnet_fixed","none","PFS","days",106,43,"1954","750","0","2704","0.7226331360946745","ok",2
+"KIRC","BulkRNABERT",1,"Fold 2","bulkrnabert_mlp_cox","none","PFS","days",106,43,"2032","672","0","2704","0.75147928994082847","ok",2
+"KIRC","Mean pooling",1,"Fold 2","m1000_step558000_mean","none","PFS","days",106,43,"1894","810","0","2704","0.70044378698224852","ok",2
+"KIRC","BulkFormer",1,"Fold 2","bulkformer_mean_cox","none","PFS","days",106,43,"1948","756","0","2704","0.72041420118343191","ok",2
+"KIRP","FoundationDX",1,"Fold 2","m1000_step558000_bilinear","none","PFS","days",58,13,"382","122","0","504","0.75793650793650791","ok",2
+"KIRP","Coxnet",1,"Fold 2","raw_coxnet_fixed","none","PFS","days",58,13,"406","98","0","504","0.80555555555555558","ok",2
+"KIRP","BulkRNABERT",1,"Fold 2","bulkrnabert_mlp_cox","none","PFS","days",58,13,"378","126","0","504","0.75","ok",2
+"KIRP","Mean pooling",1,"Fold 2","m1000_step558000_mean","none","PFS","days",58,13,"381","123","0","504","0.75595238095238093","ok",2
+"KIRP","BulkFormer",1,"Fold 2","bulkformer_mean_cox","none","PFS","days",58,13,"356","148","0","504","0.70634920634920628","ok",2
+"LGG","FoundationDX",1,"Fold 2","m1000_step558000_bilinear","none","PFS","days",103,44,"1583","659","0","2242","0.70606601248884926","ok",2
+"LGG","Coxnet",1,"Fold 2","raw_coxnet_fixed","none","PFS","days",103,44,"1564","678","0","2242","0.69759143621766284","ok",2
+"LGG","BulkRNABERT",1,"Fold 2","bulkrnabert_mlp_cox","none","PFS","days",103,44,"1687","555","0","2242","0.75245316681534347","ok",2
+"LGG","Mean pooling",1,"Fold 2","m1000_step558000_mean","none","PFS","days",103,44,"1498","744","0","2242","0.66815343443354147","ok",2
+"LGG","BulkFormer",1,"Fold 2","bulkformer_mean_cox","none","PFS","days",103,44,"1471","771","0","2242","0.65611061552185546","ok",2
+"LIHC","FoundationDX",1,"Fold 2","m1000_step558000_bilinear","none","PFS","days",74,39,"1064","606","0","1670","0.63712574850299397","ok",2
+"LIHC","Coxnet",1,"Fold 2","raw_coxnet_fixed","none","PFS","days",74,39,"1079","591","0","1670","0.6461077844311377","ok",2
+"LIHC","BulkRNABERT",1,"Fold 2","bulkrnabert_mlp_cox","none","PFS","days",74,39,"1076","594","0","1670","0.64431137724550902","ok",2
+"LIHC","Mean pooling",1,"Fold 2","m1000_step558000_mean","none","PFS","days",74,39,"1128","542","0","1670","0.67544910179640716","ok",2
+"LIHC","BulkFormer",1,"Fold 2","bulkformer_mean_cox","none","PFS","days",74,39,"1038","632","0","1670","0.6215568862275449","ok",2
+"LUAD","FoundationDX",1,"Fold 2","m1000_step558000_bilinear","none","PFS","days",102,58,"1740","1401","0","3141","0.55396370582616994","ok",2
+"LUAD","Coxnet",1,"Fold 2","raw_coxnet_fixed","none","PFS","days",102,58,"1664","1477","0","3141","0.52976758993950979","ok",2
+"LUAD","BulkRNABERT",1,"Fold 2","bulkrnabert_mlp_cox","none","PFS","days",102,58,"1690","1451","0","3141","0.53804520853231452","ok",2
+"LUAD","Mean pooling",1,"Fold 2","m1000_step558000_mean","none","PFS","days",102,58,"1804","1337","0","3141","0.57433938236230497","ok",2
+"LUAD","BulkFormer",1,"Fold 2","bulkformer_mean_cox","none","PFS","days",102,58,"1689","1452","0","3141","0.53772683858643744","ok",2
+"LUSC","FoundationDX",1,"Fold 2","m1000_step558000_bilinear","none","PFS","days",99,46,"1272","1179","0","2451","0.51897184822521414","ok",2
+"LUSC","Coxnet",1,"Fold 2","raw_coxnet_fixed","none","PFS","days",99,46,"1205","1246","0","2451","0.49163606691146466","ok",2
+"LUSC","BulkRNABERT",1,"Fold 2","bulkrnabert_mlp_cox","none","PFS","days",99,46,"1298","1153","0","2451","0.52957976336189305","ok",2
+"LUSC","Mean pooling",1,"Fold 2","m1000_step558000_mean","none","PFS","days",99,46,"1389","1062","0","2451","0.56670746634026925","ok",2
+"LUSC","BulkFormer",1,"Fold 2","bulkformer_mean_cox","none","PFS","days",99,46,"1157","1294","0","2451","0.47205222358221133","ok",2
+"OV","FoundationDX",1,"Fold 2","m1000_step558000_bilinear","none","PFS","days",84,61,"1340","1105","0","2445","0.54805725971370145","ok",2
+"OV","Coxnet",1,"Fold 2","raw_coxnet_fixed","none","PFS","days",84,61,"1428","1017","0","2445","0.58404907975460119","ok",2
+"OV","BulkRNABERT",1,"Fold 2","bulkrnabert_mlp_cox","none","PFS","days",84,61,"1300","1145","0","2445","0.5316973415132924","ok",2
+"OV","Mean pooling",1,"Fold 2","m1000_step558000_mean","none","PFS","days",84,61,"1388","1057","0","2445","0.56768916155419225","ok",2
+"OV","BulkFormer",1,"Fold 2","bulkformer_mean_cox","none","PFS","days",84,61,"1341","1104","0","2445","0.5484662576687116","ok",2
+"PAAD","FoundationDX",1,"Fold 2","m1000_step558000_bilinear","none","PFS","days",36,24,"290","141","0","431","0.6728538283062645","ok",2
+"PAAD","Coxnet",1,"Fold 2","raw_coxnet_fixed","none","PFS","days",36,24,"273","158","0","431","0.63341067285382824","ok",2
+"PAAD","BulkRNABERT",1,"Fold 2","bulkrnabert_mlp_cox","none","PFS","days",36,24,"264","167","0","431","0.61252900232018559","ok",2
+"PAAD","Mean pooling",1,"Fold 2","m1000_step558000_mean","none","PFS","days",36,24,"271","160","0","431","0.62877030162412995","ok",2
+"PAAD","BulkFormer",1,"Fold 2","bulkformer_mean_cox","none","PFS","days",36,24,"315","116","0","431","0.73085846867749416","ok",2
+"PCPG","FoundationDX",1,"Fold 2","m1000_step558000_bilinear","none","PFS","days",36,5,"50","30","0","80","0.625","ok",2
+"PCPG","Coxnet",1,"Fold 2","raw_coxnet_fixed","none","PFS","days",36,5,"42","38","0","80","0.52500000000000002","ok",2
+"PCPG","BulkRNABERT",1,"Fold 2","bulkrnabert_mlp_cox","none","PFS","days",36,5,"48","32","0","80","0.59999999999999998","ok",2
+"PCPG","Mean pooling",1,"Fold 2","m1000_step558000_mean","none","PFS","days",36,5,"51","29","0","80","0.63749999999999996","ok",2
+"PCPG","BulkFormer",1,"Fold 2","bulkformer_mean_cox","none","PFS","days",36,5,"20","60","0","80","0.25","ok",2
+"PRAD","FoundationDX",1,"Fold 2","m1000_step558000_bilinear","none","PFS","days",100,20,"876","308","0","1184","0.73986486486486491","ok",2
+"PRAD","Coxnet",1,"Fold 2","raw_coxnet_fixed","none","PFS","days",100,20,"806","378","0","1184","0.6807432432432432","ok",2
+"PRAD","BulkRNABERT",1,"Fold 2","bulkrnabert_mlp_cox","none","PFS","days",100,20,"842","342","0","1184","0.71114864864864868","ok",2
+"PRAD","Mean pooling",1,"Fold 2","m1000_step558000_mean","none","PFS","days",100,20,"808","376","0","1184","0.68243243243243246","ok",2
+"PRAD","BulkFormer",1,"Fold 2","bulkformer_mean_cox","none","PFS","days",100,20,"831","353","0","1184","0.70185810810810811","ok",2
+"READ","FoundationDX",1,"Fold 2","m1000_step558000_bilinear","none","PFS","days",33,6,"37","68","0","105","0.35238095238095235","ok",2
+"READ","Coxnet",1,"Fold 2","raw_coxnet_fixed","none","PFS","days",33,6,"23","82","0","105","0.21904761904761905","ok",2
+"READ","BulkRNABERT",1,"Fold 2","bulkrnabert_mlp_cox","none","PFS","days",33,6,"44","61","0","105","0.419047619047619","ok",2
+"READ","Mean pooling",1,"Fold 2","m1000_step558000_mean","none","PFS","days",33,6,"53","52","0","105","0.50476190476190474","ok",2
+"READ","BulkFormer",1,"Fold 2","bulkformer_mean_cox","none","PFS","days",33,6,"49","56","0","105","0.46666666666666667","ok",2
+"SARC","FoundationDX",1,"Fold 2","m1000_step558000_bilinear","none","PFS","days",52,24,"436","302","0","738","0.59078590785907859","ok",2
+"SARC","Coxnet",1,"Fold 2","raw_coxnet_fixed","none","PFS","days",52,24,"442","296","0","738","0.59891598915989164","ok",2
+"SARC","BulkRNABERT",1,"Fold 2","bulkrnabert_mlp_cox","none","PFS","days",52,24,"519","219","0","738","0.7032520325203252","ok",2
+"SARC","Mean pooling",1,"Fold 2","m1000_step558000_mean","none","PFS","days",52,24,"400","338","0","738","0.5420054200542006","ok",2
+"SARC","BulkFormer",1,"Fold 2","bulkformer_mean_cox","none","PFS","days",52,24,"479","259","0","738","0.64905149051490518","ok",2
+"SKCM","FoundationDX",1,"Fold 2","m1000_step558000_bilinear","none","PFS","days",91,59,"1585","1219","0","2804","0.5652639087018545","ok",2
+"SKCM","Coxnet",1,"Fold 2","raw_coxnet_fixed","none","PFS","days",91,59,"1500","1304","0","2804","0.53495007132667616","ok",2
+"SKCM","BulkRNABERT",1,"Fold 2","bulkrnabert_mlp_cox","none","PFS","days",91,59,"1351","1453","0","2804","0.48181169757489306","ok",2
+"SKCM","Mean pooling",1,"Fold 2","m1000_step558000_mean","none","PFS","days",91,59,"1423","1381","0","2804","0.50748930099857348","ok",2
+"SKCM","BulkFormer",1,"Fold 2","bulkformer_mean_cox","none","PFS","days",91,59,"1598","1206","0","2804","0.56990014265335232","ok",2
+"STAD","FoundationDX",1,"Fold 2","m1000_step558000_bilinear","none","PFS","days",82,41,"1146","958","0","2104","0.54467680608365021","ok",2
+"STAD","Coxnet",1,"Fold 2","raw_coxnet_fixed","none","PFS","days",82,41,"1141","963","0","2104","0.54230038022813687","ok",2
+"STAD","BulkRNABERT",1,"Fold 2","bulkrnabert_mlp_cox","none","PFS","days",82,41,"1190","914","0","2104","0.56558935361216733","ok",2
+"STAD","Mean pooling",1,"Fold 2","m1000_step558000_mean","none","PFS","days",82,41,"1131","973","0","2104","0.5375475285171103","ok",2
+"STAD","BulkFormer",1,"Fold 2","bulkformer_mean_cox","none","PFS","days",82,41,"1151","953","0","2104","0.54705323193916344","ok",2
+"TGCT","FoundationDX",1,"Fold 2","m1000_step558000_bilinear","none","PFS","days",27,9,"72","60","0","132","0.54545454545454541","ok",2
+"TGCT","Coxnet",1,"Fold 2","raw_coxnet_fixed","none","PFS","days",27,9,"83","49","0","132","0.62878787878787878","ok",2
+"TGCT","BulkRNABERT",1,"Fold 2","bulkrnabert_mlp_cox","none","PFS","days",27,9,"72","60","0","132","0.54545454545454541","ok",2
+"TGCT","Mean pooling",1,"Fold 2","m1000_step558000_mean","none","PFS","days",27,9,"82","50","0","132","0.62121212121212122","ok",2
+"TGCT","BulkFormer",1,"Fold 2","bulkformer_mean_cox","none","PFS","days",27,9,"73","59","0","132","0.55303030303030298","ok",2
+"THCA","FoundationDX",1,"Fold 2","m1000_step558000_bilinear","none","PFS","days",101,7,"206","148","0","354","0.58192090395480223","ok",2
+"THCA","Coxnet",1,"Fold 2","raw_coxnet_fixed","none","PFS","days",101,7,"222","132","0","354","0.6271186440677966","ok",2
+"THCA","BulkRNABERT",1,"Fold 2","bulkrnabert_mlp_cox","none","PFS","days",101,7,"140","214","0","354","0.39548022598870058","ok",2
+"THCA","Mean pooling",1,"Fold 2","m1000_step558000_mean","none","PFS","days",101,7,"145","209","0","354","0.40960451977401124","ok",2
+"THCA","BulkFormer",1,"Fold 2","bulkformer_mean_cox","none","PFS","days",101,7,"177","177","0","354","0.5","ok",2
+"THYM","FoundationDX",1,"Fold 2","m1000_step558000_bilinear","none","PFS","days",24,2,"12","18","0","30","0.40000000000000002","ok",2
+"THYM","Coxnet",1,"Fold 2","raw_coxnet_fixed","none","PFS","days",24,2,"9","21","0","30","0.30000000000000004","ok",2
+"THYM","BulkRNABERT",1,"Fold 2","bulkrnabert_mlp_cox","none","PFS","days",24,2,"18","12","0","30","0.59999999999999998","ok",2
+"THYM","Mean pooling",1,"Fold 2","m1000_step558000_mean","none","PFS","days",24,2,"7","23","0","30","0.23333333333333339","ok",2
+"THYM","BulkFormer",1,"Fold 2","bulkformer_mean_cox","none","PFS","days",24,2,"10","20","0","30","0.33333333333333337","ok",2
+"UCEC","FoundationDX",1,"Fold 2","m1000_step558000_bilinear","none","PFS","days",108,35,"1415","905","0","2320","0.60991379310344829","ok",2
+"UCEC","Coxnet",1,"Fold 2","raw_coxnet_fixed","none","PFS","days",108,35,"1291","1029","0","2320","0.55646551724137927","ok",2
+"UCEC","BulkRNABERT",1,"Fold 2","bulkrnabert_mlp_cox","none","PFS","days",108,35,"1360","960","0","2320","0.5862068965517242","ok",2
+"UCEC","Mean pooling",1,"Fold 2","m1000_step558000_mean","none","PFS","days",108,35,"1324","996","0","2320","0.57068965517241377","ok",2
+"UCEC","BulkFormer",1,"Fold 2","bulkformer_mean_cox","none","PFS","days",108,35,"1455","865","0","2320","0.62715517241379315","ok",2
+"BLCA","FoundationDX",1,"Fold 3","m1000_step558000_bilinear","none","PFS","days",82,50,"1469","842","0","2311","0.63565556036347903","ok",3
+"BLCA","Coxnet",1,"Fold 3","raw_coxnet_fixed","none","PFS","days",82,50,"1506","805","0","2311","0.65166594547814793","ok",3
+"BLCA","BulkRNABERT",1,"Fold 3","bulkrnabert_mlp_cox","none","PFS","days",82,50,"1333","978","0","2311","0.5768065772392903","ok",3
+"BLCA","Mean pooling",1,"Fold 3","m1000_step558000_mean","none","PFS","days",82,50,"1446","865","0","2311","0.62570315880571181","ok",3
+"BLCA","BulkFormer",1,"Fold 3","bulkformer_mean_cox","none","PFS","days",82,50,"1362","949","0","2311","0.58935525746430117","ok",3
+"BRCA","FoundationDX",1,"Fold 3","m1000_step558000_bilinear","none","PFS","days",218,39,"2296","1267","0","3563","0.64440078585461691","ok",3
+"BRCA","Coxnet",1,"Fold 3","raw_coxnet_fixed","none","PFS","days",218,39,"2316","1247","0","3563","0.65001403311815886","ok",3
+"BRCA","BulkRNABERT",1,"Fold 3","bulkrnabert_mlp_cox","none","PFS","days",218,39,"2088","1475","0","3563","0.58602301431378057","ok",3
+"BRCA","Mean pooling",1,"Fold 3","m1000_step558000_mean","none","PFS","days",218,39,"1926","1637","0","3563","0.54055571147909065","ok",3
+"BRCA","BulkFormer",1,"Fold 3","bulkformer_mean_cox","none","PFS","days",218,39,"1956","1607","0","3563","0.54897558237440358","ok",3
+"CESC","FoundationDX",1,"Fold 3","m1000_step558000_bilinear","none","PFS","days",61,13,"283","50","0","333","0.8498498498498499","ok",3
+"CESC","Coxnet",1,"Fold 3","raw_coxnet_fixed","none","PFS","days",61,13,"242","91","0","333","0.72672672672672678","ok",3
+"CESC","BulkRNABERT",1,"Fold 3","bulkrnabert_mlp_cox","none","PFS","days",61,13,"170","163","0","333","0.51051051051051055","ok",3
+"CESC","Mean pooling",1,"Fold 3","m1000_step558000_mean","none","PFS","days",61,13,"271","62","0","333","0.81381381381381379","ok",3
+"CESC","BulkFormer",1,"Fold 3","bulkformer_mean_cox","none","PFS","days",61,13,"254","79","0","333","0.76276276276276278","ok",3
+"COAD","FoundationDX",1,"Fold 3","m1000_step558000_bilinear","none","PFS","days",91,42,"1365","944","0","2309","0.59116500649631876","ok",3
+"COAD","Coxnet",1,"Fold 3","raw_coxnet_fixed","none","PFS","days",91,42,"1307","1002","0","2309","0.5660459073191858","ok",3
+"COAD","BulkRNABERT",1,"Fold 3","bulkrnabert_mlp_cox","none","PFS","days",91,42,"1213","1096","0","2309","0.52533564313555647","ok",3
+"COAD","Mean pooling",1,"Fold 3","m1000_step558000_mean","none","PFS","days",91,42,"1274","1035","0","2309","0.55175400606323088","ok",3
+"COAD","BulkFormer",1,"Fold 3","bulkformer_mean_cox","none","PFS","days",91,42,"1295","1014","0","2309","0.56084885231702031","ok",3
+"ESCA","FoundationDX",1,"Fold 3","m1000_step558000_bilinear","none","PFS","days",37,24,"220","214","0","434","0.50691244239631339","ok",3
+"ESCA","Coxnet",1,"Fold 3","raw_coxnet_fixed","none","PFS","days",37,24,"207","227","0","434","0.47695852534562211","ok",3
+"ESCA","BulkRNABERT",1,"Fold 3","bulkrnabert_mlp_cox","none","PFS","days",37,24,"192","242","0","434","0.44239631336405527","ok",3
+"ESCA","Mean pooling",1,"Fold 3","m1000_step558000_mean","none","PFS","days",37,24,"221","213","0","434","0.50921658986175111","ok",3
+"ESCA","BulkFormer",1,"Fold 3","bulkformer_mean_cox","none","PFS","days",37,24,"200","234","0","434","0.46082949308755761","ok",3
+"GBM","FoundationDX",1,"Fold 3","m1000_step558000_bilinear","none","PFS","days",31,29,"264","168","0","432","0.61111111111111116","ok",3
+"GBM","Coxnet",1,"Fold 3","raw_coxnet_fixed","none","PFS","days",31,29,"229","203","0","432","0.53009259259259256","ok",3
+"GBM","BulkRNABERT",1,"Fold 3","bulkrnabert_mlp_cox","none","PFS","days",31,29,"260","172","0","432","0.60185185185185186","ok",3
+"GBM","Mean pooling",1,"Fold 3","m1000_step558000_mean","none","PFS","days",31,29,"231","201","0","432","0.53472222222222221","ok",3
+"GBM","BulkFormer",1,"Fold 3","bulkformer_mean_cox","none","PFS","days",31,29,"273","159","0","432","0.63194444444444442","ok",3
+"HNSC","FoundationDX",1,"Fold 3","m1000_step558000_bilinear","none","PFS","days",100,56,"1948","1525","0","3473","0.56089835876763605","ok",3
+"HNSC","Coxnet",1,"Fold 3","raw_coxnet_fixed","none","PFS","days",100,56,"1728","1745","0","3473","0.4975525482291967","ok",3
+"HNSC","BulkRNABERT",1,"Fold 3","bulkrnabert_mlp_cox","none","PFS","days",100,56,"1987","1486","0","3473","0.57212784336308664","ok",3
+"HNSC","Mean pooling",1,"Fold 3","m1000_step558000_mean","none","PFS","days",100,56,"1820","1653","0","3473","0.52404261445436218","ok",3
+"HNSC","BulkFormer",1,"Fold 3","bulkformer_mean_cox","none","PFS","days",100,56,"1858","1615","0","3473","0.53498416354736533","ok",3
+"KIRC","FoundationDX",1,"Fold 3","m1000_step558000_bilinear","none","PFS","days",106,51,"2241","1023","0","3264","0.68658088235294112","ok",3
+"KIRC","Coxnet",1,"Fold 3","raw_coxnet_fixed","none","PFS","days",106,51,"2207","1057","0","3264","0.67616421568627449","ok",3
+"KIRC","BulkRNABERT",1,"Fold 3","bulkrnabert_mlp_cox","none","PFS","days",106,51,"2200","1064","0","3264","0.6740196078431373","ok",3
+"KIRC","Mean pooling",1,"Fold 3","m1000_step558000_mean","none","PFS","days",106,51,"2237","1027","0","3264","0.6853553921568627","ok",3
+"KIRC","BulkFormer",1,"Fold 3","bulkformer_mean_cox","none","PFS","days",106,51,"2087","1177","0","3264","0.63939950980392157","ok",3
+"KIRP","FoundationDX",1,"Fold 3","m1000_step558000_bilinear","none","PFS","days",58,12,"237","92","0","329","0.72036474164133735","ok",3
+"KIRP","Coxnet",1,"Fold 3","raw_coxnet_fixed","none","PFS","days",58,12,"255","74","0","329","0.77507598784194531","ok",3
+"KIRP","BulkRNABERT",1,"Fold 3","bulkrnabert_mlp_cox","none","PFS","days",58,12,"215","114","0","329","0.65349544072948329","ok",3
+"KIRP","Mean pooling",1,"Fold 3","m1000_step558000_mean","none","PFS","days",58,12,"264","65","0","329","0.80243161094224924","ok",3
+"KIRP","BulkFormer",1,"Fold 3","bulkformer_mean_cox","none","PFS","days",58,12,"225","104","0","329","0.68389057750759874","ok",3
+"LGG","FoundationDX",1,"Fold 3","m1000_step558000_bilinear","none","PFS","days",102,46,"1926","739","0","2665","0.72270168855534711","ok",3
+"LGG","Coxnet",1,"Fold 3","raw_coxnet_fixed","none","PFS","days",102,46,"2090","575","0","2665","0.78424015009380865","ok",3
+"LGG","BulkRNABERT",1,"Fold 3","bulkrnabert_mlp_cox","none","PFS","days",102,46,"2002","663","0","2665","0.75121951219512195","ok",3
+"LGG","Mean pooling",1,"Fold 3","m1000_step558000_mean","none","PFS","days",102,46,"1772","893","0","2665","0.66491557223264541","ok",3
+"LGG","BulkFormer",1,"Fold 3","bulkformer_mean_cox","none","PFS","days",102,46,"1975","690","0","2665","0.74108818011257038","ok",3
+"LIHC","FoundationDX",1,"Fold 3","m1000_step558000_bilinear","none","PFS","days",74,45,"1245","700","0","1945","0.64010282776349614","ok",3
+"LIHC","Coxnet",1,"Fold 3","raw_coxnet_fixed","none","PFS","days",74,45,"1148","797","0","1945","0.59023136246786634","ok",3
+"LIHC","BulkRNABERT",1,"Fold 3","bulkrnabert_mlp_cox","none","PFS","days",74,45,"1254","691","0","1945","0.64473007712082264","ok",3
+"LIHC","Mean pooling",1,"Fold 3","m1000_step558000_mean","none","PFS","days",74,45,"1230","715","0","1945","0.63239074550128538","ok",3
+"LIHC","BulkFormer",1,"Fold 3","bulkformer_mean_cox","none","PFS","days",74,45,"1230","715","0","1945","0.63239074550128538","ok",3
+"LUAD","FoundationDX",1,"Fold 3","m1000_step558000_bilinear","none","PFS","days",101,48,"1607","1181","0","2788","0.57639885222381637","ok",3
+"LUAD","Coxnet",1,"Fold 3","raw_coxnet_fixed","none","PFS","days",101,48,"1494","1294","0","2788","0.53586800573888094","ok",3
+"LUAD","BulkRNABERT",1,"Fold 3","bulkrnabert_mlp_cox","none","PFS","days",101,48,"1604","1184","0","2788","0.57532281205164992","ok",3
+"LUAD","Mean pooling",1,"Fold 3","m1000_step558000_mean","none","PFS","days",101,48,"1411","1377","0","2788","0.50609756097560976","ok",3
+"LUAD","BulkFormer",1,"Fold 3","bulkformer_mean_cox","none","PFS","days",101,48,"1830","958","0","2788","0.65638450502152079","ok",3
+"LUSC","FoundationDX",1,"Fold 3","m1000_step558000_bilinear","none","PFS","days",99,58,"1244","1660","0","2904","0.42837465564738286","ok",3
+"LUSC","Coxnet",1,"Fold 3","raw_coxnet_fixed","none","PFS","days",99,58,"1191","1713","0","2904","0.41012396694214881","ok",3
+"LUSC","BulkRNABERT",1,"Fold 3","bulkrnabert_mlp_cox","none","PFS","days",99,58,"1335","1569","0","2904","0.45971074380165289","ok",3
+"LUSC","Mean pooling",1,"Fold 3","m1000_step558000_mean","none","PFS","days",99,58,"1405","1499","0","2904","0.48381542699724522","ok",3
+"LUSC","BulkFormer",1,"Fold 3","bulkformer_mean_cox","none","PFS","days",99,58,"1297","1607","0","2904","0.44662534435261714","ok",3
+"OV","FoundationDX",1,"Fold 3","m1000_step558000_bilinear","none","PFS","days",84,64,"1560","1080","0","2640","0.59090909090909094","ok",3
+"OV","Coxnet",1,"Fold 3","raw_coxnet_fixed","none","PFS","days",84,64,"1452","1188","0","2640","0.55000000000000004","ok",3
+"OV","BulkRNABERT",1,"Fold 3","bulkrnabert_mlp_cox","none","PFS","days",84,64,"1598","1042","0","2640","0.60530303030303023","ok",3
+"OV","Mean pooling",1,"Fold 3","m1000_step558000_mean","none","PFS","days",84,64,"1333","1307","0","2640","0.50492424242424239","ok",3
+"OV","BulkFormer",1,"Fold 3","bulkformer_mean_cox","none","PFS","days",84,64,"1555","1085","0","2640","0.58901515151515149","ok",3
+"PAAD","FoundationDX",1,"Fold 3","m1000_step558000_bilinear","none","PFS","days",36,31,"286","247","0","533","0.53658536585365857","ok",3
+"PAAD","Coxnet",1,"Fold 3","raw_coxnet_fixed","none","PFS","days",36,31,"316","217","0","533","0.59287054409005635","ok",3
+"PAAD","BulkRNABERT",1,"Fold 3","bulkrnabert_mlp_cox","none","PFS","days",36,31,"289","244","0","533","0.54221388367729828","ok",3
+"PAAD","Mean pooling",1,"Fold 3","m1000_step558000_mean","none","PFS","days",36,31,"300","233","0","533","0.56285178236397748","ok",3
+"PAAD","BulkFormer",1,"Fold 3","bulkformer_mean_cox","none","PFS","days",36,31,"297","236","0","533","0.55722326454033766","ok",3
+"PCPG","FoundationDX",1,"Fold 3","m1000_step558000_bilinear","none","PFS","days",36,4,"43","30","0","73","0.58904109589041098","ok",3
+"PCPG","Coxnet",1,"Fold 3","raw_coxnet_fixed","none","PFS","days",36,4,"26","47","0","73","0.35616438356164382","ok",3
+"PCPG","BulkRNABERT",1,"Fold 3","bulkrnabert_mlp_cox","none","PFS","days",36,4,"44","29","0","73","0.60273972602739723","ok",3
+"PCPG","Mean pooling",1,"Fold 3","m1000_step558000_mean","none","PFS","days",36,4,"37","36","0","73","0.50684931506849318","ok",3
+"PCPG","BulkFormer",1,"Fold 3","bulkformer_mean_cox","none","PFS","days",36,4,"48","25","0","73","0.65753424657534243","ok",3
+"PRAD","FoundationDX",1,"Fold 3","m1000_step558000_bilinear","none","PFS","days",99,24,"1050","468","0","1518","0.69169960474308301","ok",3
+"PRAD","Coxnet",1,"Fold 3","raw_coxnet_fixed","none","PFS","days",99,24,"1035","483","0","1518","0.68181818181818188","ok",3
+"PRAD","BulkRNABERT",1,"Fold 3","bulkrnabert_mlp_cox","none","PFS","days",99,24,"1052","466","0","1518","0.69301712779973645","ok",3
+"PRAD","Mean pooling",1,"Fold 3","m1000_step558000_mean","none","PFS","days",99,24,"1034","484","0","1518","0.6811594202898551","ok",3
+"PRAD","BulkFormer",1,"Fold 3","bulkformer_mean_cox","none","PFS","days",99,24,"1044","474","0","1518","0.68774703557312256","ok",3
+"READ","FoundationDX",1,"Fold 3","m1000_step558000_bilinear","none","PFS","days",33,8,"71","53","0","124","0.57258064516129026","ok",3
+"READ","Coxnet",1,"Fold 3","raw_coxnet_fixed","none","PFS","days",33,8,"54","70","0","124","0.43548387096774199","ok",3
+"READ","BulkRNABERT",1,"Fold 3","bulkrnabert_mlp_cox","none","PFS","days",33,8,"82","42","0","124","0.66129032258064513","ok",3
+"READ","Mean pooling",1,"Fold 3","m1000_step558000_mean","none","PFS","days",33,8,"61","63","0","124","0.49193548387096775","ok",3
+"READ","BulkFormer",1,"Fold 3","bulkformer_mean_cox","none","PFS","days",33,8,"70","54","0","124","0.56451612903225801","ok",3
+"SARC","FoundationDX",1,"Fold 3","m1000_step558000_bilinear","none","PFS","days",52,34,"680","406","0","1086","0.62615101289134434","ok",3
+"SARC","Coxnet",1,"Fold 3","raw_coxnet_fixed","none","PFS","days",52,34,"689","397","0","1086","0.63443830570902393","ok",3
+"SARC","BulkRNABERT",1,"Fold 3","bulkrnabert_mlp_cox","none","PFS","days",52,34,"672","414","0","1086","0.61878453038674031","ok",3
+"SARC","Mean pooling",1,"Fold 3","m1000_step558000_mean","none","PFS","days",52,34,"566","520","0","1086","0.52117863720073665","ok",3
+"SARC","BulkFormer",1,"Fold 3","bulkformer_mean_cox","none","PFS","days",52,34,"690","396","0","1086","0.63535911602209949","ok",3
+"SKCM","FoundationDX",1,"Fold 3","m1000_step558000_bilinear","none","PFS","days",91,73,"1904","1366","0","3270","0.58226299694189598","ok",3
+"SKCM","Coxnet",1,"Fold 3","raw_coxnet_fixed","none","PFS","days",91,73,"1657","1613","0","3270","0.50672782874617739","ok",3
+"SKCM","BulkRNABERT",1,"Fold 3","bulkrnabert_mlp_cox","none","PFS","days",91,73,"1882","1388","0","3270","0.57553516819571859","ok",3
+"SKCM","Mean pooling",1,"Fold 3","m1000_step558000_mean","none","PFS","days",91,73,"1905","1365","0","3270","0.58256880733944949","ok",3
+"SKCM","BulkFormer",1,"Fold 3","bulkformer_mean_cox","none","PFS","days",91,73,"1818","1452","0","3270","0.55596330275229355","ok",3
+"STAD","FoundationDX",1,"Fold 3","m1000_step558000_bilinear","none","PFS","days",82,37,"987","658","0","1645","0.59999999999999998","ok",3
+"STAD","Coxnet",1,"Fold 3","raw_coxnet_fixed","none","PFS","days",82,37,"987","658","0","1645","0.59999999999999998","ok",3
+"STAD","BulkRNABERT",1,"Fold 3","bulkrnabert_mlp_cox","none","PFS","days",82,37,"851","794","0","1645","0.51732522796352587","ok",3
+"STAD","Mean pooling",1,"Fold 3","m1000_step558000_mean","none","PFS","days",82,37,"949","696","0","1645","0.57689969604863223","ok",3
+"STAD","BulkFormer",1,"Fold 3","bulkformer_mean_cox","none","PFS","days",82,37,"897","748","0","1645","0.54528875379939212","ok",3
+"TGCT","FoundationDX",1,"Fold 3","m1000_step558000_bilinear","none","PFS","days",27,7,"55","72","0","127","0.43307086614173229","ok",3
+"TGCT","Coxnet",1,"Fold 3","raw_coxnet_fixed","none","PFS","days",27,7,"46","81","0","127","0.36220472440944884","ok",3
+"TGCT","BulkRNABERT",1,"Fold 3","bulkrnabert_mlp_cox","none","PFS","days",27,7,"70","57","0","127","0.55118110236220474","ok",3
+"TGCT","Mean pooling",1,"Fold 3","m1000_step558000_mean","none","PFS","days",27,7,"50","77","0","127","0.39370078740157477","ok",3
+"TGCT","BulkFormer",1,"Fold 3","bulkformer_mean_cox","none","PFS","days",27,7,"65","62","0","127","0.51181102362204722","ok",3
+"THCA","FoundationDX",1,"Fold 3","m1000_step558000_bilinear","none","PFS","days",101,13,"485","309","0","794","0.61083123425692698","ok",3
+"THCA","Coxnet",1,"Fold 3","raw_coxnet_fixed","none","PFS","days",101,13,"452","342","0","794","0.5692695214105794","ok",3
+"THCA","BulkRNABERT",1,"Fold 3","bulkrnabert_mlp_cox","none","PFS","days",101,13,"418","376","0","794","0.52644836272040307","ok",3
+"THCA","Mean pooling",1,"Fold 3","m1000_step558000_mean","none","PFS","days",101,13,"400","394","0","794","0.50377833753148615","ok",3
+"THCA","BulkFormer",1,"Fold 3","bulkformer_mean_cox","none","PFS","days",101,13,"419","375","0","794","0.52770780856423172","ok",3
+"THYM","FoundationDX",1,"Fold 3","m1000_step558000_bilinear","none","PFS","days",24,6,"50","52","0","102","0.49019607843137258","ok",3
+"THYM","Coxnet",1,"Fold 3","raw_coxnet_fixed","none","PFS","days",24,6,"54","48","0","102","0.52941176470588236","ok",3
+"THYM","BulkRNABERT",1,"Fold 3","bulkrnabert_mlp_cox","none","PFS","days",24,6,"48","54","0","102","0.47058823529411764","ok",3
+"THYM","Mean pooling",1,"Fold 3","m1000_step558000_mean","none","PFS","days",24,6,"43","59","0","102","0.42156862745098045","ok",3
+"THYM","BulkFormer",1,"Fold 3","bulkformer_mean_cox","none","PFS","days",24,6,"73","29","0","102","0.71568627450980393","ok",3
+"UCEC","FoundationDX",1,"Fold 3","m1000_step558000_bilinear","none","PFS","days",108,24,"998","656","0","1654","0.60338573155985487","ok",3
+"UCEC","Coxnet",1,"Fold 3","raw_coxnet_fixed","none","PFS","days",108,24,"958","696","0","1654","0.57920193470374848","ok",3
+"UCEC","BulkRNABERT",1,"Fold 3","bulkrnabert_mlp_cox","none","PFS","days",108,24,"954","700","0","1654","0.57678355501813783","ok",3
+"UCEC","Mean pooling",1,"Fold 3","m1000_step558000_mean","none","PFS","days",108,24,"809","845","0","1654","0.48911729141475213","ok",3
+"UCEC","BulkFormer",1,"Fold 3","bulkformer_mean_cox","none","PFS","days",108,24,"910","744","0","1654","0.55018137847642079","ok",3
+"BLCA","FoundationDX",1,"Fold 4","m1000_step558000_bilinear","none","PFS","days",81,42,"1245","774","0","2019","0.61664190193164936","ok",4
+"BLCA","Coxnet",1,"Fold 4","raw_coxnet_fixed","none","PFS","days",81,42,"1129","890","0","2019","0.55918771669143141","ok",4
+"BLCA","BulkRNABERT",1,"Fold 4","bulkrnabert_mlp_cox","none","PFS","days",81,42,"1330","689","0","2019","0.65874195146111936","ok",4
+"BLCA","Mean pooling",1,"Fold 4","m1000_step558000_mean","none","PFS","days",81,42,"1023","996","0","2019","0.50668647845468051","ok",4
+"BLCA","BulkFormer",1,"Fold 4","bulkformer_mean_cox","none","PFS","days",81,42,"1259","760","0","2019","0.62357602773650322","ok",4
+"BRCA","FoundationDX",1,"Fold 4","m1000_step558000_bilinear","none","PFS","days",218,45,"2698","1316","0","4014","0.67214748380667666","ok",4
+"BRCA","Coxnet",1,"Fold 4","raw_coxnet_fixed","none","PFS","days",218,45,"2635","1379","0","4014","0.65645241654210262","ok",4
+"BRCA","BulkRNABERT",1,"Fold 4","bulkrnabert_mlp_cox","none","PFS","days",218,45,"2578","1436","0","4014","0.64225211758844047","ok",4
+"BRCA","Mean pooling",1,"Fold 4","m1000_step558000_mean","none","PFS","days",218,45,"2475","1539","0","4014","0.61659192825112108","ok",4
+"BRCA","BulkFormer",1,"Fold 4","bulkformer_mean_cox","none","PFS","days",218,45,"2382","1632","0","4014","0.59342301943198805","ok",4
+"CESC","FoundationDX",1,"Fold 4","m1000_step558000_bilinear","none","PFS","days",61,19,"428","230","0","658","0.65045592705167177","ok",4
+"CESC","Coxnet",1,"Fold 4","raw_coxnet_fixed","none","PFS","days",61,19,"428","230","0","658","0.65045592705167177","ok",4
+"CESC","BulkRNABERT",1,"Fold 4","bulkrnabert_mlp_cox","none","PFS","days",61,19,"401","257","0","658","0.60942249240121582","ok",4
+"CESC","Mean pooling",1,"Fold 4","m1000_step558000_mean","none","PFS","days",61,19,"436","222","0","658","0.66261398176291797","ok",4
+"CESC","BulkFormer",1,"Fold 4","bulkformer_mean_cox","none","PFS","days",61,19,"420","238","0","658","0.63829787234042556","ok",4
+"COAD","FoundationDX",1,"Fold 4","m1000_step558000_bilinear","none","PFS","days",91,23,"735","530","0","1265","0.5810276679841897","ok",4
+"COAD","Coxnet",1,"Fold 4","raw_coxnet_fixed","none","PFS","days",91,23,"746","519","0","1265","0.58972332015810269","ok",4
+"COAD","BulkRNABERT",1,"Fold 4","bulkrnabert_mlp_cox","none","PFS","days",91,23,"710","555","0","1265","0.56126482213438733","ok",4
+"COAD","Mean pooling",1,"Fold 4","m1000_step558000_mean","none","PFS","days",91,23,"756","509","0","1265","0.59762845849802371","ok",4
+"COAD","BulkFormer",1,"Fold 4","bulkformer_mean_cox","none","PFS","days",91,23,"723","542","0","1265","0.57154150197628462","ok",4
+"ESCA","FoundationDX",1,"Fold 4","m1000_step558000_bilinear","none","PFS","days",37,22,"195","242","0","437","0.44622425629290619","ok",4
+"ESCA","Coxnet",1,"Fold 4","raw_coxnet_fixed","none","PFS","days",37,22,"251","186","0","437","0.57437070938215107","ok",4
+"ESCA","BulkRNABERT",1,"Fold 4","bulkrnabert_mlp_cox","none","PFS","days",37,22,"211","226","0","437","0.48283752860411899","ok",4
+"ESCA","Mean pooling",1,"Fold 4","m1000_step558000_mean","none","PFS","days",37,22,"213","224","0","437","0.48741418764302058","ok",4
+"ESCA","BulkFormer",1,"Fold 4","bulkformer_mean_cox","none","PFS","days",37,22,"201","236","0","437","0.45995423340961095","ok",4
+"GBM","FoundationDX",1,"Fold 4","m1000_step558000_bilinear","none","PFS","days",31,27,"220","162","0","382","0.5759162303664922","ok",4
+"GBM","Coxnet",1,"Fold 4","raw_coxnet_fixed","none","PFS","days",31,27,"199","183","0","382","0.52094240837696337","ok",4
+"GBM","BulkRNABERT",1,"Fold 4","bulkrnabert_mlp_cox","none","PFS","days",31,27,"174","208","0","382","0.45549738219895286","ok",4
+"GBM","Mean pooling",1,"Fold 4","m1000_step558000_mean","none","PFS","days",31,27,"213","169","0","382","0.55759162303664922","ok",4
+"GBM","BulkFormer",1,"Fold 4","bulkformer_mean_cox","none","PFS","days",31,27,"206","176","0","382","0.53926701570680624","ok",4
+"HNSC","FoundationDX",1,"Fold 4","m1000_step558000_bilinear","none","PFS","days",100,58,"2287","1308","0","3595","0.63616133518776075","ok",4
+"HNSC","Coxnet",1,"Fold 4","raw_coxnet_fixed","none","PFS","days",100,58,"2022","1573","0","3595","0.56244784422809457","ok",4
+"HNSC","BulkRNABERT",1,"Fold 4","bulkrnabert_mlp_cox","none","PFS","days",100,58,"2095","1500","0","3595","0.58275382475660642","ok",4
+"HNSC","Mean pooling",1,"Fold 4","m1000_step558000_mean","none","PFS","days",100,58,"2116","1479","0","3595","0.58859527121001398","ok",4
+"HNSC","BulkFormer",1,"Fold 4","bulkformer_mean_cox","none","PFS","days",100,58,"2238","1357","0","3595","0.62253129346314329","ok",4
+"KIRC","FoundationDX",1,"Fold 4","m1000_step558000_bilinear","none","PFS","days",106,49,"2154","933","0","3087","0.69776482021379982","ok",4
+"KIRC","Coxnet",1,"Fold 4","raw_coxnet_fixed","none","PFS","days",106,49,"2015","1072","0","3087","0.65273728539034659","ok",4
+"KIRC","BulkRNABERT",1,"Fold 4","bulkrnabert_mlp_cox","none","PFS","days",106,49,"2071","1016","0","3087","0.67087787495950768","ok",4
+"KIRC","Mean pooling",1,"Fold 4","m1000_step558000_mean","none","PFS","days",106,49,"2108","979","0","3087","0.68286362163913183","ok",4
+"KIRC","BulkFormer",1,"Fold 4","bulkformer_mean_cox","none","PFS","days",106,49,"2090","997","0","3087","0.6770327178490444","ok",4
+"KIRP","FoundationDX",1,"Fold 4","m1000_step558000_bilinear","none","PFS","days",57,13,"350","84","0","434","0.80645161290322576","ok",4
+"KIRP","Coxnet",1,"Fold 4","raw_coxnet_fixed","none","PFS","days",57,13,"292","142","0","434","0.67281105990783407","ok",4
+"KIRP","BulkRNABERT",1,"Fold 4","bulkrnabert_mlp_cox","none","PFS","days",57,13,"324","110","0","434","0.74654377880184331","ok",4
+"KIRP","Mean pooling",1,"Fold 4","m1000_step558000_mean","none","PFS","days",57,13,"323","111","0","434","0.74423963133640547","ok",4
+"KIRP","BulkFormer",1,"Fold 4","bulkformer_mean_cox","none","PFS","days",57,13,"348","86","0","434","0.80184331797235031","ok",4
+"LGG","FoundationDX",1,"Fold 4","m1000_step558000_bilinear","none","PFS","days",102,38,"1598","483","0","2081","0.76790004805382028","ok",4
+"LGG","Coxnet",1,"Fold 4","raw_coxnet_fixed","none","PFS","days",102,38,"1488","593","0","2081","0.71504084574723692","ok",4
+"LGG","BulkRNABERT",1,"Fold 4","bulkrnabert_mlp_cox","none","PFS","days",102,38,"1477","604","0","2081","0.70975492551657859","ok",4
+"LGG","Mean pooling",1,"Fold 4","m1000_step558000_mean","none","PFS","days",102,38,"1406","675","0","2081","0.67563671311869289","ok",4
+"LGG","BulkFormer",1,"Fold 4","bulkformer_mean_cox","none","PFS","days",102,38,"1411","670","0","2081","0.67803940413262853","ok",4
+"LIHC","FoundationDX",1,"Fold 4","m1000_step558000_bilinear","none","PFS","days",74,45,"1246","610","0","1856","0.67133620689655171","ok",4
+"LIHC","Coxnet",1,"Fold 4","raw_coxnet_fixed","none","PFS","days",74,45,"1251","605","0","1856","0.67403017241379315","ok",4
+"LIHC","BulkRNABERT",1,"Fold 4","bulkrnabert_mlp_cox","none","PFS","days",74,45,"1288","568","0","1856","0.69396551724137934","ok",4
+"LIHC","Mean pooling",1,"Fold 4","m1000_step558000_mean","none","PFS","days",74,45,"1209","647","0","1856","0.65140086206896552","ok",4
+"LIHC","BulkFormer",1,"Fold 4","bulkformer_mean_cox","none","PFS","days",74,45,"1260","596","0","1856","0.67887931034482762","ok",4
+"LUAD","FoundationDX",1,"Fold 4","m1000_step558000_bilinear","none","PFS","days",101,51,"1481","1420","0","2901","0.51051361599448464","ok",4
+"LUAD","Coxnet",1,"Fold 4","raw_coxnet_fixed","none","PFS","days",101,51,"1516","1385","0","2901","0.52257842123405718","ok",4
+"LUAD","BulkRNABERT",1,"Fold 4","bulkrnabert_mlp_cox","none","PFS","days",101,51,"1681","1220","0","2901","0.57945536022061361","ok",4
+"LUAD","Mean pooling",1,"Fold 4","m1000_step558000_mean","none","PFS","days",101,51,"1533","1368","0","2901","0.52843846949327822","ok",4
+"LUAD","BulkFormer",1,"Fold 4","bulkformer_mean_cox","none","PFS","days",101,51,"1434","1467","0","2901","0.49431230610134436","ok",4
+"LUSC","FoundationDX",1,"Fold 4","m1000_step558000_bilinear","none","PFS","days",99,45,"1257","1121","0","2378","0.52859545836837674","ok",4
+"LUSC","Coxnet",1,"Fold 4","raw_coxnet_fixed","none","PFS","days",99,45,"1150","1228","0","2378","0.48359966358284268","ok",4
+"LUSC","BulkRNABERT",1,"Fold 4","bulkrnabert_mlp_cox","none","PFS","days",99,45,"1391","987","0","2378","0.58494533221194278","ok",4
+"LUSC","Mean pooling",1,"Fold 4","m1000_step558000_mean","none","PFS","days",99,45,"1353","1025","0","2378","0.56896551724137934","ok",4
+"LUSC","BulkFormer",1,"Fold 4","bulkformer_mean_cox","none","PFS","days",99,45,"1268","1110","0","2378","0.53322119428090831","ok",4
+"OV","FoundationDX",1,"Fold 4","m1000_step558000_bilinear","none","PFS","days",84,74,"1627","1288","0","2915","0.55814751286449393","ok",4
+"OV","Coxnet",1,"Fold 4","raw_coxnet_fixed","none","PFS","days",84,74,"1503","1412","0","2915","0.5156089193825043","ok",4
+"OV","BulkRNABERT",1,"Fold 4","bulkrnabert_mlp_cox","none","PFS","days",84,74,"1645","1270","0","2915","0.5643224699828473","ok",4
+"OV","Mean pooling",1,"Fold 4","m1000_step558000_mean","none","PFS","days",84,74,"1484","1431","0","2915","0.50909090909090904","ok",4
+"OV","BulkFormer",1,"Fold 4","bulkformer_mean_cox","none","PFS","days",84,74,"1530","1385","0","2915","0.52487135506003435","ok",4
+"PAAD","FoundationDX",1,"Fold 4","m1000_step558000_bilinear","none","PFS","days",35,19,"238","156","0","394","0.60406091370558379","ok",4
+"PAAD","Coxnet",1,"Fold 4","raw_coxnet_fixed","none","PFS","days",35,19,"258","136","0","394","0.65482233502538068","ok",4
+"PAAD","BulkRNABERT",1,"Fold 4","bulkrnabert_mlp_cox","none","PFS","days",35,19,"215","179","0","394","0.54568527918781728","ok",4
+"PAAD","Mean pooling",1,"Fold 4","m1000_step558000_mean","none","PFS","days",35,19,"195","199","0","394","0.49492385786802029","ok",4
+"PAAD","BulkFormer",1,"Fold 4","bulkformer_mean_cox","none","PFS","days",35,19,"245","149","0","394","0.62182741116751272","ok",4
+"PCPG","FoundationDX",1,"Fold 4","m1000_step558000_bilinear","none","PFS","days",36,5,"33","45","0","78","0.42307692307692313","ok",4
+"PCPG","Coxnet",1,"Fold 4","raw_coxnet_fixed","none","PFS","days",36,5,"27","51","0","78","0.34615384615384615","ok",4
+"PCPG","BulkRNABERT",1,"Fold 4","bulkrnabert_mlp_cox","none","PFS","days",36,5,"27","51","0","78","0.34615384615384615","ok",4
+"PCPG","Mean pooling",1,"Fold 4","m1000_step558000_mean","none","PFS","days",36,5,"35","43","0","78","0.44871794871794868","ok",4
+"PCPG","BulkFormer",1,"Fold 4","bulkformer_mean_cox","none","PFS","days",36,5,"35","43","0","78","0.44871794871794868","ok",4
+"PRAD","FoundationDX",1,"Fold 4","m1000_step558000_bilinear","none","PFS","days",99,16,"620","262","0","882","0.7029478458049887","ok",4
+"PRAD","Coxnet",1,"Fold 4","raw_coxnet_fixed","none","PFS","days",99,16,"605","277","0","882","0.68594104308390025","ok",4
+"PRAD","BulkRNABERT",1,"Fold 4","bulkrnabert_mlp_cox","none","PFS","days",99,16,"595","287","0","882","0.67460317460317465","ok",4
+"PRAD","Mean pooling",1,"Fold 4","m1000_step558000_mean","none","PFS","days",99,16,"658","224","0","882","0.74603174603174605","ok",4
+"PRAD","BulkFormer",1,"Fold 4","bulkformer_mean_cox","none","PFS","days",99,16,"549","333","0","882","0.62244897959183676","ok",4
+"READ","FoundationDX",1,"Fold 4","m1000_step558000_bilinear","none","PFS","days",33,13,"98","150","0","248","0.39516129032258063","ok",4
+"READ","Coxnet",1,"Fold 4","raw_coxnet_fixed","none","PFS","days",33,13,"77","171","0","248","0.31048387096774199","ok",4
+"READ","BulkRNABERT",1,"Fold 4","bulkrnabert_mlp_cox","none","PFS","days",33,13,"87","161","0","248","0.35080645161290325","ok",4
+"READ","Mean pooling",1,"Fold 4","m1000_step558000_mean","none","PFS","days",33,13,"97","151","0","248","0.3911290322580645","ok",4
+"READ","BulkFormer",1,"Fold 4","bulkformer_mean_cox","none","PFS","days",33,13,"127","121","0","248","0.51209677419354838","ok",4
+"SARC","FoundationDX",1,"Fold 4","m1000_step558000_bilinear","none","PFS","days",52,25,"458","285","0","743","0.6164199192462988","ok",4
+"SARC","Coxnet",1,"Fold 4","raw_coxnet_fixed","none","PFS","days",52,25,"490","253","0","743","0.65948855989232835","ok",4
+"SARC","BulkRNABERT",1,"Fold 4","bulkrnabert_mlp_cox","none","PFS","days",52,25,"502","241","0","743","0.6756393001345895","ok",4
+"SARC","Mean pooling",1,"Fold 4","m1000_step558000_mean","none","PFS","days",52,25,"438","305","0","743","0.58950201884253028","ok",4
+"SARC","BulkFormer",1,"Fold 4","bulkformer_mean_cox","none","PFS","days",52,25,"518","225","0","743","0.69717362045760434","ok",4
+"SKCM","FoundationDX",1,"Fold 4","m1000_step558000_bilinear","none","PFS","days",91,63,"1643","1188","0","2831","0.58036029671494171","ok",4
+"SKCM","Coxnet",1,"Fold 4","raw_coxnet_fixed","none","PFS","days",91,63,"1459","1372","0","2831","0.51536559519604386","ok",4
+"SKCM","BulkRNABERT",1,"Fold 4","bulkrnabert_mlp_cox","none","PFS","days",91,63,"1494","1337","0","2831","0.52772871776757335","ok",4
+"SKCM","Mean pooling",1,"Fold 4","m1000_step558000_mean","none","PFS","days",91,63,"1600","1231","0","2831","0.5651713175556341","ok",4
+"SKCM","BulkFormer",1,"Fold 4","bulkformer_mean_cox","none","PFS","days",91,63,"1658","1173","0","2831","0.5856587778170258","ok",4
+"STAD","FoundationDX",1,"Fold 4","m1000_step558000_bilinear","none","PFS","days",82,43,"1197","803","0","2000","0.59850000000000003","ok",4
+"STAD","Coxnet",1,"Fold 4","raw_coxnet_fixed","none","PFS","days",82,43,"959","1041","0","2000","0.47950000000000004","ok",4
+"STAD","BulkRNABERT",1,"Fold 4","bulkrnabert_mlp_cox","none","PFS","days",82,43,"1209","791","0","2000","0.60450000000000004","ok",4
+"STAD","Mean pooling",1,"Fold 4","m1000_step558000_mean","none","PFS","days",82,43,"1180","820","0","2000","0.58999999999999997","ok",4
+"STAD","BulkFormer",1,"Fold 4","bulkformer_mean_cox","none","PFS","days",82,43,"1333","667","0","2000","0.66649999999999998","ok",4
+"TGCT","FoundationDX",1,"Fold 4","m1000_step558000_bilinear","none","PFS","days",27,7,"62","69","0","131","0.47328244274809161","ok",4
+"TGCT","Coxnet",1,"Fold 4","raw_coxnet_fixed","none","PFS","days",27,7,"90","41","0","131","0.68702290076335881","ok",4
+"TGCT","BulkRNABERT",1,"Fold 4","bulkrnabert_mlp_cox","none","PFS","days",27,7,"84","47","0","131","0.64122137404580148","ok",4
+"TGCT","Mean pooling",1,"Fold 4","m1000_step558000_mean","none","PFS","days",27,7,"91","40","0","131","0.69465648854961826","ok",4
+"TGCT","BulkFormer",1,"Fold 4","bulkformer_mean_cox","none","PFS","days",27,7,"74","57","0","131","0.56488549618320616","ok",4
+"THCA","FoundationDX",1,"Fold 4","m1000_step558000_bilinear","none","PFS","days",101,8,"416","196","0","612","0.6797385620915033","ok",4
+"THCA","Coxnet",1,"Fold 4","raw_coxnet_fixed","none","PFS","days",101,8,"318","294","0","612","0.51960784313725483","ok",4
+"THCA","BulkRNABERT",1,"Fold 4","bulkrnabert_mlp_cox","none","PFS","days",101,8,"342","270","0","612","0.55882352941176472","ok",4
+"THCA","Mean pooling",1,"Fold 4","m1000_step558000_mean","none","PFS","days",101,8,"368","244","0","612","0.60130718954248363","ok",4
+"THCA","BulkFormer",1,"Fold 4","bulkformer_mean_cox","none","PFS","days",101,8,"290","322","0","612","0.47385620915032678","ok",4
+"THYM","FoundationDX",1,"Fold 4","m1000_step558000_bilinear","none","PFS","days",24,8,"46","79","0","125","0.36799999999999999","ok",4
+"THYM","Coxnet",1,"Fold 4","raw_coxnet_fixed","none","PFS","days",24,8,"43","82","0","125","0.34399999999999997","ok",4
+"THYM","BulkRNABERT",1,"Fold 4","bulkrnabert_mlp_cox","none","PFS","days",24,8,"43","82","0","125","0.34399999999999997","ok",4
+"THYM","Mean pooling",1,"Fold 4","m1000_step558000_mean","none","PFS","days",24,8,"44","81","0","125","0.35199999999999998","ok",4
+"THYM","BulkFormer",1,"Fold 4","bulkformer_mean_cox","none","PFS","days",24,8,"51","74","0","125","0.40800000000000003","ok",4
+"UCEC","FoundationDX",1,"Fold 4","m1000_step558000_bilinear","none","PFS","days",108,31,"1462","804","0","2266","0.64518976169461606","ok",4
+"UCEC","Coxnet",1,"Fold 4","raw_coxnet_fixed","none","PFS","days",108,31,"1316","950","0","2266","0.58075904677846424","ok",4
+"UCEC","BulkRNABERT",1,"Fold 4","bulkrnabert_mlp_cox","none","PFS","days",108,31,"1572","694","0","2266","0.69373345101500439","ok",4
+"UCEC","Mean pooling",1,"Fold 4","m1000_step558000_mean","none","PFS","days",108,31,"1318","948","0","2266","0.5816416593115622","ok",4
+"UCEC","BulkFormer",1,"Fold 4","bulkformer_mean_cox","none","PFS","days",108,31,"1432","834","0","2266","0.63195057369814656","ok",4
+"BLCA","FoundationDX",1,"Fold 5","m1000_step558000_bilinear","none","PFS","days",81,44,"1444","755","0","2199","0.65666211914506589","ok",5
+"BLCA","Coxnet",1,"Fold 5","raw_coxnet_fixed","none","PFS","days",81,44,"1291","908","0","2199","0.58708503865393358","ok",5
+"BLCA","BulkRNABERT",1,"Fold 5","bulkrnabert_mlp_cox","none","PFS","days",81,44,"1385","814","0","2199","0.62983174170077305","ok",5
+"BLCA","Mean pooling",1,"Fold 5","m1000_step558000_mean","none","PFS","days",81,44,"1444","755","0","2199","0.65666211914506589","ok",5
+"BLCA","BulkFormer",1,"Fold 5","bulkformer_mean_cox","none","PFS","days",81,44,"1317","882","0","2199","0.59890859481582537","ok",5
+"BRCA","FoundationDX",1,"Fold 5","m1000_step558000_bilinear","none","PFS","days",218,56,"3679","2447","0","6126","0.60055501142670586","ok",5
+"BRCA","Coxnet",1,"Fold 5","raw_coxnet_fixed","none","PFS","days",218,56,"3752","2374","0","6126","0.61247143323539011","ok",5
+"BRCA","BulkRNABERT",1,"Fold 5","bulkrnabert_mlp_cox","none","PFS","days",218,56,"3157","2969","0","6126","0.51534443356186743","ok",5
+"BRCA","Mean pooling",1,"Fold 5","m1000_step558000_mean","none","PFS","days",218,56,"3088","3038","0","6126","0.50408096637283717","ok",5
+"BRCA","BulkFormer",1,"Fold 5","bulkformer_mean_cox","none","PFS","days",218,56,"2965","3161","0","6126","0.48400261181847859","ok",5
+"CESC","FoundationDX",1,"Fold 5","m1000_step558000_bilinear","none","PFS","days",60,16,"370","229","0","599","0.61769616026711183","ok",5
+"CESC","Coxnet",1,"Fold 5","raw_coxnet_fixed","none","PFS","days",60,16,"401","198","0","599","0.669449081803005","ok",5
+"CESC","BulkRNABERT",1,"Fold 5","bulkrnabert_mlp_cox","none","PFS","days",60,16,"339","260","0","599","0.56594323873121866","ok",5
+"CESC","Mean pooling",1,"Fold 5","m1000_step558000_mean","none","PFS","days",60,16,"337","262","0","599","0.56260434056761266","ok",5
+"CESC","BulkFormer",1,"Fold 5","bulkformer_mean_cox","none","PFS","days",60,16,"328","271","0","599","0.54757929883138567","ok",5
+"COAD","FoundationDX",1,"Fold 5","m1000_step558000_bilinear","none","PFS","days",91,27,"822","671","0","1493","0.55056932350971199","ok",5
+"COAD","Coxnet",1,"Fold 5","raw_coxnet_fixed","none","PFS","days",91,27,"630","863","0","1493","0.42196918955123908","ok",5
+"COAD","BulkRNABERT",1,"Fold 5","bulkrnabert_mlp_cox","none","PFS","days",91,27,"975","518","0","1493","0.65304755525787006","ok",5
+"COAD","Mean pooling",1,"Fold 5","m1000_step558000_mean","none","PFS","days",91,27,"810","683","0","1493","0.54253181513730742","ok",5
+"COAD","BulkFormer",1,"Fold 5","bulkformer_mean_cox","none","PFS","days",91,27,"742","751","0","1493","0.49698593436034832","ok",5
+"ESCA","FoundationDX",1,"Fold 5","m1000_step558000_bilinear","none","PFS","days",36,19,"175","198","0","373","0.46916890080428952","ok",5
+"ESCA","Coxnet",1,"Fold 5","raw_coxnet_fixed","none","PFS","days",36,19,"179","194","0","373","0.47989276139410186","ok",5
+"ESCA","BulkRNABERT",1,"Fold 5","bulkrnabert_mlp_cox","none","PFS","days",36,19,"184","189","0","373","0.49329758713136729","ok",5
+"ESCA","Mean pooling",1,"Fold 5","m1000_step558000_mean","none","PFS","days",36,19,"197","176","0","373","0.52815013404825739","ok",5
+"ESCA","BulkFormer",1,"Fold 5","bulkformer_mean_cox","none","PFS","days",36,19,"169","204","0","373","0.45308310991957101","ok",5
+"GBM","FoundationDX",1,"Fold 5","m1000_step558000_bilinear","none","PFS","days",30,23,"230","158","0","388","0.59278350515463918","ok",5
+"GBM","Coxnet",1,"Fold 5","raw_coxnet_fixed","none","PFS","days",30,23,"233","155","0","388","0.60051546391752575","ok",5
+"GBM","BulkRNABERT",1,"Fold 5","bulkrnabert_mlp_cox","none","PFS","days",30,23,"247","141","0","388","0.63659793814432986","ok",5
+"GBM","Mean pooling",1,"Fold 5","m1000_step558000_mean","none","PFS","days",30,23,"226","162","0","388","0.58247422680412364","ok",5
+"GBM","BulkFormer",1,"Fold 5","bulkformer_mean_cox","none","PFS","days",30,23,"188","200","0","388","0.48453608247422686","ok",5
+"HNSC","FoundationDX",1,"Fold 5","m1000_step558000_bilinear","none","PFS","days",100,52,"1802","1334","0","3136","0.57461734693877553","ok",5
+"HNSC","Coxnet",1,"Fold 5","raw_coxnet_fixed","none","PFS","days",100,52,"1689","1447","0","3136","0.53858418367346939","ok",5
+"HNSC","BulkRNABERT",1,"Fold 5","bulkrnabert_mlp_cox","none","PFS","days",100,52,"1661","1475","0","3136","0.52965561224489799","ok",5
+"HNSC","Mean pooling",1,"Fold 5","m1000_step558000_mean","none","PFS","days",100,52,"1745","1391","0","3136","0.55644132653061229","ok",5
+"HNSC","BulkFormer",1,"Fold 5","bulkformer_mean_cox","none","PFS","days",100,52,"1801","1335","0","3136","0.57429846938775508","ok",5
+"KIRC","FoundationDX",1,"Fold 5","m1000_step558000_bilinear","none","PFS","days",105,39,"1660","855","0","2515","0.66003976143141152","ok",5
+"KIRC","Coxnet",1,"Fold 5","raw_coxnet_fixed","none","PFS","days",105,39,"1762","753","0","2515","0.70059642147117296","ok",5
+"KIRC","BulkRNABERT",1,"Fold 5","bulkrnabert_mlp_cox","none","PFS","days",105,39,"1702","813","0","2515","0.6767395626242545","ok",5
+"KIRC","Mean pooling",1,"Fold 5","m1000_step558000_mean","none","PFS","days",105,39,"1576","939","0","2515","0.62664015904572568","ok",5
+"KIRC","BulkFormer",1,"Fold 5","bulkformer_mean_cox","none","PFS","days",105,39,"1621","894","0","2515","0.64453280318091455","ok",5
+"KIRP","FoundationDX",1,"Fold 5","m1000_step558000_bilinear","none","PFS","days",57,17,"338","141","0","479","0.70563674321503134","ok",5
+"KIRP","Coxnet",1,"Fold 5","raw_coxnet_fixed","none","PFS","days",57,17,"347","132","0","479","0.72442588726513568","ok",5
+"KIRP","BulkRNABERT",1,"Fold 5","bulkrnabert_mlp_cox","none","PFS","days",57,17,"355","124","0","479","0.74112734864300622","ok",5
+"KIRP","Mean pooling",1,"Fold 5","m1000_step558000_mean","none","PFS","days",57,17,"358","121","0","479","0.74739039665970775","ok",5
+"KIRP","BulkFormer",1,"Fold 5","bulkformer_mean_cox","none","PFS","days",57,17,"319","160","0","479","0.66597077244258873","ok",5
+"LGG","FoundationDX",1,"Fold 5","m1000_step558000_bilinear","none","PFS","days",102,36,"1166","627","0","1793","0.65030674846625769","ok",5
+"LGG","Coxnet",1,"Fold 5","raw_coxnet_fixed","none","PFS","days",102,36,"1198","595","0","1793","0.66815393195761297","ok",5
+"LGG","BulkRNABERT",1,"Fold 5","bulkrnabert_mlp_cox","none","PFS","days",102,36,"1223","570","0","1793","0.6820970440602343","ok",5
+"LGG","Mean pooling",1,"Fold 5","m1000_step558000_mean","none","PFS","days",102,36,"1138","655","0","1793","0.63469046291132181","ok",5
+"LGG","BulkFormer",1,"Fold 5","bulkformer_mean_cox","none","PFS","days",102,36,"1140","653","0","1793","0.6358059118795315","ok",5
+"LIHC","FoundationDX",1,"Fold 5","m1000_step558000_bilinear","none","PFS","days",74,48,"1275","730","0","2005","0.63591022443890277","ok",5
+"LIHC","Coxnet",1,"Fold 5","raw_coxnet_fixed","none","PFS","days",74,48,"1182","823","0","2005","0.58952618453865335","ok",5
+"LIHC","BulkRNABERT",1,"Fold 5","bulkrnabert_mlp_cox","none","PFS","days",74,48,"1254","751","0","2005","0.62543640897755615","ok",5
+"LIHC","Mean pooling",1,"Fold 5","m1000_step558000_mean","none","PFS","days",74,48,"1304","701","0","2005","0.65037406483790527","ok",5
+"LIHC","BulkFormer",1,"Fold 5","bulkformer_mean_cox","none","PFS","days",74,48,"1284","721","0","2005","0.64039900249376558","ok",5
+"LUAD","FoundationDX",1,"Fold 5","m1000_step558000_bilinear","none","PFS","days",101,54,"2015","1147","0","3162","0.63725490196078427","ok",5
+"LUAD","Coxnet",1,"Fold 5","raw_coxnet_fixed","none","PFS","days",101,54,"1864","1298","0","3162","0.58950031625553445","ok",5
+"LUAD","BulkRNABERT",1,"Fold 5","bulkrnabert_mlp_cox","none","PFS","days",101,54,"1855","1307","0","3162","0.58665401644528781","ok",5
+"LUAD","Mean pooling",1,"Fold 5","m1000_step558000_mean","none","PFS","days",101,54,"1899","1263","0","3162","0.60056925996204935","ok",5
+"LUAD","BulkFormer",1,"Fold 5","bulkformer_mean_cox","none","PFS","days",101,54,"1913","1249","0","3162","0.60499683744465527","ok",5
+"LUSC","FoundationDX",1,"Fold 5","m1000_step558000_bilinear","none","PFS","days",99,53,"1571","1551","0","3122","0.50320307495195382","ok",5
+"LUSC","Coxnet",1,"Fold 5","raw_coxnet_fixed","none","PFS","days",99,53,"1653","1469","0","3122","0.52946828955797565","ok",5
+"LUSC","BulkRNABERT",1,"Fold 5","bulkrnabert_mlp_cox","none","PFS","days",99,53,"1350","1772","0","3122","0.43241511851377323","ok",5
+"LUSC","Mean pooling",1,"Fold 5","m1000_step558000_mean","none","PFS","days",99,53,"1473","1649","0","3122","0.47181294042280586","ok",5
+"LUSC","BulkFormer",1,"Fold 5","bulkformer_mean_cox","none","PFS","days",99,53,"1637","1485","0","3122","0.5243433696348494","ok",5
+"OV","FoundationDX",1,"Fold 5","m1000_step558000_bilinear","none","PFS","days",84,67,"1589","1273","0","2862","0.55520614954577219","ok",5
+"OV","Coxnet",1,"Fold 5","raw_coxnet_fixed","none","PFS","days",84,67,"1595","1267","0","2862","0.55730258560447243","ok",5
+"OV","BulkRNABERT",1,"Fold 5","bulkrnabert_mlp_cox","none","PFS","days",84,67,"1598","1264","0","2862","0.5583508036338225","ok",5
+"OV","Mean pooling",1,"Fold 5","m1000_step558000_mean","none","PFS","days",84,67,"1269","1593","0","2862","0.44339622641509435","ok",5
+"OV","BulkFormer",1,"Fold 5","bulkformer_mean_cox","none","PFS","days",84,67,"1481","1381","0","2862","0.51747030048916842","ok",5
+"PAAD","FoundationDX",1,"Fold 5","m1000_step558000_bilinear","none","PFS","days",35,23,"259","166","0","425","0.60941176470588232","ok",5
+"PAAD","Coxnet",1,"Fold 5","raw_coxnet_fixed","none","PFS","days",35,23,"245","180","0","425","0.57647058823529407","ok",5
+"PAAD","BulkRNABERT",1,"Fold 5","bulkrnabert_mlp_cox","none","PFS","days",35,23,"246","179","0","425","0.57882352941176474","ok",5
+"PAAD","Mean pooling",1,"Fold 5","m1000_step558000_mean","none","PFS","days",35,23,"257","168","0","425","0.6047058823529412","ok",5
+"PAAD","BulkFormer",1,"Fold 5","bulkformer_mean_cox","none","PFS","days",35,23,"245","180","0","425","0.57647058823529407","ok",5
+"PCPG","FoundationDX",1,"Fold 5","m1000_step558000_bilinear","none","PFS","days",35,7,"112","59","0","171","0.65497076023391809","ok",5
+"PCPG","Coxnet",1,"Fold 5","raw_coxnet_fixed","none","PFS","days",35,7,"121","50","0","171","0.70760233918128657","ok",5
+"PCPG","BulkRNABERT",1,"Fold 5","bulkrnabert_mlp_cox","none","PFS","days",35,7,"126","45","0","171","0.73684210526315785","ok",5
+"PCPG","Mean pooling",1,"Fold 5","m1000_step558000_mean","none","PFS","days",35,7,"79","92","0","171","0.46198830409356728","ok",5
+"PCPG","BulkFormer",1,"Fold 5","bulkformer_mean_cox","none","PFS","days",35,7,"123","48","0","171","0.7192982456140351","ok",5
+"PRAD","FoundationDX",1,"Fold 5","m1000_step558000_bilinear","none","PFS","days",99,21,"768","460","0","1228","0.62540716612377856","ok",5
+"PRAD","Coxnet",1,"Fold 5","raw_coxnet_fixed","none","PFS","days",99,21,"685","543","0","1228","0.55781758957654726","ok",5
+"PRAD","BulkRNABERT",1,"Fold 5","bulkrnabert_mlp_cox","none","PFS","days",99,21,"783","445","0","1228","0.6376221498371335","ok",5
+"PRAD","Mean pooling",1,"Fold 5","m1000_step558000_mean","none","PFS","days",99,21,"707","521","0","1228","0.57573289902280134","ok",5
+"PRAD","BulkFormer",1,"Fold 5","bulkformer_mean_cox","none","PFS","days",99,21,"755","473","0","1228","0.6148208469055374","ok",5
+"READ","FoundationDX",1,"Fold 5","m1000_step558000_bilinear","none","PFS","days",33,8,"86","37","0","123","0.69918699186991873","ok",5
+"READ","Coxnet",1,"Fold 5","raw_coxnet_fixed","none","PFS","days",33,8,"82","41","0","123","0.66666666666666663","ok",5
+"READ","BulkRNABERT",1,"Fold 5","bulkrnabert_mlp_cox","none","PFS","days",33,8,"84","39","0","123","0.68292682926829262","ok",5
+"READ","Mean pooling",1,"Fold 5","m1000_step558000_mean","none","PFS","days",33,8,"75","48","0","123","0.6097560975609756","ok",5
+"READ","BulkFormer",1,"Fold 5","bulkformer_mean_cox","none","PFS","days",33,8,"91","32","0","123","0.73983739837398377","ok",5
+"SARC","FoundationDX",1,"Fold 5","m1000_step558000_bilinear","none","PFS","days",51,33,"655","412","0","1067","0.61387066541705715","ok",5
+"SARC","Coxnet",1,"Fold 5","raw_coxnet_fixed","none","PFS","days",51,33,"639","428","0","1067","0.59887535145267101","ok",5
+"SARC","BulkRNABERT",1,"Fold 5","bulkrnabert_mlp_cox","none","PFS","days",51,33,"649","418","0","1067","0.60824742268041243","ok",5
+"SARC","Mean pooling",1,"Fold 5","m1000_step558000_mean","none","PFS","days",51,33,"596","471","0","1067","0.55857544517338331","ok",5
+"SARC","BulkFormer",1,"Fold 5","bulkformer_mean_cox","none","PFS","days",51,33,"625","442","0","1067","0.58575445173383311","ok",5
+"SKCM","FoundationDX",1,"Fold 5","m1000_step558000_bilinear","none","PFS","days",90,60,"1477","1259","0","2736","0.53983918128654973","ok",5
+"SKCM","Coxnet",1,"Fold 5","raw_coxnet_fixed","none","PFS","days",90,60,"1435","1301","0","2736","0.52448830409356728","ok",5
+"SKCM","BulkRNABERT",1,"Fold 5","bulkrnabert_mlp_cox","none","PFS","days",90,60,"1430","1306","0","2736","0.52266081871345027","ok",5
+"SKCM","Mean pooling",1,"Fold 5","m1000_step558000_mean","none","PFS","days",90,60,"1362","1374","0","2736","0.4978070175438597","ok",5
+"SKCM","BulkFormer",1,"Fold 5","bulkformer_mean_cox","none","PFS","days",90,60,"1549","1187","0","2736","0.56615497076023391","ok",5
+"STAD","FoundationDX",1,"Fold 5","m1000_step558000_bilinear","none","PFS","days",82,37,"1043","657","0","1700","0.61352941176470588","ok",5
+"STAD","Coxnet",1,"Fold 5","raw_coxnet_fixed","none","PFS","days",82,37,"975","725","0","1700","0.57352941176470584","ok",5
+"STAD","BulkRNABERT",1,"Fold 5","bulkrnabert_mlp_cox","none","PFS","days",82,37,"1026","674","0","1700","0.60352941176470587","ok",5
+"STAD","Mean pooling",1,"Fold 5","m1000_step558000_mean","none","PFS","days",82,37,"971","729","0","1700","0.57117647058823529","ok",5
+"STAD","BulkFormer",1,"Fold 5","bulkformer_mean_cox","none","PFS","days",82,37,"1003","697","0","1700","0.58999999999999997","ok",5
+"TGCT","FoundationDX",1,"Fold 5","m1000_step558000_bilinear","none","PFS","days",26,4,"44","36","0","80","0.55000000000000004","ok",5
+"TGCT","Coxnet",1,"Fold 5","raw_coxnet_fixed","none","PFS","days",26,4,"45","35","0","80","0.5625","ok",5
+"TGCT","BulkRNABERT",1,"Fold 5","bulkrnabert_mlp_cox","none","PFS","days",26,4,"51","29","0","80","0.63749999999999996","ok",5
+"TGCT","Mean pooling",1,"Fold 5","m1000_step558000_mean","none","PFS","days",26,4,"52","28","0","80","0.65000000000000002","ok",5
+"TGCT","BulkFormer",1,"Fold 5","bulkformer_mean_cox","none","PFS","days",26,4,"39","41","0","80","0.48750000000000004","ok",5
+"THCA","FoundationDX",1,"Fold 5","m1000_step558000_bilinear","none","PFS","days",101,19,"641","685","0","1326","0.48340874811463042","ok",5
+"THCA","Coxnet",1,"Fold 5","raw_coxnet_fixed","none","PFS","days",101,19,"663","663","0","1326","0.5","ok",5
+"THCA","BulkRNABERT",1,"Fold 5","bulkrnabert_mlp_cox","none","PFS","days",101,19,"765","561","0","1326","0.57692307692307687","ok",5
+"THCA","Mean pooling",1,"Fold 5","m1000_step558000_mean","none","PFS","days",101,19,"642","684","0","1326","0.48416289592760187","ok",5
+"THCA","BulkFormer",1,"Fold 5","bulkformer_mean_cox","none","PFS","days",101,19,"619","707","0","1326","0.46681749622926094","ok",5
+"THYM","FoundationDX",1,"Fold 5","m1000_step558000_bilinear","none","PFS","days",23,4,"27","43","0","70","0.38571428571428568","ok",5
+"THYM","Coxnet",1,"Fold 5","raw_coxnet_fixed","none","PFS","days",23,4,"27","43","0","70","0.38571428571428568","ok",5
+"THYM","BulkRNABERT",1,"Fold 5","bulkrnabert_mlp_cox","none","PFS","days",23,4,"17","53","0","70","0.24285714285714288","ok",5
+"THYM","Mean pooling",1,"Fold 5","m1000_step558000_mean","none","PFS","days",23,4,"29","41","0","70","0.41428571428571426","ok",5
+"THYM","BulkFormer",1,"Fold 5","bulkformer_mean_cox","none","PFS","days",23,4,"13","57","0","70","0.18571428571428572","ok",5
+"UCEC","FoundationDX",1,"Fold 5","m1000_step558000_bilinear","none","PFS","days",108,26,"995","623","0","1618","0.61495673671199014","ok",5
+"UCEC","Coxnet",1,"Fold 5","raw_coxnet_fixed","none","PFS","days",108,26,"965","653","0","1618","0.5964153275648949","ok",5
+"UCEC","BulkRNABERT",1,"Fold 5","bulkrnabert_mlp_cox","none","PFS","days",108,26,"1002","616","0","1618","0.61928306551297896","ok",5
+"UCEC","Mean pooling",1,"Fold 5","m1000_step558000_mean","none","PFS","days",108,26,"876","742","0","1618","0.54140914709517918","ok",5
+"UCEC","BulkFormer",1,"Fold 5","bulkformer_mean_cox","none","PFS","days",108,26,"951","667","0","1618","0.58776266996291715","ok",5

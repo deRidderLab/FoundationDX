@@ -1,115 +1,91 @@
-"""Prepare and redraw the two selected probe figures from frozen measurements."""
+"""Verify and redraw the ten pages of Supplementary Figure 1 from frozen measurements."""
 import argparse
-import csv
-import hashlib
 import importlib.util
-import io
 import json
-import math
 import os
-from collections import defaultdict
 from pathlib import Path
-import shutil
-import subprocess
-import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-AXIS = ROOT / "probes/pretraining_comparisons/three_probe_comparisons"
+FIGURES = ROOT / "figure_scripts"
 TRAJECTORY = ROOT / "probes/m1000_trajectory"
-SELECTED = "three_probes_probe2_between_0_to_576000"
-LAYOUT = Path(__file__).with_name("pretraining_comparisons_layout.json")
-TABLE = AXIS / "plotted_values.csv"
+SELECTED = "two_probes_0_to_576000"
 
 
-def axis_module():
-    spec = importlib.util.spec_from_file_location("axis_overlay", AXIS / "plot.py")
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    return mod
+def load_module(name, path):
+    spec = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def supplement_module():
+    return load_module("probe_supplement", FIGURES / "scripts/supp1.py")
 
 
 def prepare():
-    # The historical reader checks every contributing source against the export inventory.
-    axes, models, values, _ = axis_module().read_sources()
-    out = io.StringIO(newline="")
-    writer = csv.DictWriter(out, fieldnames=next(iter(values.values())).keys(), lineterminator="\n")
-    writer.writeheader()
-    writer.writerows(values[k] for k in sorted(values))
-    if out.getvalue().encode() != TABLE.read_bytes():
-        raise ValueError("Axis values differ from the frozen paper CSV")
-    layout = {"axes": axes, "models": models, "table_sha256": hashlib.sha256(TABLE.read_bytes()).hexdigest()}
-    LAYOUT.write_text(json.dumps(layout, indent=2, sort_keys=True) + "\n")
+    supplement = supplement_module()
+    plot = supplement.comparison_module()
+    if supplement.source_inputs(plot) != supplement.load_inputs(plot, FIGURES / "plot_data"):
+        raise ValueError("Source measurements differ from the frozen Supplementary Figure 1 inputs")
+    print("Verified 588 trajectory and 630 comparison measurements against the source aggregates")
 
 
-def draw_axis(output):
-    import matplotlib.pyplot as plt
-    from matplotlib.backends.backend_pdf import PdfPages
-
-    layout = json.loads(LAYOUT.read_text())
-    if hashlib.sha256(TABLE.read_bytes()).hexdigest() != layout["table_sha256"]:
-        raise ValueError("Changed pretraining comparison measurements")
-    axes, models = layout["axes"], layout["models"]
-    groups = defaultdict(list)
-    keys = set()
-    with TABLE.open(newline="") as src:
-        for row in csv.DictReader(src):
-            row["step"] = int(row["step"])
-            for name in ("value", "lower", "upper"):
-                if row[name] != "":
-                    row[name] = float(row[name])
-                    if not math.isfinite(row[name]):
-                        raise ValueError("Invalid pretraining comparison measurement")
-            key = row["arm"], row["panel"], row["metric"]
-            identity = (*key, row["step"])
-            if identity in keys:
-                raise ValueError("Duplicate pretraining comparison measurement")
-            keys.add(identity)
-            groups[key].append(row)
-    if (len(axes), len(models), len(keys)) != (9, 15, 810) or axes[-1]["axis"] != "embedding_width":
-        raise ValueError("Unexpected width comparison or axis coverage")
-    for group in groups.values():
-        group.sort(key=lambda r: r["step"])
-    mod = axis_module()
-    plt.rcParams.update({"font.family":"DejaVu Sans", "pdf.fonttype":42})
-    name = "pretraining_comparisons_three_probes.pdf"
-    with PdfPages(output / name, metadata={"Title":"Three probes across single-slot PMA pretraining models"}) as pdf:
-        for axis in axes:
-            mod.draw_axis(plt, pdf, axis, models, groups)
-    return output / name
+def draw_trajectory(output):
+    """Redraw the original page-one PDF and PNG for the separate trajectory catalog."""
+    paper = load_module("paper_figures", FIGURES / "paper.py")
+    paper.verify_inputs(["supp1"])
+    data = json.loads((FIGURES / "plot_data/supp1.json").read_bytes())
+    plot = supplement_module()
+    output = Path(output)
+    output.mkdir(parents=True, exist_ok=True)
+    names = (SELECTED + ".pdf", SELECTED + ".png")
+    with tempfile.TemporaryDirectory(dir=output, prefix=".trajectory-") as directory:
+        work = Path(directory)
+        os.environ.update(MPLBACKEND="Agg", MPLCONFIGDIR=str(work / "mpl"), XDG_CACHE_HOME=str(work / "cache"))
+        plot.save_trajectory(data, work / names[0], png_output=work / names[1])
+        for name in names:
+            (work / name).replace(output / name)
+    return tuple(output / name for name in names)
 
 
 def redraw(output):
-    from PIL import Image, ImageChops, ImageStat
+    paper = load_module("paper_figures", FIGURES / "paper.py")
+    paper.verify_inputs(["supp1"])
+    supplement = supplement_module()
+    plot = supplement.comparison_module()
+    data, payload, layout = supplement.load_inputs(plot, FIGURES / "plot_data")
+    pdf, png = output / "supp1.pdf", output / (SELECTED + ".png")
+    if pdf.resolve() == FIGURES / "figures/supp1.pdf":
+        raise ValueError("Choose a redraw directory separate from the published figures")
+    supplement.save_supplement(pdf, plot, data, payload, layout, png_output=png)
+    results = {
+        "supp1_pages": 1 + len(layout["axes"]),
+        "supp1_pdf_byte_identical": pdf.read_bytes() == (FIGURES / "figures/supp1.pdf").read_bytes(),
+        "trajectory_positions": len(data["planned_steps"]),
+        "trajectory_measurements": len(data["probes"]),
+        "axis_pages": len(layout["axes"]),
+        "axis_measurements": len(payload.splitlines()) - 1,
+    }
+    reference = TRAJECTORY / "figures" / png.name
+    if reference.is_file():
+        from PIL import Image, ImageChops, ImageStat
 
-    output.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(dir=output) as temp:
-        work = Path(temp)
-        os.environ.update(MPLBACKEND="Agg", MPLCONFIGDIR=str(work / "mpl"), XDG_CACHE_HOME=str(work / "cache"),
-                          SOURCE_DATE_EPOCH="0", PYTHONDONTWRITEBYTECODE="1")
-        cmd = [sys.executable, "-B", str(TRAJECTORY/"code/three_probe_summary.py"), "--output", str(work)]
-        subprocess.run(cmd, check=True)
-        with Image.open(TRAJECTORY / "figures" / (SELECTED + ".png")) as paper, Image.open(work / (SELECTED + ".png")) as copy:
+        with Image.open(reference) as paper, Image.open(png) as copy:
             if paper.size != copy.size:
                 raise ValueError("Trajectory plot dimensions changed")
             diff = ImageStat.Stat(ImageChops.difference(paper.convert("RGB"), copy.convert("RGB")))
             mean_difference = sum(diff.mean) / 3
-        # The source plotter also compares every plotted numeric layer with the original fixture.
         if mean_difference > 2.0:
             raise ValueError(f"Trajectory rendering differs by {mean_difference:.3f} RGB levels")
-        for ext in (".pdf", ".png"):
-            shutil.copyfile(work/(SELECTED+ext), output/(SELECTED+ext))
-        result = draw_axis(work)
-        shutil.copyfile(result, output/result.name)
-        print(json.dumps({"trajectory_positions":84, "trajectory_rgb_mean_difference":mean_difference,
-                          "axis_pages":9, "axis_measurements":810,
-                          "axis_pdf_byte_identical":result.read_bytes() == (AXIS/result.name).read_bytes()}))
+        results["trajectory_rgb_mean_difference"] = mean_difference
+    print(json.dumps(results))
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    commands.add_parser("prepare", help="Check the published axis values against the hydrated source export")
+    commands.add_parser("prepare", help="Verify the frozen supplement against the hydrated source aggregates")
     draw = commands.add_parser("redraw")
     draw.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()

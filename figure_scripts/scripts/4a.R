@@ -10,4 +10,4 @@ run_m1000_bilinear_panel <- function(panel, title, metric) {
                      decimals = 4L, title = title, metric = metric)
 }
 
-if (sys.nframe() == 0L) run_m1000_bilinear_panel("4a", "a   M1000 bilinear across domains", "auc")
+if (sys.nframe() == 0L) run_m1000_bilinear_panel("4a", "A   M1000 bilinear across domains", "auc")

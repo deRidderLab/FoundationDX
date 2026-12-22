@@ -1,0 +1,16 @@
+run_id,model,embedding_dim,loss,jepa_alignment,encoders,context_genes,genes_per_target,target_views,context_target_sampling,expression_decoder,pretraining_parameters,matched_difference
+B,B,64,Combined,Centroid,Shared,1000,1000,1,Disjoint,MLP,1745281,Reference
+R,R,64,Reconstruction only,None,Shared,1000,1000,1,Disjoint,MLP,1745281,Reconstruction only vs B
+J,J,64,JEPA only,Centroid,Shared,1000,1000,1,Disjoint,None,1728640,JEPA only vs B
+S250,S250,64,Combined,Centroid,Shared,250,250,1,Disjoint,MLP,1745281,Smaller views vs B
+S70D,S70D,64,Combined,Centroid,Shared,13443,5762,1,Disjoint,MLP,1745281,Disjoint 70/30 split vs B
+S70O,S70O,64,Combined,Centroid,Shared,13443,5762,1,Independent,MLP,1745281,Independent sampling vs S70D
+M1000,FoundationDX encoder,64,Combined,Centroid,Shared,1000,1000,8,Disjoint,MLP,1745281,Eight targets vs B
+M250,M250,64,Combined,Centroid,Shared,250,250,8,Disjoint,MLP,1745281,Eight targets vs S250
+M70,M70,64,Combined,Centroid,Shared,13443,5762,8,Independent,MLP,1745281,Eight targets vs S70O
+P70,P70,64,Combined,Predictor,Shared,13443,5762,1,Independent,MLP,1761985,Predictor vs S70O
+P70-8,P70-8,64,Combined,Predictor,Shared,13443,5762,8,Independent,MLP,1761985,"Eight targets vs P70, predictor vs M70"
+D70,D70,64,Combined,Predictor,Separate,13443,5762,1,Independent,MLP,3474049,Separate encoders vs P70
+D70-8,D70-8,64,Combined,Predictor,Separate,13443,5762,8,Independent,MLP,3474049,"Eight targets vs D70, separate encoders vs P70-8"
+Q1,Q1,64,Combined,Centroid,Shared,1000,1000,1,Disjoint,Gene-query attention + MLP,1761921,Gene-query attention vs B
+M1000_128d,FoundationDX encoder,128,Combined,Centroid,Shared,1000,1000,8,Disjoint,MLP,4440833,128D vs 64D encoder

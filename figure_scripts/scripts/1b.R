@@ -2,6 +2,7 @@
 
 script_file <- normalizePath(sub("^--file=", "", grep("^--file=", commandArgs(), value = TRUE)))
 figure_root <- dirname(dirname(script_file))
+source(file.path(dirname(script_file), "figure_type.R"), local = TRUE)
 source(file.path(dirname(script_file), "survival_transfer.R"), local = TRUE)
 source(file.path(dirname(script_file), "plot_tables.R"), local = TRUE)
 
@@ -70,7 +71,7 @@ panel_means <- function(audit, metric) {
 draw_page <- function(audit, means, metric, panel_label) {
   ink <- "#24323C"
   backgrounds <- c("#EAE2F0", "#F5F3EF", "#F5F3EF")
-  headings <- c("TCGA 5-fold CV", "External without ComBat", "External with pooled ComBat")
+  headings <- c("TCGA 5-fold CV", "External without ComBat", "External (ComBat)")
   left <- 29.5
   gap <- 1.8
   width <- (181.5 - left - 2 * gap) / 3
@@ -92,23 +93,24 @@ draw_page <- function(audit, means, metric, panel_label) {
   plot.new()
   # Page coordinates in mm, measured from the top left.
   plot.window(xlim = c(0, 182), ylim = c(85, 0))
-  text(0.7, 2.8, panel_label, adj = 0, cex = 1.30, font = 2)
-  title_x <- max(7, 0.7 + strwidth(panel_label, cex = 1.30, font = 2) + 2.1)
-  text(title_x, 2.8, "Survival prediction across cohorts", adj = 0, cex = 1.04, font = 2)
+  main <- panel_label == "B"
+  text(0.7, 2.8, panel_label, adj = 0, cex = if (main) 1.2 else 1.30, font = if (main) 1 else 2)
+  title_x <- max(7, 0.7 + strwidth(panel_label, cex = if (main) 1.2 else 1.30, font = if (main) 1 else 2) + 2.1)
+  text(title_x, 2.8, "Survival prediction across cohorts", adj = 0, cex = if (main) .94 else 1.04, font = 2)
   metric_label <- if (metric == "auc") "TD-AUC" else "Harrell’s C-index"
-  text(left - 1.6, 14.8, metric_label, adj = 1, cex = 0.78, font = 2)
+  text(left - 1.6, 14.8, metric_label, adj = 1, cex = if (main) .70 else 0.78, font = if (main) 1 else 2)
   rect(group_left, 7.1, group_right, 17.5, col = backgrounds, border = NA)
-  text(group_left + width / 2, 9.15, headings, cex = 0.88, font = 2)
-  text(centers, 14.25, rep(c("Coxnet", "BulkRNA\nBERT", "BulkFormer"), times = 3L), cex = 0.73)
+  text(group_left + width / 2, 9.15, headings, cex = if (main) .70 else 0.88, font = 2)
+  text(centers, 14.25, rep(c("Coxnet", "BulkRNA\nBERT", "BulkFormer"), times = 3L), cex = if (main) .70 else 0.73)
 
   for (i in seq_len(nrow(cancers))) {
     cancer <- cancers$label[i]
     top <- 19.65 + (i - 1L) * 22.05
     bottom <- top + 15.1
     at_score <- function(value) bottom - (value - score_floor) / (score_top - score_floor) * (bottom - top)
-    text(0.7, (top + bottom) / 2, cancer, adj = 0, cex = 0.85, font = 2)
+    text(0.7, (top + bottom) / 2, cancer, adj = 0, cex = if (main) .94 else 0.85, font = 2)
     text(left - 1.6, at_score(ticks), sprintf("%.1f", ticks), adj = 1, cex = 0.70)
-    text(left - 1.6, bottom + 2.9, "Mean", adj = 1, cex = 0.76, font = 2)
+    text(left - 1.6, bottom + 2.9, "Mean", adj = 1, cex = if (main) .70 else 0.76, font = 2)
     rect(group_left, top, group_right, bottom, col = backgrounds, border = NA)
     for (x in group_left) {
       segments(x, at_score(ticks), x + width, at_score(ticks), col = "#D3D0D2", lwd = 0.55)
@@ -118,15 +120,17 @@ draw_page <- function(audit, means, metric, panel_label) {
     rect(bars$x - 0.27 * slot, bottom, bars$x + 0.27 * slot, at_score(bars[[metric]]), col = "#593B5E", border = NA)
     dots <- audit[audit$cancer == cancer, ]
     points(dots$x, at_score(dots[[metric]]), pch = 21, bg = "white", col = "#333333", cex = 0.76, lwd = 0.7)
-    text(bars$x, bottom + 2.9, sprintf("%.4f", bars[[metric]]), cex = 0.78, font = 2)
+    text(bars$x, bottom + 2.9, sprintf("%.4f", bars[[metric]]), cex = if (main) .70 else 0.78, font = if (main) 1 else 2)
   }
 }
 
 draw_panel <- function(path, audit, means, metric, panel_label) {
   staged <- tempfile(".transfer-", tmpdir = dirname(path), fileext = ".pdf")
   on.exit(unlink(staged))
-  grDevices::cairo_pdf(staged, width = 182 / 25.4, height = 85 / 25.4, pointsize = 10, family = "DejaVu Sans")
+  if (panel_label == "B") main_device(staged, 182 / 25.4, 85 / 25.4, pointsize = 10) else
+    grDevices::cairo_pdf(staged, width = 182 / 25.4, height = 85 / 25.4, pointsize = 10, family = "DejaVu Sans")
   tryCatch(draw_page(audit, means, metric, panel_label), finally = grDevices::dev.off())
+  if (panel_label == "B") main_letter(staged, "B")
   if (!file.rename(staged, path)) stop("Could not publish ", path)
 }
 
@@ -151,4 +155,4 @@ run_transfer_comparison <- function(panel, metric, panel_label) {
   }
 }
 
-if (sys.nframe() == 0L) run_transfer_comparison("1b", "auc", "b")
+if (sys.nframe() == 0L) run_transfer_comparison("1b", "auc", "B")

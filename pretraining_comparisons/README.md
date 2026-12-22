@@ -1,8 +1,8 @@
 # Pretraining comparisons
 
-Which pretraining choices affect what FoundationDX learns about genes and patients? We varied the training objective, the sets of genes shown to the model and the model architecture. We then measured how well the resulting representations captured pathway membership, colorectal cancer subtypes and patient identity.
+Which pretraining choices affect what FoundationDX learns about genes and patients? We varied the training objective, the sets of genes shown to the model and the model architecture. We then measured how well the resulting representations captured pathway membership and patient identity.
 
-[View the nine-page comparison](../probes/pretraining_comparisons/three_probe_comparisons/pretraining_comparisons_three_probes.pdf) · [View the plotted values](../probes/pretraining_comparisons/three_probe_comparisons/plotted_values.csv) · [Find the model pairs for each page](../probes/pretraining_comparisons/three_probe_comparisons/README.md)
+[View the comparisons on pages 2–10](../probes/pretraining_comparisons/two_probe_comparisons/pretraining_comparisons_two_probes.pdf#page=2) · [View the plotted values](../probes/pretraining_comparisons/two_probe_comparisons/plotted_values.csv) · [Find the model pairs for each page](../probes/pretraining_comparisons/two_probe_comparisons/README.md)
 
 ## Experimental design
 
@@ -18,27 +18,26 @@ A view is a set of genes sampled from one expression profile. The model uses a c
 
 | PDF page | Design choice | Comparison |
 | --- | --- | --- |
-| 1 | Training objective | Combined loss compared separately with expression reconstruction alone and the joint embedding predictive architecture (JEPA) objective alone |
-| 2 | View size | 1,000 or 250 genes in each view |
-| 3 | Context and target sizes | Two sets of 1,000 genes or a 70/30 split of all 19,205 genes |
-| 4 | Context and target overlap | Disjoint or independently sampled gene sets at the 70/30 sizes |
-| 5 | Number of targets | One or eight target views per context |
-| 6 | Encoder sharing | One shared encoder or two trainable encoders with separate weights for context and target |
-| 7 | JEPA alignment | Align each view to the mean of the views or predict the target representation from the context |
-| 8 | Expression decoder | A multilayer perceptron alone or with gene queries and attention |
-| 9 | M1000 embedding width | 64 or 128 dimensions |
+| 2 | Training objective | Combined loss compared separately with expression reconstruction alone and the joint embedding predictive architecture (JEPA) objective alone |
+| 3 | View size | 1,000 or 250 genes in each view |
+| 4 | Context and target sizes | Two sets of 1,000 genes or a 70/30 split of all 19,205 genes, with the eight-target setting as a reference |
+| 5 | Context and target overlap | Disjoint or independently sampled gene sets at the 70/30 sizes |
+| 6 | Number of targets | One or eight target views per context |
+| 7 | Encoder sharing | One shared encoder or two trainable encoders with separate weights for context and target |
+| 8 | JEPA alignment | Align each view to the mean of the views or predict the target representation from the context |
+| 9 | Expression decoder | A multilayer perceptron alone or with gene queries and attention |
+| 10 | M1000 embedding width | 64 or 128 dimensions |
 
-## Reading the three probes
+## Reading the two probes
 
 - **Pathway membership (A–B).** Among each gene’s 20 nearest neighbours, how many more share a Reactome or KEGG pathway than expected by chance?
-- **Colorectal cancer subtypes (C–D).** How far apart are patients from different consensus molecular subtypes? We measured mean cosine distance across the six subtype pairs in 370 TCGA colon cancer patients, using both gene representations and the pooled sample vector.
-- **Patient matching (E–F).** How does the model’s matching energy change when two views come from the same patient, different patients with the same cancer, or patients with different cancers? Compare the gaps within each model because the energy scale depends on the training objective.
+- **Patient matching (C–D).** How does the model’s matching energy change when two views come from the same patient, different patients with the same cancer, or patients with different cancers? Compare the gaps within each model because the energy scale depends on the training objective.
 
-The shaded intervals and error bars in panels A–D show pointwise 95% patient-bootstrap intervals. We used one training seed, so these intervals describe uncertainty across patients only. Matching the number of optimizer updates does not guarantee equal computational cost.
+The shaded intervals and error bars in panels A–B show pointwise 95% patient-bootstrap intervals. We used one training seed, so these intervals describe uncertainty across patients only. Matching the number of optimizer updates does not guarantee equal computational cost.
 
 ## Reproducing the study
 
-**Redraw the figures.** The repository includes all 810 measurements in the comparison. From the repository root, run the following command to regenerate the comparison PDF and the long-run trajectory without model weights or patient-level data.
+**Redraw the figures.** The repository includes all 630 measurements in the comparison. From the repository root, run the following command to regenerate the comparison PDF and the long-run trajectory without model weights or patient-level data.
 
 ```bash
 python -B paper_release/probe_figures.py redraw --output paper_outputs/probes

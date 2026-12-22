@@ -7,7 +7,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
-from matplotlib.ticker import MaxNLocator, MultipleLocator, PercentFormatter
+from matplotlib.ticker import MaxNLocator, MultipleLocator
 import numpy as np
 
 
@@ -140,51 +140,6 @@ def plot_pathways(folders, labels):
     save(fig, "learned_biology_reactome")
 
 
-def same_subtype_at_10(similarity, subtype):
-    similarity = similarity.copy()
-    np.fill_diagonal(similarity, -np.inf)
-    neighbors = np.argsort(-similarity, axis=1, kind="stable")[:, :10]
-    match_rate = (subtype[neighbors] == subtype[:, None]).mean(axis=1)
-    by_subtype = np.array([match_rate[subtype == group].mean() for group in range(4)])
-    return np.append(by_subtype, by_subtype.mean())
-
-
-def cms_values(folders):
-    with np.load(folders[0] / "coad.npz") as initial, np.load(folders[1] / "coad.npz") as best:
-        subtype = initial["labels"].ravel()
-        if not np.array_equal(subtype, best["labels"].ravel()):
-            raise ValueError("CMS labels differ between checkpoints")
-        scores = [same_subtype_at_10(1 - data["pooled_pma"], subtype) for data in (initial, best)]
-    return np.stack(scores), len(subtype)
-
-
-def plot_subtypes(folders, labels):
-    scores, _ = cms_values(folders)
-    fig, ax = plt.subplots(figsize=(9.4, 4.1))
-    fig.subplots_adjust(left=.235, right=.975, bottom=.20, top=.75)
-    fig.text(.045, .94, "Molecular subtype neighborhoods in colon cancer", fontsize=16, weight="bold")
-    legend(fig, labels, CHECKPOINT_STYLES, left=.035, columns=2)
-
-    y = np.array([4.2, 3.2, 2.2, 1.2, 0])
-    ax.axhspan(-.47, .47, color="#EAF1F7", zorder=0)
-    ax.hlines(y, scores[0], scores[1], color="#A8B9CA", lw=1.5)
-    for score, style in zip(scores, CHECKPOINT_STYLES):
-        ax.plot(score, y, linestyle="none", markersize=6.5, zorder=3, **style)
-    for score, style in zip(scores[:, -1], CHECKPOINT_STYLES):
-        ax.text(score, .22, f"{score:.0%}", ha="center", va="bottom",
-                fontsize=8.5, weight="bold", color=style["color"])
-    ax.set_yticks(y, ["CMS1 · Immune", "CMS2 · Canonical", "CMS3 · Metabolic",
-                     "CMS4 · Mesenchymal", "Mean across subtypes"])
-    ax.get_yticklabels()[-1].set_fontweight("bold")
-    ax.set_ylim(-.5, 4.72)
-    ax.set_xlim(.1, .9)
-    ax.xaxis.set_major_locator(MultipleLocator(.1))
-    ax.xaxis.set_major_formatter(PercentFormatter(xmax=1, decimals=0))
-    ax.set_xlabel("Same-subtype neighbors among the 10 nearest", labelpad=9)
-    style_axis(ax)
-    save(fig, "learned_biology_cms")
-
-
 if __name__ == "__main__":
     plt.rcParams.update({
         "font.family": "DejaVu Sans",
@@ -197,4 +152,3 @@ if __name__ == "__main__":
     })
     inputs, checkpoint_labels = probe_inputs()
     plot_pathways(inputs, checkpoint_labels)
-    plot_subtypes(inputs, checkpoint_labels)

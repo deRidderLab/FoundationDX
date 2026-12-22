@@ -1,34 +1,40 @@
 panel,status,description,script,reference_pdf,source_workflow,plot_inputs
-1a,supplied_artwork,Prediction from bulk gene expression,,figures/1a.pdf,figure_scripts/plot_data/bulk_expression_workflow.pdf,plot_data/bulk_expression_workflow.pdf
+1a,available,Prediction from bulk gene expression,scripts/1a.py,figures/1a.pdf,figure_scripts/plot_data/bulk_expression_workflow.svg,plot_data/bulk_expression_workflow.svg
 1b,available,"Coxnet, BulkRNABERT and BulkFormer across domains",scripts/1b.R,figures/1b.pdf,survival_complete,plot_data/1b_audit.csv
-1c,available,Mutation AUPRC by pooling head,scripts/1c.py,figures/1c.pdf,mutation_tasks,plot_data/1c.json
-1d,available,TCGA mutation AUPRC distributions,scripts/1d.R,figures/1d.pdf,mutation_tasks,plot_data/1d_scores.csv
-1e,available,Gene-token geometry and Reactome neighbors,scripts/1e.py,figures/1e.pdf,probes/m1000_trajectory,plot_data/1e.json
-1f,available,Neighborhood ranks of STAT1,scripts/1f.py,figures/1f.pdf,probes/m1000_trajectory,plot_data/1f.json
-1g,available,Renal tumor pathway neighborhoods,scripts/1g.py,figures/1g.pdf,probes/m1000_trajectory,plot_data/1g.json;plot_data/1g_paired_marks.png
-2a,supplied_artwork,Low-rank bilinear head,,figures/2a.pdf,,
-2b,available,Bilinear mutation AUPRC,scripts/2b.py,figures/2b.pdf,mutation_tasks,plot_data/2b.json
-2c,available,"TCGA PFS: FoundationDX versus Coxnet, BulkRNABERT, M1000 mean pooling and BulkFormer",scripts/2c.R,figures/2c.pdf,survival_complete,plot_data/2c_axes.csv;plot_data/2c_folds.csv;plot_data/2c_pairs.csv
+1c,available,Excess same-pathway neighbors for 835 Reactome pathways,scripts/1c.py,figures/1c.pdf,probes/m1000_trajectory,plot_data/1c.json
+1d,available,All Reactome genes with five nonoverlapping pathways and top-five matches,scripts/1d.py,figures/1d.pdf,probes/m1000_trajectory,plot_data/1d_gene_map.json
+1e,available,Neighborhood ranks of STAT1,scripts/1e.py,figures/1e.pdf,probes/m1000_trajectory,plot_data/1d.json
+1f,available,Renal tumor pathway neighborhoods,scripts/1f.py,figures/1f.pdf,probes/m1000_trajectory,plot_data/1f.json;plot_data/1f_paired_marks.png
+2a,available,Mutation AUPRC by pooling head,scripts/2a.py,figures/2a.pdf,mutation_tasks,plot_data/1e.json
+2b,available,TCGA mutation AUPRC distributions,scripts/2b.R,figures/2b.pdf,mutation_tasks,plot_data/1g_scores.csv
+2c,available,Low-rank bilinear head and gene contributions,scripts/2c.py,figures/2c.pdf,figure_scripts/plot_data/bilinear_head.svg,plot_data/bilinear_head.svg
+2d,available,Bilinear mutation AUPRC,scripts/2d.py,figures/2d.pdf,mutation_tasks,plot_data/2b.json
+2e,available,TCGA PFS hazard ratios after fold-specific median splits and a separate continuous-score comparison using Cox models stratified by cancer,scripts/2e.R,figures/2e.pdf,survival_complete,plot_data/2e_hr_axes.csv;plot_data/2e_hr_folds.csv;plot_data/2e_hr_pairs.csv;plot_data/2e_hr_estimates.csv;plot_data/2e_continuous_scores.csv
 4a,available,M1000 bilinear across domains,scripts/4a.R,figures/4a.pdf,survival_complete,plot_data/4a_bars.csv;plot_data/4a_points.csv;plot_data/4a_audit.csv
 4b,available,One-model bilinear versus Coxnet,scripts/4b.R,figures/4b.pdf,survival_complete,plot_data/4b_axes.csv;plot_data/4b_cohorts.csv;plot_data/4b_rows.csv
 4c,available,One-model bilinear versus BulkRNABERT,scripts/4c.R,figures/4c.pdf,survival_complete,plot_data/4c_axes.csv;plot_data/4c_cohorts.csv;plot_data/4c_rows.csv
 4d,available,One-model bilinear versus BulkFormer,scripts/4d.R,figures/4d.pdf,survival_complete,plot_data/4d_axes.csv;plot_data/4d_cohorts.csv;plot_data/4d_rows.csv
-4e,available,LODO survival prediction,scripts/4e.R,figures/4e.pdf,survival_complete,plot_data/4e_axes.csv;plot_data/4e_cohorts.csv;plot_data/4e_rows.csv
 4f,supplied_artwork,Likelihood-ratio comparison against stage and mismatch-repair status,,figures/4f.pdf,,
-supp1,available,"Three probes of the FoundationDX encoder over 576,000 updates",scripts/supp1.py,figures/supp1.pdf,probes/m1000_trajectory,plot_data/supp1.json
+supp1,available,Pretraining trajectory and nine design comparisons across two probes,scripts/supp1.py,figures/supp1.pdf,probes,plot_data/supp1.json;plot_data/supp1_values.csv;plot_data/supp1_layout.json
+supp1_compact,available,Pretraining choices and patient ordering at 36000 updates,scripts/supp1_compact.py,figures/supp1_compact.pdf,probes,plot_data/supp1_values.csv;plot_data/supp1_layout.json;plot_data/supp1_compact_ordering.csv
+supp1_new,available,Pretraining trajectory and design comparisons with standardized patient and cancer gaps,scripts/supp1_new.py,figures/supp1_new.pdf,probes,plot_data/supp1.json;plot_data/supp1_values.csv;plot_data/supp1_layout.json;plot_data/supp1_new_gaps.csv
+supp1_compact_new,available,Pretraining choices and standardized gap contrasts at 36000 updates,scripts/supp1_compact_new.py,figures/supp1_compact_new.pdf,probes,plot_data/supp1.json;plot_data/supp1_values.csv;plot_data/supp1_layout.json;plot_data/supp1_new_gaps.csv
 supp2,available,Cancer–pathway gain heatmap,scripts/supp2.py,figures/supp2.pdf,probes/m1000_trajectory,plot_data/supp2.json
 supp3,available,Reactome and KEGG partner retrieval,scripts/supp3.py,figures/supp3.pdf,probes/m1000_trajectory,plot_data/supp3.json
-supp4,available,CMS subtype neighbor profiles,scripts/supp4.py,figures/supp4.pdf,probes/m1000_trajectory,plot_data/supp4.json
+supp4,available,"TCGA PFS across 25 cancers, TD-AUC on page 1 and Harrell’s C-index on page 2",scripts/supp4.R,figures/supp4.pdf,survival_complete,plot_data/2c_axes.csv;plot_data/2c_folds.csv;plot_data/2c_pairs.csv;plot_data/supp4_axes.csv;plot_data/supp4_folds.csv;plot_data/supp4_pairs.csv
 supp5,available,Architecture and pretraining of the 128D FoundationDX encoder,scripts/supp5.py,figures/supp5.pdf,Pretraining/M1000_128D_best_validation_step_558000,plot_data/supp5.json
 supp7,available,"Coxnet, BulkRNABERT and BulkFormer across domains by Harrell C-index",scripts/supp7.R,figures/supp7.pdf,survival_complete,plot_data/supp7_audit.csv
 supp9,available,FoundationDX across domains by Harrell C-index,scripts/supp9.R,figures/supp9.pdf,survival_complete,plot_data/supp9_bars.csv;plot_data/supp9_points.csv;plot_data/supp9_audit.csv
 supp10,available,TCGA-to-external FoundationDX versus Coxnet by Harrell C-index,scripts/supp10.R,figures/supp10.pdf,survival_complete,plot_data/supp10_axes.csv;plot_data/supp10_cohorts.csv;plot_data/supp10_rows.csv
 supp11,available,TCGA-to-external FoundationDX versus BulkRNABERT by Harrell C-index,scripts/supp11.R,figures/supp11.pdf,survival_complete,plot_data/supp11_axes.csv;plot_data/supp11_cohorts.csv;plot_data/supp11_rows.csv
 supp12,available,TCGA-to-external FoundationDX versus BulkFormer by Harrell C-index,scripts/supp12.R,figures/supp12.pdf,survival_complete,plot_data/supp12_axes.csv;plot_data/supp12_cohorts.csv;plot_data/supp12_rows.csv
-supp13,available,LODO FoundationDX versus Coxnet by TD-AUC and C-index with a train-only ComBat arm for Coxnet,scripts/supp13.R,figures/supp13.pdf,survival_complete,plot_data/supp13_auc_axes.csv;plot_data/supp13_auc_cohorts.csv;plot_data/supp13_auc_rows.csv;plot_data/supp13_cindex_axes.csv;plot_data/supp13_cindex_cohorts.csv;plot_data/supp13_cindex_rows.csv
-supp14,available,"FoundationDX survival ablations for pooling, pretraining and random projection",scripts/supp14.R,figures/supp14.pdf,survival_complete,plot_data/supp14_external_auc.csv;plot_data/supp14_external_cindex.csv;plot_data/supp14_lodo_auc.csv;plot_data/supp14_lodo_cindex.csv
-supp15,available,TCGA mutation AUPRC correlation of raw-expression logistic regression and random forest,scripts/supp15.R,figures/supp15.pdf,mutation_tasks,plot_data/1d_scores.csv
-supp16,available,Pairwise mutation-task AUPRC correlations across four pooling heads on the FoundationDX encoder,scripts/supp16.R,figures/supp16.pdf,mutation_tasks,plot_data/1d_scores.csv
-Figure1,assembly,Expression-based prediction and gene neighborhoods,scripts/assemble_figures.py,figures/Figure1.pdf,figure_scripts,figures/1a.pdf;plot_data/1b_audit.csv;plot_data/1c.json;plot_data/1d_scores.csv;plot_data/1e.json;plot_data/1f.json;plot_data/1g.json;plot_data/1g_paired_marks.png
-Figure2,assembly,Low-rank bilinear prediction,scripts/assemble_figures.py,figures/Figure2.pdf,figure_scripts,figures/2a.pdf;figures/2c.pdf;plot_data/2b.json
-Figure4,assembly,Cross-cohort survival prediction,scripts/assemble_figures.py,figures/Figure4.pdf,figure_scripts,plot_data/4a_bars.csv;plot_data/4a_points.csv;plot_data/4b_axes.csv;plot_data/4b_cohorts.csv;plot_data/4b_rows.csv;plot_data/4c_axes.csv;plot_data/4c_cohorts.csv;plot_data/4c_rows.csv;plot_data/4d_axes.csv;plot_data/4d_cohorts.csv;plot_data/4d_rows.csv;plot_data/4e_axes.csv;plot_data/4e_cohorts.csv;plot_data/4e_rows.csv
+supp15,available,TCGA mutation AUPRC correlation of raw-expression logistic regression and random forest,scripts/supp15.R,figures/supp15.pdf,mutation_tasks,plot_data/1g_scores.csv
+supp16,available,Pairwise mutation-task AUPRC correlations across four pooling heads on the FoundationDX encoder,scripts/supp16.R,figures/supp16.pdf,mutation_tasks,plot_data/1g_scores.csv
+Figure3_v2,supplied_artwork,Supplied reference for typography,,figures/Figure3_v2.pdf,,
+Figure3_v3 (1),supplied_artwork,Supplied Figure 3,,figures/Figure3_v3 (1).pdf,,
+figure2C_new,supplied_artwork,Supplied vector source for Figure 2C,,figures/figure2C_new.pdf,,plot_data/bilinear_head.pdf
+figure5_v2,supplied_artwork,Supplied earlier Figure 5 artwork,,figures/figure5_v2.pdf,,
+figure5_v3,supplied_artwork,Supplied Figure 5,,figures/figure5_v3.pdf,,
+Figure1,assembly,Expression-based prediction and gene neighborhoods,scripts/assemble_figures.py,figures/Figure1.pdf,figure_scripts,figures/1a.pdf;plot_data/bulk_expression_workflow.pdf;plot_data/1b_audit.csv;plot_data/1c.json;plot_data/1d_gene_map.json;plot_data/1d.json;plot_data/1f.json;plot_data/1f_paired_marks.png;figures/Figure3_v2.pdf
+Figure2,assembly,Mutation and survival prediction,scripts/assemble_figures.py,figures/Figure2.pdf,figure_scripts,figures/2c.pdf;figures/2e.pdf;plot_data/1e.json;plot_data/1g_scores.csv;plot_data/2b.json;figures/Figure3_v2.pdf
+Figure4,assembly,Cross-cohort survival prediction,scripts/assemble_figures.py,figures/Figure4.pdf,figure_scripts,plot_data/4a_bars.csv;plot_data/4a_points.csv;plot_data/4a_audit.csv;plot_data/4b_axes.csv;plot_data/4b_cohorts.csv;plot_data/4b_rows.csv;plot_data/4c_axes.csv;plot_data/4c_cohorts.csv;plot_data/4c_rows.csv;plot_data/4d_axes.csv;plot_data/4d_cohorts.csv;plot_data/4d_rows.csv;figures/Figure3_v2.pdf

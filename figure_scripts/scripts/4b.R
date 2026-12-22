@@ -14,7 +14,7 @@ figure_4b_arms <- data.frame(
   route = c("direct", rep("native_source_coordinate", 2L)),
   correction = c("none", "none", "combat_transductive"),
   setting = 1:3,
-  label = c("M1000 bilinear (no ComBat)", "Coxnet (no ComBat)", "Coxnet (pooled ComBat)"),
+  label = c("FoundationDX (no ComBat)", "Coxnet (no ComBat)", "Coxnet (ComBat)"),
   prediction_root = c(".", rep("reports/coxnet_fixed", 2L))
 )
 
@@ -28,7 +28,7 @@ encoder_comparison_arms <- function(family, saved_model, label) {
       route = "native_source_coordinate",
       correction = c("none", "combat_transductive"),
       setting = 2:3,
-      label = paste0(label, c(" (no ComBat)", " (pooled ComBat)")),
+      label = paste0(label, c(" (no ComBat)", " (ComBat)")),
       prediction_root = "."
     )
   )
@@ -54,6 +54,7 @@ cohort_labels <- c(
   riaz_2017_gse91061 = "Riaz 2017",
   gide_2019_ici = "Gide 2019",
   vanallen_2015_ctla4 = "Van Allen 2015",
+  `TCGA-COAD` = "TCGA",
   TCGA_SARC = "TCGA",
   tcga_skcm = "TCGA"
 )
@@ -111,7 +112,7 @@ evaluate_cohorts <- function(survival_root, arms, read_predictions, evaluate_set
     cancer <- cancers[i, ]
     task <- design[[cancer$task]]
     if (is.null(task)) stop("Missing TCGA external design for ", cancer$task, call. = FALSE)
-    # The base breast and colon releases publish pooled ComBat in a separate directory.
+    # The breast and colon releases store the ComBat arm in a separate directory.
     correction_subdirectory <- ifelse(
       arms$prediction_root == "." & arms$correction == "combat_transductive",
       cancer$combat_subdirectory, "."
@@ -156,6 +157,23 @@ cohort_rows <- function(cohorts, means, model_columns) {
   rows
 }
 
+label_cohort_counts <- function(rows, cohorts) {
+  # Match labels within each cancer before attaching the cohort counts.
+  key <- function(x) paste(x$cancer, x$label, sep = "/")
+  individual <- !rows$is_mean
+  indices <- match(key(rows[individual, ]), key(cohorts))
+  if (anyDuplicated(key(cohorts)) || anyNA(indices) || anyDuplicated(indices) ||
+      length(indices) != nrow(cohorts) || anyNA(cohorts[c("n_patients", "n_events")]) ||
+      any(cohorts$n_patients <= 0 | cohorts$n_events < 0 | cohorts$n_events > cohorts$n_patients)) {
+    stop("Expected one matched sample and event count per cohort.", call. = FALSE)
+  }
+  counts <- cohorts[indices, ]
+  rows$label[individual] <- sprintf("%s  (%s/%s)", rows$label[individual],
+                                    format(counts$n_patients, big.mark = ",", trim = TRUE),
+                                    format(counts$n_events, big.mark = ",", trim = TRUE))
+  rows
+}
+
 draw_absolute <- function(rows, limits, arms, panel, legend_location, title, axis_title) {
   # Nested markers remain distinguishable when scores are close on the same row.
   order <- seq_len(nrow(arms))
@@ -164,10 +182,8 @@ draw_absolute <- function(rows, limits, arms, panel, legend_location, title, axi
   colors <- setNames(c("#216D80", "#62518B", "#AC501E", "#2B7251")[order], arms$model)
   if (startsWith(panel, "supp")) {
     panel_label <- sub("^supp", "S", panel)
-    reference <- arms$saved_model == "m1000_step558000_bilinear" & arms$correction == "none"
-    arms$label[reference] <- "FoundationDX (no ComBat)"
   } else {
-    panel_label <- sub("^[0-9]+", "", panel)
+    panel_label <- toupper(sub("^[0-9]+", "", panel))
   }
   points <- do.call(rbind, lapply(arms$model, function(model) {
     transform(rows, arm = model, value = rows[[model]],
@@ -218,7 +234,13 @@ write_comparison <- function(path, plots, height = 9) {
   panel <- tools::file_path_sans_ext(basename(path))
   staged <- tempfile(paste0(".", panel, "-"), tmpdir = dirname(path), fileext = ".pdf")
   on.exit(unlink(staged))
-  if (length(plots) == 1L) {
+  if (grepl("^4[b-e]$", panel)) {
+    script <- normalizePath(sub("^--file=", "", grep("^--file=", commandArgs(), value = TRUE)))
+    source(file.path(dirname(script), "figure_type.R"), local = TRUE)
+    stopifnot(length(plots) == 1L)
+    ggsave(staged, plots[[1L]] + main_theme(), device = main_device, width = 8.15, height = height, units = "in")
+    main_letter(staged, toupper(sub("^4", "", panel)))
+  } else if (length(plots) == 1L) {
     ggsave(staged, plots[[1L]], device = grDevices::cairo_pdf, width = 8.15, height = height, units = "in")
   } else {
     grDevices::cairo_pdf(staged, width = 8.15, height = height, onefile = TRUE)
@@ -228,7 +250,7 @@ write_comparison <- function(path, plots, height = 9) {
 }
 
 run_cohort_panel <- function(panel, arms, comparison_names = arms$model[-1L],
-                             legend_location = "panel", evaluate = evaluate_cohorts,
+                             legend_location = "plot", evaluate = evaluate_cohorts,
                              cohort_label = "External", title = "External survival prediction performance",
                              height = 9, metrics = "auc") {
   axis_titles <- c(auc = "Time-dependent AUC", cindex = "Harrell’s C-index")
@@ -248,14 +270,26 @@ run_cohort_panel <- function(panel, arms, comparison_names = arms$model[-1L],
   figure_root <- dirname(dirname(script_file))
   source(file.path(dirname(script_file), "plot_tables.R"), local = TRUE)
   suppressPackageStartupMessages(library(ggplot2))
-  render_page <- function(rows, axes, metric) {
-    rows$cancer <- factor(rows$cancer, levels = unique(rows$cancer))
+  render_page <- function(rows, axes, metric, cohorts) {
+    # Match the main Figure 4 panels while preserving the separate supplement order.
+    cancer_order <- if (startsWith(panel, "supp")) {
+      c("Breast", "Soft tissue sarcoma", "Melanoma", "Colon")
+    } else {
+      cancers$label
+    }
+    stopifnot(all(rows$cancer %in% cancer_order))
+    rows$cancer <- factor(rows$cancer, levels = cancer_order)
+    if (!startsWith(panel, "supp")) {
+      rows <- label_cohort_counts(rows, cohorts)
+    }
+    metric_label <- c(auc = "TD-AUC", cindex = "C-index")[[metric]]
+    rows$label[rows$is_mean] <- paste(rows$cancer[rows$is_mean], metric_label, "mean")
     draw_absolute(rows, c(axes$minimum, axes$maximum), arms, panel, legend_location, title,
                   axis_titles[[metric]])
   }
   if (figure_mode == "redraw") {
     plots <- Map(function(page, metric) {
-      render_page(read_table(page, "rows"), read_table(page, "axes"), metric)
+      render_page(read_table(page, "rows"), read_table(page, "axes"), metric, read_table(page, "cohorts"))
     }, page_ids, metrics)
     write_comparison(file.path(pdf_dir, paste0(panel, ".pdf")), plots, height)
     return(invisible(NULL))
@@ -296,7 +330,7 @@ run_cohort_panel <- function(panel, arms, comparison_names = arms$model[-1L],
     }
     return(invisible(NULL))
   }
-  plots <- Map(function(page, metric) render_page(page$rows, page$axes, metric), tables, metrics)
+  plots <- Map(function(page, metric) render_page(page$rows, page$axes, metric, page$cohorts), tables, metrics)
   path <- file.path(figure_root, "figures", paste0(panel, ".pdf"))
   write_comparison(path, plots, height)
   cohorts <- tables[[1L]]$cohorts

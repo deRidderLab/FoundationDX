@@ -30,6 +30,8 @@
 !/figure_scripts/scripts/*.R
 !/figure_scripts/scripts/*.py
 !/figure_scripts/figures/*.pdf
+!/figure_scripts/supp_combined/Supplementary Figure *.pdf
+!/figure_scripts/supp_combined/README.md
 /figure_scripts/figures/**/*.md
 !/figure_scripts/*.md
 !/figure_scripts/*.py
@@ -40,18 +42,23 @@
 !/figure_scripts/plot_data/**/*.txt
 
 !/probes/README.md
+!/probes/score.py
+!/probes/shared/archived_files.py
+!/probes/scoring/**/*.py
+!/probes/scoring/README.md
+!/probes/scoring/worker.sbatch
 !/probes/shared/replay.py
 !/probes/shared/code/**/*.py
 !/probes/pretraining_comparisons/**/*.py
-!/probes/pretraining_comparisons/three_probe_comparisons/README.md
-!/probes/pretraining_comparisons/three_probe_comparisons/plotted_values.csv
-!/probes/pretraining_comparisons/three_probe_comparisons/pretraining_comparisons_three_probes.pdf
+!/probes/pretraining_comparisons/two_probe_comparisons/README.md
+!/probes/pretraining_comparisons/two_probe_comparisons/plotted_values.csv
+!/probes/pretraining_comparisons/two_probe_comparisons/pretraining_comparisons_two_probes.pdf
 !/probes/m1000_trajectory/code/**/*.py
 !/probes/m1000_trajectory/README.md
 !/probes/m1000_trajectory/checkpoints/registry.csv
 !/probes/m1000_trajectory/results/exports/576k/results.json
-!/probes/m1000_trajectory/figures/three_probes_probe2_between_0_to_576000.pdf
-!/probes/m1000_trajectory/figures/three_probes_probe2_between_0_to_576000.png
+!/probes/m1000_trajectory/figures/two_probes_0_to_576000.pdf
+!/probes/m1000_trajectory/figures/two_probes_0_to_576000.png
 !/probes/provenance/RERUN_INPUTS.md
 !/probes/provenance/files.csv
 !/probes/provenance/EXPORT_MANIFEST.json
@@ -152,11 +159,13 @@ archive/
 *.pyc
 .env*
 # An aggregate plot-layer fixture with no patient rows, used for numerical redraw checks.
-!/probes/m1000_trajectory/results/figure_verification/four_probes_probe2_between_0_to_576000.npz
 
 # Exact additional release evidence and aggregate figure artwork.
-!/figure_scripts/plot_data/1g_paired_marks.png
+!/figure_scripts/plot_data/1f_paired_marks.png
 !/figure_scripts/plot_data/bulk_expression_workflow.pdf
+!/figure_scripts/plot_data/bulk_expression_workflow.svg
+!/figure_scripts/plot_data/bilinear_head.pdf
+!/figure_scripts/plot_data/bilinear_head.svg
 !/mutation_tasks/paper.py
 !/mutation_tasks/outputs/tasks/task_panel_top100.csv
 !/Pretraining/M1000_128D_best_validation_step_558000/EXPORT_MANIFEST.json
@@ -215,3 +224,14 @@ archive/
 !/bring_your_own_data/assets/models/m1000_128d_best_validation_step558000/metadata/selection.json
 !/bring_your_own_data/assets/models/m1000_128d_best_validation_step558000/metadata/validation_history.csv
 !/bring_your_own_data/assets/models/m1000_128d_best_validation_step558000/reference/synthetic_check.npz
+
+# Supplementary tables and literature references
+!/Datasets/table_S2.csv
+!/Datasets/table_S2.md
+!/Datasets/table_S2.bib
+!/Datasets/table_S2.pdf
+!/pretraining_comparisons/table_S1.md
+!/pretraining_comparisons/table_S1.csv
+!/probes/pretraining_comparisons/original_probes/code/docs/probe_01_pathway_neighbors.md
+!/probes/pretraining_comparisons/extended_probes/code/docs/probe_04_pan_cancer_energy_gaps.md
+!/probes/pretraining_comparisons/extended_probes/code/docs/probe_04_pan_cancer_native_energy.md

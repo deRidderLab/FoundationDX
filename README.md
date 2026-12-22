@@ -30,9 +30,10 @@ BYOD supports binary and multiclass classification, regression, and survival. Th
 | Progression-free survival across 25 TCGA cancers and survival in external cohorts | [Survival benchmark](survival_complete/PAPER_RELEASE.md) |
 | Mutation prediction across 100 TCGA tasks | [Mutation benchmark](mutation_tasks/README.md) |
 | How representations change during pretraining | [Probe results](probes/README.md) and [pretraining comparisons](pretraining_comparisons/README.md) |
+| Supplementary tables | [Model comparisons](pretraining_comparisons/table_S1.md) and [external cohorts](Datasets/table_S2.md) |
 | Training setup and checkpoint selection | [FoundationDX pretraining](Pretraining/README.md) |
 
-The checkout includes plotting inputs, reference PDFs for the main figures and fourteen supplements, and aggregate benchmark tables. After setting up the environments for the workflows you want to check, run these commands from the repository root. [Reproduction guide](paper_release/REPRODUCTION.md)
+The checkout includes plotting inputs, reference PDFs for the main figures and [seven combined supplementary figures](figure_scripts/supp_combined/README.md), and aggregate benchmark tables. After setting up the environments for the workflows you want to check, run these commands from the repository root. [Reproduction guide](paper_release/REPRODUCTION.md)
 
 ```bash
 python -B figure_scripts/paper.py verify --output paper_outputs/figures

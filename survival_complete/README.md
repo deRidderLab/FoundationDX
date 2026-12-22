@@ -12,6 +12,6 @@ The raw-expression baseline is a fixed elastic-net Cox model (Coxnet). The exter
 | [TCGA concordance by fold](reports/tcga_cindex_by_fold.csv) | Held-out concordance for each cancer, model, and fold |
 | [TCGA fold standardization](reports/tcga_fold_standardization.csv) | Risk-score means and standard deviations by fold |
 
-The TCGA metrics table pools out-of-fold risks and calculates time-dependent AUC at one horizon per cancer. Figure 2c averages AUCs from eligible folds at their fold-specific held-out horizons. [Paper figure guide](../figure_scripts/README.md#recalculate-plotting-inputs)
+The TCGA metrics table pools out-of-fold risks and calculates time-dependent AUC at one horizon per cancer. Supplementary Figure 5A averages AUCs from eligible folds at their fold-specific held-out horizons. [Paper figure guide](../figure_scripts/README.md#recalculate-plotting-inputs)
 
 Run `python -B workflow/benchmark.py verify --current` from this directory in a Python environment with NumPy and pandas to check the public tables. The release guide also covers verifying saved predictions and fitted heads and rerunning a study. [Release guide](PAPER_RELEASE.md) · [SHA-256 receipt](provenance/current_results.json)

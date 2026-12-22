@@ -7,7 +7,7 @@ import csv
 import hashlib
 import json
 import math
-from statistics import mean
+from statistics import NormalDist, mean
 import os
 from pathlib import Path
 import shutil
@@ -21,7 +21,6 @@ SCRIPTS = ROOT / "scripts"
 REFERENCE = ROOT / "figures"
 DATA = ROOT / "plot_data"
 INDEX = ROOT / "index.csv"
-ASSEMBLY_SCRIPT = "scripts/assemble_figures.py"
 TCGA_MODEL_COLUMNS = {
     "m1000_step558000_bilinear": "bilinear_auc",
     "raw_coxnet_fixed": "coxnet_auc",
@@ -29,13 +28,14 @@ TCGA_MODEL_COLUMNS = {
     "m1000_step558000_mean": "mean_pooling_auc",
     "bulkformer_mean_cox": "bulkformer_auc",
 }
-ABLATION_REFERENCES = {
-    "supp14_external_auc": "4b_cohorts",
-    "supp14_external_cindex": "supp10_cohorts",
-    "supp14_lodo_auc": "4e_cohorts",
-    "supp14_lodo_cindex": "supp13_cindex_cohorts",
+PANEL_PAGE_COUNTS = {
+    "supp1": 10,
+    "supp1_new": 10,
+    "supp4": 2,
 }
-COHORT_PAGE_IDS = {"supp13": ("supp13_auc", "supp13_cindex"), "supp14": tuple(ABLATION_REFERENCES)}
+
+
+ASSEMBLY_SCRIPT = "scripts/assemble_figures.py"
 
 
 def records():
@@ -76,7 +76,7 @@ def verify_transfer_comparison(directory):
         if model and fold["cancer"] in cancer_names:
             key = (cancer_names[fold["cancer"]], "1", fold["test_set"])
             if fold["status"] != "ok":
-                raise ValueError(f"2c: missing reference fold for {key}")
+                raise ValueError(f"supp4 TD-AUC: missing reference fold for {key}")
             reference[key] = fold
             expected_auc[model, key] = float(fold["auc"])
     for model, column, panel in (("Coxnet", "coxnet", "4b"), ("BulkRNABERT", "bulkrnabert", "4c"),
@@ -155,8 +155,8 @@ def verify_transfer_concordance(directory):
 
 
 def verify_survival_values(panel, directory):
-    def table(name, source=panel):
-        return read_csv(directory / f"{source}_{name}.csv")
+    def table(name):
+        return read_csv(directory / f"{panel}_{name}.csv")
 
     if panel in ("4a", "supp9"):
         audit, bars, points = table("audit"), table("bars"), table("points")
@@ -178,109 +178,195 @@ def verify_survival_values(panel, directory):
         verify_transfer_comparison(directory)
     elif panel == "supp7":
         verify_transfer_concordance(directory)
-    elif panel == "2c":
-        verify_tcga_comparison(directory)
-    elif panel in ("4b", "4c", "4d", "4e", "supp10", "supp11", "supp12", "supp13"):
-        for source in COHORT_PAGE_IDS.get(panel, (panel,)):
-            cohorts, rows = table("cohorts", source), table("rows", source)
-            if any("comparable_pairs" in row and int(row["comparable_pairs"]) <= 0 for row in cohorts):
-                raise ValueError(f"{source}: C-index requires comparable pairs for every cohort")
-            model_columns = [c for c in rows[0] if c not in ("cancer", "label", "y", "is_mean")]
-            for row in rows:
-                matched = [c for c in cohorts if c["cancer"] == row["cancer"]]
-                if row["is_mean"] == "FALSE":
-                    matched = [c for c in matched if c["label"] == row["label"]]
-                    if len(matched) != 1:
-                        raise ValueError(f"{source}: expected one held-out cohort for {row['label']}")
-                for model in model_columns:
-                    check_average([c[model] for c in matched], row[model], source)
-    elif panel == "supp14":
-        verify_ablation_values(directory)
+    elif panel == "2e":
+        verify_tcga_hr(directory)
+    elif panel == "supp4":
+        for metric in ("auc", "cindex"):
+            verify_tcga_comparison(directory, metric)
+    elif panel in ("4b", "4c", "4d", "supp10", "supp11", "supp12"):
+        cohorts, rows = table("cohorts"), table("rows")
+        if any("comparable_pairs" in row and int(row["comparable_pairs"]) <= 0 for row in cohorts):
+            raise ValueError(f"{panel}: C-index requires comparable pairs for every cohort")
+        model_columns = [c for c in rows[0] if c not in ("cancer", "label", "y", "is_mean")]
+        for row in rows:
+            matched = [c for c in cohorts if c["cancer"] == row["cancer"]]
+            if row["is_mean"] == "FALSE":
+                matched = [c for c in matched if c["label"] == row["label"]]
+                if len(matched) != 1:
+                    raise ValueError(f"{panel}: expected one held-out cohort for {row['label']}")
+            for model in model_columns:
+                check_average([c[model] for c in matched], row[model], panel)
 
 
-def verify_tcga_comparison(directory):
-    axes, = read_csv(directory / "2c_axes.csv")
+def verify_tcga_hr(directory):
+    """Reconcile the five fold-specific median splits with each pooled Cox estimate."""
+    axes, = read_csv(directory / "2e_hr_axes.csv")
+    limits = float(axes["minimum"]), float(axes["maximum"])
+    if limits != (-2, 2) or float(axes["tick_limit"]) != 2 or int(axes["head_epoch"]) != 10:
+        raise ValueError("2e requires a common ±2 HR difference axis and the epoch-10 head")
+    reference = "m1000_step558000_bilinear"
+    # S4's roster includes the seven folds without support for TD-AUC.
+    roster = {(r["cancer"], int(r["fold"])): (int(r["n_patients"]), int(r["n_events"]))
+              for r in read_csv(DATA / "2c_folds.csv") if r["source_model"] == reference}
+    cancers = {c for c, _ in roster}
+    if (len(cancers) != 25 or set(roster) != {(c, f) for c in cancers for f in range(1, 6)}
+            or tuple(map(sum, zip(*roster.values()))) != (9661, 3968)):
+        raise ValueError("2e requires all TCGA PFS patients and events")
+
+    folds = {}
+    for row in read_csv(directory / "2e_hr_folds.csv"):
+        cancer, model, fold = row["cancer"], row["source_model"], int(row["fold"])
+        key = cancer, model, fold
+        if key in folds or (cancer, fold) not in roster or model not in TCGA_MODEL_COLUMNS:
+            raise ValueError(f"2e: unexpected or duplicate fold {key}")
+        n, events = roster[cancer, fold]
+        low, high, tied = (int(row[k]) for k in ("n_low", "n_high", "n_at_median"))
+        le, he = int(row["events_low"]), int(row["events_high"])
+        # All patients at the fold median belong to the low-risk group.
+        side_limit = (n - int(tied > 0)) // 2
+        if ("hr" in row or "status" in row or not math.isfinite(float(row["risk_mean"]))
+                or not 0 < float(row["sample_sd"]) < math.inf or not math.isfinite(float(row["median_risk"]))
+                or (int(row["n_patients"]), int(row["n_events"])) != (n, events)
+                or low + high != n or not 0 <= tied <= low or le + he != events
+                or high > side_limit or low - tied > side_limit
+                or not 0 <= le <= low or not 0 <= he <= high):
+            raise ValueError(f"2e: inconsistent fold median split or counts for {key}")
+        folds[key] = row
+    if len(folds) != 625:
+        raise ValueError("2e requires five held-out folds per cancer and model")
+
+    estimates = read_csv(directory / "2e_hr_estimates.csv")
+    by_key = {(r["cancer"], r["source_model"]): r for r in estimates}
+    if len(estimates) != 125 or set(by_key) != {(c, m) for c in cancers for m in TCGA_MODEL_COLUMNS}:
+        raise ValueError("2e requires one pooled HR per cancer and model")
+    z = NormalDist().inv_cdf(.975)
+    counts = ("n_patients", "n_events", "n_low", "n_high", "n_at_median", "events_low", "events_high")
+    for (cancer, model), row in by_key.items():
+        group = [folds[cancer, model, f] for f in range(1, 6)]
+        if (row["method"] != "fold_median_pooled_cox" or "median_risk" in row
+                or any(sum(int(f[col]) for f in group) != int(row[col]) for col in counts)):
+            raise ValueError(f"2e: inconsistent median method or pooled counts for {cancer}/{model}")
+        if (not 0 < int(row["informative_low"]) <= int(row["events_low"])
+                or not 0 < int(row["informative_high"]) <= int(row["events_high"])):
+            raise ValueError(f"2e: invalid pooled split or risk sets for {cancer}/{model}")
+        hr, se, lower, upper, delta = (float(row[k]) for k in ("hr", "se_log_hr", "lower_95", "upper_95", "hr_difference"))
+        if (not 0 < lower < hr < upper < math.inf or not 0 < se < math.inf
+                or not math.isclose(math.log(hr / lower), z * se, abs_tol=1e-12)
+                or not math.isclose(math.log(upper / hr), z * se, abs_tol=1e-12)):
+            raise ValueError(f"2e: invalid HR or 95% interval for {cancer}/{model}")
+        fdx = float(by_key[cancer, reference]["hr"])
+        if not math.isclose(delta, fdx - hr, rel_tol=0, abs_tol=1e-12) or not limits[0] <= delta <= limits[1]:
+            raise ValueError(f"2e: incorrect or clipped pooled HR difference for {cancer}/{model}")
+
+    pairs = read_csv(directory / "2e_hr_pairs.csv")
+    if len(pairs) != 25 or {r["cancer"] for r in pairs} != cancers:
+        raise ValueError("2e requires paired HRs for all 25 cancers")
+    for row in pairs:
+        cancer = row["cancer"]
+        if row["label"] != cancer or "eligible_folds" in row:
+            raise ValueError(f"2e: unexpected fold eligibility label for {cancer}")
+        for model, column in TCGA_MODEL_COLUMNS.items():
+            score = float(row[column.removesuffix("_auc") + "_hr"])
+            if score != float(by_key[cancer, model]["hr"]):
+                raise ValueError(f"2e: displayed HR differs from the pooled fit for {cancer}/{model}")
+    verify_continuous_scores(directory, reference, tuple(map(sum, zip(*roster.values()))))
+
+
+def verify_continuous_scores(directory, reference, totals):
+    """Reconstruct the paired tests and the Holm correction below the HR panel."""
+    rows = read_csv(directory / "2e_continuous_scores.csv")
+    if [r["comparator"] for r in rows] != [m for m in TCGA_MODEL_COLUMNS if m != reference]:
+        raise ValueError("2e requires four continuous-score comparisons in panel order")
+    probabilities = []
+    for r in rows:
+        if (r["reference"] != reference or r["strata"] != "cancer" or
+                r["score"] != "standardized_by_cancer_fold" or
+                (int(r["patients"]), int(r["events"])) != totals or
+                (int(r["replicates"]), int(r["seed"])) != (10000, 20261221)):
+            raise ValueError("2e requires standardized scores, cancer-only strata and 10,000 paired draws")
+        delta = float(r["delta_loglik"])
+        if (r["fdx_loglik"] != rows[0]["fdx_loglik"] or
+                not math.isclose(delta, float(r["fdx_loglik"]) - float(r["comparator_loglik"]), abs_tol=1e-10)
+                or not float(r["ci95_lo"]) < delta < float(r["ci95_hi"])):
+            raise ValueError("2e: inconsistent continuous-score likelihood comparison")
+        p = (int(r["exceedances"]) + 1) / (int(r["replicates"]) + 1)
+        if not 0 < p <= 1 or not math.isclose(p, float(r["p_boot"]), abs_tol=1e-12):
+            raise ValueError("2e: inconsistent paired bootstrap probability")
+        probabilities.append(p)
+    adjusted = 0.0
+    for rank, i in enumerate(sorted(range(len(rows)), key=probabilities.__getitem__)):
+        adjusted = min(1.0, max(adjusted, (len(rows) - rank) * probabilities[i]))
+        if not math.isclose(adjusted, float(rows[i]["p_holm4"]), abs_tol=1e-12):
+            raise ValueError("2e: incorrect Holm-adjusted P value")
+
+
+def verify_tcga_comparison(directory, metric):
+    panel = f"supp4 {metric}"
+    is_auc = metric == "auc"
+    table_id = "2c" if is_auc else "supp4"
+    columns = {model: col.removesuffix("_auc") + "_" + metric for model, col in TCGA_MODEL_COLUMNS.items()}
+    reference = "m1000_step558000_bilinear"
+    axes, = read_csv(directory / f"{table_id}_axes.csv")
     lower, upper = float(axes["minimum"]), float(axes["maximum"])
     if not lower == -upper < 0 or int(axes["head_epoch"]) != 10:
-        raise ValueError("2c requires a symmetric delta axis and the epoch-10 head")
+        raise ValueError(f"{panel} requires a symmetric delta axis and the epoch-10 head")
 
-    pairs = read_csv(directory / "2c_pairs.csv")
+    pairs = read_csv(directory / f"{table_id}_pairs.csv")
     cancers = {row["cancer"] for row in pairs}
     if len(cancers) != 25 or len(pairs) != 25:
-        raise ValueError("2c requires one displayed row for each of 25 cancers")
+        raise ValueError(f"{panel} requires one displayed row for each of 25 cancers")
+    if not is_auc:
+        companion = sorted(read_csv(directory / "2c_pairs.csv"), key=lambda row: (-float(row["bilinear_auc"]), row["cancer"]))
+        if [row["cancer"] for row in pairs] != [row["cancer"] for row in companion]:
+            raise ValueError(f"{panel} must use the cancer order from the TD-AUC page")
     by_fold = {}
-    for row in read_csv(directory / "2c_folds.csv"):
+    for row in read_csv(directory / f"{table_id}_folds.csv"):
         cancer, fold, model = row["cancer"], int(row["fold"]), row["source_model"]
         group = by_fold.setdefault((cancer, fold), {})
         if (cancer not in cancers or fold not in range(1, 6) or model not in TCGA_MODEL_COLUMNS or model in group
                 or row["test_set"] != f"Fold {fold}" or row["setting"] != "1" or row["correction"] != "none"
                 or row["endpoint"] != "PFS" or row["time_unit"] != "days"):
-            raise ValueError(f"2c: invalid or duplicate evaluation for {cancer}, fold {fold}, {model}")
+            raise ValueError(f"{panel}: invalid or duplicate evaluation for {cancer}, fold {fold}, {model}")
         group[model] = row
     if len(by_fold) != 125:
-        raise ValueError("2c requires five outer test folds for each cancer")
+        raise ValueError(f"{panel} requires five outer test folds for each cancer")
 
-    metadata = ("n_patients", "n_events", "status", "horizon", "cases", "controls")
+    metadata = ("n_patients", "n_events", "status")
+    metadata += ("horizon", "cases", "controls") if is_auc else ("comparable_pairs",)
     for key, group in by_fold.items():
         support = {tuple(row[k] for k in metadata) for row in group.values()}
         if set(group) != TCGA_MODEL_COLUMNS.keys() or len(support) != 1:
-            raise ValueError(f"2c: mismatched model coverage, outcomes, or horizons for {key}")
-        (n, events, status, horizon, cases, controls), = support
+            raise ValueError(f"{panel}: mismatched model coverage or test-set metadata for {key}")
+        (n, events, status, *details), = support
         if not 0 <= int(events) <= int(n) or int(n) < 1:
-            raise ValueError(f"2c: inconsistent event count for {key}")
+            raise ValueError(f"{panel}: inconsistent event count for {key}")
+        if not is_auc:
+            for fold in group.values():
+                check_concordance(fold, panel)
+            continue
         if status == "ok":
+            horizon, cases, controls = details
             if (not math.isfinite(float(horizon)) or min(int(cases), int(controls)) < 5
                     or any(not 0 <= float(row["auc"]) <= 1 for row in group.values())):
-                raise ValueError(f"2c: unsupported horizon or TD-AUC for {key}")
+                raise ValueError(f"{panel}: unsupported horizon or TD-AUC for {key}")
         elif status != "insufficient_support" or any(row["auc"] != "NA" for row in group.values()):
-            raise ValueError(f"2c: unexpected ineligible fold values for {key}")
+            raise ValueError(f"{panel}: unexpected ineligible fold values for {key}")
 
+    if sum(g[reference]["status"] == "ok" for g in by_fold.values()) != (118 if is_auc else 125):
+        raise ValueError(f"{panel}: unexpected number of eligible test folds")
     for row in pairs:
         cancer = row["cancer"]
         groups = [by_fold[cancer, fold] for fold in range(1, 6)]
-        reference = "m1000_step558000_bilinear"
         eligible = [g for g in groups if g[reference]["status"] == "ok"]
         expected_label = cancer if len(eligible) == 5 else f"{cancer} ({len(eligible)}/5)"
         if int(row["eligible_folds"]) != len(eligible) or row["label"] != expected_label:
-            raise ValueError(f"2c: incorrect fold coverage for {cancer}")
+            raise ValueError(f"{panel}: incorrect fold coverage for {cancer}")
         if cancer == "SKCM" and [sum(int(g[reference][k]) for g in groups) for k in ("n_patients", "n_events")] != [454, 322]:
-            raise ValueError("2c requires the expanded SKCM cohort")
-        for model, column in TCGA_MODEL_COLUMNS.items():
-            check_average([g[model]["auc"] for g in eligible], row[column], f"2c/{cancer}/{model}")
-            if not lower <= float(row["bilinear_auc"]) - float(row[column]) <= upper:
-                raise ValueError(f"2c: delta for {cancer}/{model} exceeds the common axis")
-
-
-def verify_ablation_values(directory):
-    models = ("m1000", "mean_pooling", "max_pooling", "epoch0", "random_projection")
-    for source, reference in ABLATION_REFERENCES.items():
-        cohorts = read_csv(directory / f"{source}.csv")
-        previous = read_csv(DATA / f"{reference}.csv")
-        keys = [(row["cancer"], row["cohort"]) for row in cohorts]
-        if len(set(keys)) != len(keys) or keys != [(row["cancer"], row["cohort"]) for row in previous]:
-            raise ValueError(f"{source}: cohort roster differs from {reference}")
-        is_auc = source.endswith("_auc")
-        metadata = ("label", "endpoint", "time_unit", "n_patients", "n_events")
-        metadata += ("training_dataset",) if "_external_" in source else ("heldout_group", "n_training")
-        metadata += ("horizon", "cases", "controls", "target_controls", "control_fraction") if is_auc else (
-            "comparable_pairs",)
-        for row, expected in zip(cohorts, previous, strict=True):
-            context = f"{source}/{row['cohort']}"
-            if any(row[field] != expected[field] for field in metadata):
-                raise ValueError(f"{context}: cohort metadata differs from {reference}")
-            if is_auc and min(int(row["cases"]), int(row["controls"])) < 10:
-                raise ValueError(f"{context}: TD-AUC requires at least ten cases and ten controls")
-            if not is_auc and int(row["comparable_pairs"]) <= 0:
-                raise ValueError(f"{context}: C-index requires comparable pairs")
-            scores = {model: float(row[model]) for model in models}
-            if any(not 0 <= score <= 1 for score in scores.values()):
-                raise ValueError(f"{context}: invalid survival score")
-            if not math.isclose(scores["m1000"], float(expected["m1000"]), rel_tol=0, abs_tol=1e-12):
-                raise ValueError(f"{context}: pretrained bilinear score differs from {reference}")
-            for model in models[1:]:
-                if not math.isclose(scores["m1000"] - scores[model], float(row[f"delta_{model}"]),
-                                    rel_tol=0, abs_tol=1e-12):
-                    raise ValueError(f"{context}: paired difference disagrees with scores for {model}")
+            raise ValueError(f"{panel} requires the expanded SKCM cohort")
+        for model, column in columns.items():
+            check_average([g[model][metric] for g in eligible], row[column], f"{panel}/{cancer}/{model}")
+            if not lower <= float(row[columns[reference]]) - float(row[column]) <= upper:
+                raise ValueError(f"{panel}: delta for {cancer}/{model} exceeds the common axis")
 
 
 def verify_inputs(panels, directory=DATA):
@@ -330,10 +416,11 @@ def run_panel(record, action, output, work, rscript):
         cmd = [rscript, "--vanilla", str(script)]
     else:
         cmd = [sys.executable, "-B", str(script)]
-        if panel not in ("1c", "2b"):
+        if panel not in ("2a", "2d"):
             cmd += ["--output", str(output / f"{panel}.pdf" if action == "redraw" else work / f"{panel}.pdf")]
-    env = dict(os.environ, M1000_FIGURE_MODE=action, M1000_FIGURE_DATA=str(output if action == "prepare" else DATA),
-               M1000_FIGURE_OUTPUT=str(output),
+    env = dict(os.environ, M1000_FIGURE_PYTHON=sys.executable, M1000_FIGURE_MODE=action,
+               M1000_FIGURE_DATA=str(output if action == "prepare" else DATA),
+               M1000_FIGURE_OUTPUT=str(output), M1000_TCGA100_FIGURE_OUTPUT=str(output),
                PYTHONDONTWRITEBYTECODE="1", MPLBACKEND="Agg", MPLCONFIGDIR=str(work / "mpl"),
                XDG_CACHE_HOME=str(work / "cache"), TMPDIR=str(work),
                OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1", NUMEXPR_NUM_THREADS="1")
@@ -380,7 +467,7 @@ def compare_pdf(reference, redraw, work, gs, expected_pages=1):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("list", "redraw", "verify", "prepare", "verify-inputs"))
-    parser.add_argument("panels", nargs="*", help="Panel or assembled figure IDs (default: all applicable items)")
+    parser.add_argument("panels", nargs="*", help="Panel IDs, default all available panels")
     parser.add_argument("--output", type=Path, help="Destination for generated PDFs or freshly prepared inputs")
     parser.add_argument("--rscript", default=os.environ.get("RSCRIPT", "Rscript"))
     parser.add_argument("--gs", default=os.environ.get("GS", "gs"))
@@ -428,7 +515,7 @@ def main():
                         raise ValueError(f"{panel}: supplied artwork copy differs from its source")
                     results[panel] = {"status": "supplied_artwork", "sha256": copied}
                     continue
-                expected_pages = len(COHORT_PAGE_IDS.get(panel, (panel,)))
+                expected_pages = PANEL_PAGE_COUNTS.get(panel, 1)
                 metrics = compare_pdf(reference, output / f"{panel}.pdf", work, args.gs, expected_pages)
                 results[panel] = metrics
                 print(json.dumps(metrics), flush=True)

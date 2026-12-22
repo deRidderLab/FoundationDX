@@ -2,9 +2,12 @@
   "access": {
     "full_model_training": "not rerun",
     "open_panel_sources": [
-      "1a",
-      "2a",
-      "4f"
+      "4f",
+      "Figure3_v2",
+      "Figure3_v3 (1)",
+      "figure2C_new",
+      "figure5_v2",
+      "figure5_v3"
     ],
     "participant_data": "authorized mirror",
     "public_upload": "pending lab approval"
@@ -39,80 +42,140 @@
     "tensors_compared_to_training_state": 126
   },
   "paper_figures": {
-    "indexed_pdfs": 33,
+    "combined_supplements": {
+      "Supplementary Figure 1 - encoder architecture.pdf": {
+        "point_sizes": [
+          9.0,
+          10.0,
+          12.0
+        ],
+        "sha256": "3dab8218c6f734f84ea8f8f205167e5bf2042567e4d4793f222b2c99a71a98bb"
+      },
+      "Supplementary Figure 2 - pretraining choices and objectives.pdf": {
+        "point_sizes": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "sha256": "1f624629f04c62c552bec2c91ad9de8b97185a22c6d3d2e7abca933d25c1c55c"
+      },
+      "Supplementary Figure 3 - what pretraining adds.pdf": {
+        "point_sizes": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "sha256": "cdf40ab3eebf4d1ab0c8b5182c1fbe047f51e732355111eeda553697e41f9352"
+      },
+      "Supplementary Figure 4 - mutation benchmark.pdf": {
+        "point_sizes": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "sha256": "116d0906c5da26799807b5b04efb2cbffa614143b132a9cc33e143c7b03def1e"
+      },
+      "Supplementary Figure 5 - TCGA progression-free survival.pdf": {
+        "point_sizes": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "sha256": "c536c948224f8ea03e29b8580a0d21627d16e3e8055eb55db10b21338f2c428e"
+      },
+      "Supplementary Figure 6 - cross-domain survival C-index.pdf": {
+        "point_sizes": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "sha256": "30ad1b6c99aafca0e865c24f6c49e9c53fa839dcb6a28dded6b3795033c2f2c5"
+      },
+      "Supplementary Figure 7 - external cohort C-index.pdf": {
+        "point_sizes": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "sha256": "2e3e1786f98dbd39695b8d9f30c049290263b632a8b99c2a441e7a12f8d1831f"
+      }
+    },
+    "indexed_pdfs": 39,
     "panels": {
       "1a": {
-        "sha256": "69f45ecf037cfbdc09fdccbd521a3153b324e2ce95928f218e13057df76b54c8",
-        "status": "supplied_artwork"
-      },
-      "1b": {
-        "fraction_luminance_difference_over_20": 0.0,
-        "mean_absolute_rgb": 0.0,
-        "text_spans": 431
-      },
-      "1c": {
-        "fraction_luminance_difference_over_20": 0.0,
-        "mean_absolute_rgb": 0.0,
-        "text_spans": 34
-      },
-      "1d": {
-        "fraction_luminance_difference_over_20": 0.0,
-        "mean_absolute_rgb": 0.0,
-        "text_spans": 314
-      },
-      "1e": {
-        "fraction_luminance_difference_over_20": 0.0,
-        "mean_absolute_rgb": 0.0,
-        "text_spans": 36
-      },
-      "1f": {
-        "fraction_luminance_difference_over_20": 0.0,
-        "mean_absolute_rgb": 0.0,
-        "text_spans": 24
-      },
-      "1g": {
-        "fraction_luminance_difference_over_20": 0.0,
-        "mean_absolute_rgb": 0.0,
-        "text_spans": 38
-      },
-      "2a": {
-        "sha256": "b6cf9860afe0834b6e0414ef8be054468d21aa8a33b8fe207c996c0965c9a910",
-        "status": "supplied_artwork"
-      },
-      "2b": {
         "fraction_luminance_difference_over_20": 0.0,
         "mean_absolute_rgb": 0.0,
         "text_spans": 29
       },
+      "1b": {
+        "fraction_luminance_difference_over_20": 0.0,
+        "mean_absolute_rgb": 0.0,
+        "text_spans": 89
+      },
+      "1c": {
+        "fraction_luminance_difference_over_20": 0.0,
+        "mean_absolute_rgb": 0.0,
+        "text_spans": 16
+      },
+      "1d": {
+        "fraction_luminance_difference_over_20": 0.0,
+        "mean_absolute_rgb": 0.0,
+        "text_spans": 16
+      },
+      "1e": {
+        "fraction_luminance_difference_over_20": 0.0,
+        "mean_absolute_rgb": 0.0,
+        "text_spans": 19
+      },
+      "1f": {
+        "fraction_luminance_difference_over_20": 0.0,
+        "mean_absolute_rgb": 0.0,
+        "text_spans": 28
+      },
+      "2a": {
+        "fraction_luminance_difference_over_20": 0.0,
+        "mean_absolute_rgb": 0.0,
+        "text_spans": 25
+      },
+      "2b": {
+        "fraction_luminance_difference_over_20": 0.0,
+        "mean_absolute_rgb": 0.0,
+        "text_spans": 54
+      },
       "2c": {
         "fraction_luminance_difference_over_20": 0.0,
         "mean_absolute_rgb": 0.0,
-        "text_spans": 478
+        "text_spans": 37
+      },
+      "2d": {
+        "fraction_luminance_difference_over_20": 0.0,
+        "mean_absolute_rgb": 0.0,
+        "text_spans": 22
+      },
+      "2e": {
+        "fraction_luminance_difference_over_20": 0.0,
+        "mean_absolute_rgb": 0.0,
+        "text_spans": 135
       },
       "4a": {
         "fraction_luminance_difference_over_20": 0.0,
         "mean_absolute_rgb": 0.0,
-        "text_spans": 282
+        "text_spans": 50
       },
       "4b": {
         "fraction_luminance_difference_over_20": 0.0,
         "mean_absolute_rgb": 0.0,
-        "text_spans": 470
+        "text_spans": 67
       },
       "4c": {
         "fraction_luminance_difference_over_20": 0.0,
         "mean_absolute_rgb": 0.0,
-        "text_spans": 478
+        "text_spans": 67
       },
       "4d": {
         "fraction_luminance_difference_over_20": 0.0,
         "mean_absolute_rgb": 0.0,
-        "text_spans": 478
-      },
-      "4e": {
-        "fraction_luminance_difference_over_20": 0.0,
-        "mean_absolute_rgb": 0.0,
-        "text_spans": 373
+        "text_spans": 69
       },
       "4f": {
         "sha256": "3a4ab11943dd61ffaf8a96ad1e0f763475cee15d7a6f841861cd372d4c8db665",
@@ -121,47 +184,57 @@
       "Figure1": {
         "fraction_luminance_difference_over_20": 0.0,
         "mean_absolute_rgb": 0.0,
-        "text_spans": 228
+        "text_spans": 164
       },
       "Figure2": {
         "fraction_luminance_difference_over_20": 0.0,
         "mean_absolute_rgb": 0.0,
-        "text_spans": 487
+        "text_spans": 221
+      },
+      "Figure3_v2": {
+        "sha256": "b493404195d5159bf2e8db09f88529e94a45445111b5b80f94cf15f9c9f68dfd",
+        "status": "supplied_artwork"
+      },
+      "Figure3_v3 (1)": {
+        "sha256": "719bf1c8a64d431c7d010d74f0eb216ad060f5c1767a0c36c47c5c2ae8f9b8ac",
+        "status": "supplied_artwork"
       },
       "Figure4": {
         "fraction_luminance_difference_over_20": 0.0,
         "mean_absolute_rgb": 0.0,
-        "text_spans": 131
+        "text_spans": 94
+      },
+      "figure2C_new": {
+        "sha256": "9863af5815114516abeb8d5e40488977d1699e9553275b5fcdf737fe872db209",
+        "status": "supplied_artwork"
+      },
+      "figure5_v2": {
+        "sha256": "b8532bc8acafdfe5f96c288f3987c47ab022abadcc83393cef5036606724d733",
+        "status": "supplied_artwork"
+      },
+      "figure5_v3": {
+        "sha256": "7efbf4b3a5c3a549def4804fadfc18d731954eb944e31cc19c8b4e07edbafb25",
+        "status": "supplied_artwork"
       },
       "supp1": {
         "fraction_luminance_difference_over_20": 0.0,
         "mean_absolute_rgb": 0.0,
-        "text_spans": 105
+        "text_spans": 882
       },
       "supp10": {
         "fraction_luminance_difference_over_20": 0.0,
         "mean_absolute_rgb": 0.0,
-        "text_spans": 459
+        "text_spans": 498
       },
       "supp11": {
         "fraction_luminance_difference_over_20": 0.0,
         "mean_absolute_rgb": 0.0,
-        "text_spans": 470
+        "text_spans": 509
       },
       "supp12": {
         "fraction_luminance_difference_over_20": 0.0,
         "mean_absolute_rgb": 0.0,
-        "text_spans": 473
-      },
-      "supp13": {
-        "fraction_luminance_difference_over_20": 0.0,
-        "mean_absolute_rgb": 0.0,
-        "text_spans": 793
-      },
-      "supp14": {
-        "fraction_luminance_difference_over_20": 0.0,
-        "mean_absolute_rgb": 0.0,
-        "text_spans": 2742
+        "text_spans": 512
       },
       "supp15": {
         "fraction_luminance_difference_over_20": 0.0,
@@ -172,6 +245,21 @@
         "fraction_luminance_difference_over_20": 0.0,
         "mean_absolute_rgb": 0.0,
         "text_spans": 340
+      },
+      "supp1_compact": {
+        "fraction_luminance_difference_over_20": 0.0,
+        "mean_absolute_rgb": 0.0,
+        "text_spans": 141
+      },
+      "supp1_compact_new": {
+        "fraction_luminance_difference_over_20": 0.0,
+        "mean_absolute_rgb": 0.0,
+        "text_spans": 137
+      },
+      "supp1_new": {
+        "fraction_luminance_difference_over_20": 0.0,
+        "mean_absolute_rgb": 0.0,
+        "text_spans": 1075
       },
       "supp2": {
         "fraction_luminance_difference_over_20": 0.0,
@@ -184,9 +272,9 @@
         "text_spans": 30
       },
       "supp4": {
-        "fraction_luminance_difference_over_20": 0.00956181620898326,
-        "mean_absolute_rgb": 1.0170271379168865,
-        "text_spans": 21
+        "fraction_luminance_difference_over_20": 0.0,
+        "mean_absolute_rgb": 0.0,
+        "text_spans": 651
       },
       "supp5": {
         "fraction_luminance_difference_over_20": 0.0,
@@ -196,24 +284,17 @@
       "supp7": {
         "fraction_luminance_difference_over_20": 0.0,
         "mean_absolute_rgb": 0.0,
-        "text_spans": 435
+        "text_spans": 425
       },
       "supp9": {
         "fraction_luminance_difference_over_20": 0.0,
         "mean_absolute_rgb": 0.0,
-        "text_spans": 280
+        "text_spans": 273
       }
     },
-    "plot_input_bytes": 1948670,
-    "public_input_manifest_sha256": "02707331587e4e6abf19df05c72845ff30d5bdd24a83e38e8220147e088b516a",
-    "public_plot_inputs": 55,
-    "tcga_2c": {
-      "cancers": 25,
-      "comparators": 4,
-      "evaluated_folds_per_model": 118,
-      "input_tables_rebuilt_byte_identical": 2,
-      "scheduled_folds_per_model": 125
-    }
+    "plot_input_bytes": 4109746,
+    "public_input_manifest_sha256": "aa70e8f029250c872421fc2725d92440bf9c5c510875c741ce923cd595d0e37d",
+    "public_plot_inputs": 57
   },
   "pretraining_comparisons_replay": {
     "arm": "M1000",
@@ -225,13 +306,13 @@
     "verified_with_shared_pretraining_arrays": 45
   },
   "probe_figures": {
-    "axis_measurements": 810,
+    "axis_measurements": 630,
     "axis_pages": 9,
-    "axis_pdf_byte_identical": true,
-    "trajectory_pdf_byte_identical": true,
-    "trajectory_png_byte_identical": true,
+    "supp1_pages": 10,
+    "supp1_pdf_byte_identical": true,
+    "trajectory_measurements": 588,
     "trajectory_positions": 84,
-    "trajectory_rgb_mean_difference": 0.0
+    "trajectory_rgb_mean_difference": 1.9487579423036114
   },
   "public_mutation": {
     "cancers": 16,

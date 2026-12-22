@@ -21,7 +21,7 @@ This checks the frozen task panel and published checksums, then recomputes 1,100
 
 Git contains aggregate results. The participant identifiers, binary labels, and fold assignments described in the original methods are in the authorized benchmark inputs and prediction export. [Verify individual predictions](#verify-individual-predictions)
 
-The paper includes [Figure 1c](../figure_scripts/figures/1c.pdf), [Figure 1d](../figure_scripts/figures/1d.pdf), [Figure 2b](../figure_scripts/figures/2b.pdf), and [Supplementary Figures 15](../figure_scripts/figures/supp15.pdf) and [16](../figure_scripts/figures/supp16.pdf). Collecting a completed run generates additional plots and bin values in `mutation_tasks/outputs/plots/`.
+The mutation benchmark appears in [Figure 2A](../figure_scripts/figures/2a.pdf), [2B](../figure_scripts/figures/2b.pdf), [2D](../figure_scripts/figures/2d.pdf) and [Supplementary Figure 4](../figure_scripts/supp_combined/Supplementary%20Figure%204%20-%20mutation%20benchmark.pdf). Collecting a completed run generates additional plots and bin values in `mutation_tasks/outputs/plots/`.
 
 ### Verify individual predictions
 

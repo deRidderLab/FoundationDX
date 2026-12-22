@@ -20,9 +20,9 @@ python -m pip install -r paper_release/requirements-figures.txt
 python -B paper_release/probe_figures.py redraw --output paper_outputs/probes
 ```
 
-The [trajectory](../probes/m1000_trajectory/figures/three_probes_probe2_between_0_to_576000.pdf) includes 84 checkpoint positions and marks the selected epoch-775 model. The [nine-page pretraining comparison](../probes/pretraining_comparisons/three_probe_comparisons/pretraining_comparisons_three_probes.pdf) overlays models within each comparison, using [810 aggregate measurements](../probes/pretraining_comparisons/three_probe_comparisons/plotted_values.csv).
+The [trajectory](../probes/m1000_trajectory/figures/two_probes_0_to_576000.pdf) includes 84 checkpoint positions and marks the selected epoch-775 model. The [nine-page pretraining comparison](../probes/pretraining_comparisons/two_probe_comparisons/pretraining_comparisons_two_probes.pdf#page=2) overlays models within each comparison, using [630 aggregate measurements](../probes/pretraining_comparisons/two_probe_comparisons/plotted_values.csv).
 
-To verify those measurements against the archived source aggregates, restore the small bundle and run `prepare`. This checks the published CSV and regenerates its layout metadata in the checkout.
+To verify those measurements against the archived source aggregates, restore the small bundle and run `prepare`. This checks the trajectory, the comparison CSV and its layout against the published plotting inputs.
 
 ```bash
 python -B paper_release/study_assets.py restore /path/to/probe-aggregate-sources.zip

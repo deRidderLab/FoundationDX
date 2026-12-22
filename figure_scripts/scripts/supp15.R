@@ -52,12 +52,12 @@ main <- function() {
   figure_root <- dirname(script_dir)
   source(file.path(script_dir, "plot_tables.R"), local = TRUE)
   if (figure_mode == "prepare") {
-    # Both panels publish the same file, including the other methods displayed in Figure 1d.
-    figure_1d <- new.env(parent = environment())
-    sys.source(file.path(script_dir, "1d.R"), envir = figure_1d)
-    rows <- figure_1d$load_benchmark_scores(figure_root)$rows[c("task_id", "method", "mean_auprc")]
+    # Both panels publish the same file, including the other methods displayed in Figure 2B.
+    boxplot_panel <- new.env(parent = environment())
+    sys.source(file.path(script_dir, "2b.R"), envir = boxplot_panel)
+    rows <- boxplot_panel$load_benchmark_scores(figure_root)$rows[c("task_id", "method", "mean_auprc")]
   } else {
-    rows <- read_table("1d", "scores")
+    rows <- read_table("1g", "scores")
   }
   pairs <- pair_scores(rows)
   pearson <- cor(pairs$mean_auprc_lr, pairs$mean_auprc_rf, method = "pearson")
@@ -66,7 +66,7 @@ main <- function() {
   statistics <- sprintf("Pearson r = %.3f\nSpearman ρ = %.3f\nn = %d tasks", pearson, spearman, nrow(pairs))
   cat(statistics, "\n")
   if (figure_mode == "prepare") {
-    save_table("1d", "scores", rows)
+    save_table("1g", "scores", rows)
     return(invisible(NULL))
   }
   if (identical(args, "--check")) return(invisible(NULL))

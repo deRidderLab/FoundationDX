@@ -1,0 +1,531 @@
+{
+  "axes": [
+    {
+      "arms": [
+        "B",
+        "J",
+        "R"
+      ],
+      "axis": "loss",
+      "pairs": [
+        [
+          "B",
+          "R"
+        ],
+        [
+          "B",
+          "J"
+        ]
+      ],
+      "title": "Pretraining objective"
+    },
+    {
+      "arms": [
+        "B",
+        "S250"
+      ],
+      "axis": "view_size",
+      "pairs": [
+        [
+          "B",
+          "S250"
+        ]
+      ],
+      "title": "Context and target size"
+    },
+    {
+      "arms": [
+        "B",
+        "S70D",
+        "M1000"
+      ],
+      "axis": "view_geometry",
+      "pairs": [
+        [
+          "B",
+          "S70D"
+        ]
+      ],
+      "title": "View geometry and target count"
+    },
+    {
+      "arms": [
+        "S70D",
+        "S70O"
+      ],
+      "axis": "overlap",
+      "pairs": [
+        [
+          "S70D",
+          "S70O"
+        ]
+      ],
+      "title": "Context\u2013target overlap"
+    },
+    {
+      "arms": [
+        "B",
+        "M1000",
+        "S250",
+        "M250",
+        "S70O",
+        "M70",
+        "P70",
+        "P70-8",
+        "D70",
+        "D70-8"
+      ],
+      "axis": "target_count",
+      "pairs": [
+        [
+          "B",
+          "M1000"
+        ],
+        [
+          "S250",
+          "M250"
+        ],
+        [
+          "S70O",
+          "M70"
+        ],
+        [
+          "P70",
+          "P70-8"
+        ],
+        [
+          "D70",
+          "D70-8"
+        ]
+      ],
+      "title": "Number of target views"
+    },
+    {
+      "arms": [
+        "P70",
+        "D70",
+        "P70-8",
+        "D70-8"
+      ],
+      "axis": "encoder_count",
+      "pairs": [
+        [
+          "P70",
+          "D70"
+        ],
+        [
+          "P70-8",
+          "D70-8"
+        ]
+      ],
+      "title": "Encoder architecture"
+    },
+    {
+      "arms": [
+        "S70O",
+        "P70",
+        "M70",
+        "P70-8"
+      ],
+      "axis": "alignment_recipe",
+      "pairs": [
+        [
+          "S70O",
+          "P70"
+        ],
+        [
+          "M70",
+          "P70-8"
+        ]
+      ],
+      "title": "JEPA alignment"
+    },
+    {
+      "arms": [
+        "B",
+        "Q1"
+      ],
+      "axis": "decoder",
+      "pairs": [
+        [
+          "B",
+          "Q1"
+        ]
+      ],
+      "title": "Reconstruction decoder"
+    },
+    {
+      "axis": "embedding_width",
+      "pairs": [
+        [
+          "M1000",
+          "M1000_128d"
+        ]
+      ],
+      "title": "Gene embedding dimension"
+    }
+  ],
+  "models": {
+    "B": {
+      "alignment": "centroid",
+      "alignment_active": "True",
+      "arm": "B",
+      "available_steps": "0;1800;3600;7200;18000;36000",
+      "completed_steps": "0;1800;3600;7200;18000;36000",
+      "context_genes": "1000",
+      "decoder": "mlp",
+      "decoder_guidance": "False",
+      "embedding_dim": 64,
+      "encoders": "shared",
+      "free_slots": "1",
+      "guidance": "none",
+      "guided_slots": "0",
+      "loss": "combined",
+      "missing_steps": "",
+      "overlap": "False",
+      "pma_slots": "1",
+      "reconstruction_active": "True",
+      "seed": "0",
+      "sigreg_active": "True",
+      "target_genes": "1000",
+      "target_views": "1"
+    },
+    "D70": {
+      "alignment": "predictor",
+      "alignment_active": "True",
+      "arm": "D70",
+      "available_steps": "0;1800;3600;7200;18000;36000",
+      "completed_steps": "0;1800;3600;7200;18000;36000",
+      "context_genes": "13443",
+      "decoder": "mlp",
+      "decoder_guidance": "False",
+      "embedding_dim": 64,
+      "encoders": "dual",
+      "free_slots": "1",
+      "guidance": "none",
+      "guided_slots": "0",
+      "loss": "combined",
+      "missing_steps": "",
+      "overlap": "True",
+      "pma_slots": "1",
+      "reconstruction_active": "True",
+      "seed": "0",
+      "sigreg_active": "True",
+      "target_genes": "5762",
+      "target_views": "1"
+    },
+    "D70-8": {
+      "alignment": "predictor",
+      "alignment_active": "True",
+      "arm": "D70-8",
+      "available_steps": "0;1800;3600;7200;18000;36000",
+      "completed_steps": "0;1800;3600;7200;18000;36000",
+      "context_genes": "13443",
+      "decoder": "mlp",
+      "decoder_guidance": "False",
+      "embedding_dim": 64,
+      "encoders": "dual",
+      "free_slots": "1",
+      "guidance": "none",
+      "guided_slots": "0",
+      "loss": "combined",
+      "missing_steps": "",
+      "overlap": "True",
+      "pma_slots": "1",
+      "reconstruction_active": "True",
+      "seed": "0",
+      "sigreg_active": "True",
+      "target_genes": "5762",
+      "target_views": "8"
+    },
+    "J": {
+      "alignment": "centroid",
+      "alignment_active": "True",
+      "arm": "J",
+      "available_steps": "0;1800;3600;7200;18000;36000",
+      "completed_steps": "0;1800;3600;7200;18000;36000",
+      "context_genes": "1000",
+      "decoder": "mlp",
+      "decoder_guidance": "False",
+      "embedding_dim": 64,
+      "encoders": "shared",
+      "free_slots": "1",
+      "guidance": "none",
+      "guided_slots": "0",
+      "loss": "jepa",
+      "missing_steps": "",
+      "overlap": "False",
+      "pma_slots": "1",
+      "reconstruction_active": "False",
+      "seed": "0",
+      "sigreg_active": "True",
+      "target_genes": "1000",
+      "target_views": "1"
+    },
+    "M1000": {
+      "alignment": "centroid",
+      "alignment_active": "True",
+      "arm": "M1000",
+      "available_steps": "0;1800;3600;7200;18000;36000",
+      "completed_steps": "0;1800;3600;7200;18000;36000",
+      "context_genes": "1000",
+      "decoder": "mlp",
+      "decoder_guidance": "False",
+      "embedding_dim": 64,
+      "encoders": "shared",
+      "free_slots": "1",
+      "guidance": "none",
+      "guided_slots": "0",
+      "loss": "combined",
+      "missing_steps": "",
+      "overlap": "False",
+      "pma_slots": "1",
+      "reconstruction_active": "True",
+      "seed": "0",
+      "sigreg_active": "True",
+      "target_genes": "1000",
+      "target_views": "8"
+    },
+    "M1000_128d": {
+      "alignment": "centroid",
+      "alignment_active": "True",
+      "arm": "M1000_128d",
+      "available_steps": "0;1800;3600;7200;18000;36000",
+      "completed_steps": "0;1800;3600;7200;18000;36000",
+      "context_genes": "1000",
+      "decoder": "mlp",
+      "decoder_guidance": "False",
+      "embedding_dim": 128,
+      "encoders": "shared",
+      "free_slots": "1",
+      "guidance": "none",
+      "guided_slots": "0",
+      "loss": "combined",
+      "missing_steps": "",
+      "overlap": "False",
+      "pma_slots": "1",
+      "reconstruction_active": "True",
+      "seed": "0",
+      "sigreg_active": "True",
+      "target_genes": "1000",
+      "target_views": "8"
+    },
+    "M250": {
+      "alignment": "centroid",
+      "alignment_active": "True",
+      "arm": "M250",
+      "available_steps": "0;1800;3600;7200;18000;36000",
+      "completed_steps": "0;1800;3600;7200;18000;36000",
+      "context_genes": "250",
+      "decoder": "mlp",
+      "decoder_guidance": "False",
+      "embedding_dim": 64,
+      "encoders": "shared",
+      "free_slots": "1",
+      "guidance": "none",
+      "guided_slots": "0",
+      "loss": "combined",
+      "missing_steps": "",
+      "overlap": "False",
+      "pma_slots": "1",
+      "reconstruction_active": "True",
+      "seed": "0",
+      "sigreg_active": "True",
+      "target_genes": "250",
+      "target_views": "8"
+    },
+    "M70": {
+      "alignment": "centroid",
+      "alignment_active": "True",
+      "arm": "M70",
+      "available_steps": "0;1800;3600;7200;18000;36000",
+      "completed_steps": "0;1800;3600;7200;18000;36000",
+      "context_genes": "13443",
+      "decoder": "mlp",
+      "decoder_guidance": "False",
+      "embedding_dim": 64,
+      "encoders": "shared",
+      "free_slots": "1",
+      "guidance": "none",
+      "guided_slots": "0",
+      "loss": "combined",
+      "missing_steps": "",
+      "overlap": "True",
+      "pma_slots": "1",
+      "reconstruction_active": "True",
+      "seed": "0",
+      "sigreg_active": "True",
+      "target_genes": "5762",
+      "target_views": "8"
+    },
+    "P70": {
+      "alignment": "predictor",
+      "alignment_active": "True",
+      "arm": "P70",
+      "available_steps": "0;1800;3600;7200;18000;36000",
+      "completed_steps": "0;1800;3600;7200;18000;36000",
+      "context_genes": "13443",
+      "decoder": "mlp",
+      "decoder_guidance": "False",
+      "embedding_dim": 64,
+      "encoders": "shared",
+      "free_slots": "1",
+      "guidance": "none",
+      "guided_slots": "0",
+      "loss": "combined",
+      "missing_steps": "",
+      "overlap": "True",
+      "pma_slots": "1",
+      "reconstruction_active": "True",
+      "seed": "0",
+      "sigreg_active": "True",
+      "target_genes": "5762",
+      "target_views": "1"
+    },
+    "P70-8": {
+      "alignment": "predictor",
+      "alignment_active": "True",
+      "arm": "P70-8",
+      "available_steps": "0;1800;3600;7200;18000;36000",
+      "completed_steps": "0;1800;3600;7200;18000;36000",
+      "context_genes": "13443",
+      "decoder": "mlp",
+      "decoder_guidance": "False",
+      "embedding_dim": 64,
+      "encoders": "shared",
+      "free_slots": "1",
+      "guidance": "none",
+      "guided_slots": "0",
+      "loss": "combined",
+      "missing_steps": "",
+      "overlap": "True",
+      "pma_slots": "1",
+      "reconstruction_active": "True",
+      "seed": "0",
+      "sigreg_active": "True",
+      "target_genes": "5762",
+      "target_views": "8"
+    },
+    "Q1": {
+      "alignment": "centroid",
+      "alignment_active": "True",
+      "arm": "Q1",
+      "available_steps": "0;1800;3600;7200;18000;36000",
+      "completed_steps": "0;1800;3600;7200;18000;36000",
+      "context_genes": "1000",
+      "decoder": "query",
+      "decoder_guidance": "False",
+      "embedding_dim": 64,
+      "encoders": "shared",
+      "free_slots": "1",
+      "guidance": "none",
+      "guided_slots": "0",
+      "loss": "combined",
+      "missing_steps": "",
+      "overlap": "False",
+      "pma_slots": "1",
+      "reconstruction_active": "True",
+      "seed": "0",
+      "sigreg_active": "True",
+      "target_genes": "1000",
+      "target_views": "1"
+    },
+    "R": {
+      "alignment": "centroid",
+      "alignment_active": "False",
+      "arm": "R",
+      "available_steps": "0;1800;3600;7200;18000;36000",
+      "completed_steps": "0;1800;3600;7200;18000;36000",
+      "context_genes": "1000",
+      "decoder": "mlp",
+      "decoder_guidance": "False",
+      "embedding_dim": 64,
+      "encoders": "shared",
+      "free_slots": "1",
+      "guidance": "none",
+      "guided_slots": "0",
+      "loss": "expression",
+      "missing_steps": "",
+      "overlap": "False",
+      "pma_slots": "1",
+      "reconstruction_active": "True",
+      "seed": "0",
+      "sigreg_active": "False",
+      "target_genes": "1000",
+      "target_views": "1"
+    },
+    "S250": {
+      "alignment": "centroid",
+      "alignment_active": "True",
+      "arm": "S250",
+      "available_steps": "0;1800;3600;7200;18000;36000",
+      "completed_steps": "0;1800;3600;7200;18000;36000",
+      "context_genes": "250",
+      "decoder": "mlp",
+      "decoder_guidance": "False",
+      "embedding_dim": 64,
+      "encoders": "shared",
+      "free_slots": "1",
+      "guidance": "none",
+      "guided_slots": "0",
+      "loss": "combined",
+      "missing_steps": "",
+      "overlap": "False",
+      "pma_slots": "1",
+      "reconstruction_active": "True",
+      "seed": "0",
+      "sigreg_active": "True",
+      "target_genes": "250",
+      "target_views": "1"
+    },
+    "S70D": {
+      "alignment": "centroid",
+      "alignment_active": "True",
+      "arm": "S70D",
+      "available_steps": "0;1800;3600;7200;18000;36000",
+      "completed_steps": "0;1800;3600;7200;18000;36000",
+      "context_genes": "13443",
+      "decoder": "mlp",
+      "decoder_guidance": "False",
+      "embedding_dim": 64,
+      "encoders": "shared",
+      "free_slots": "1",
+      "guidance": "none",
+      "guided_slots": "0",
+      "loss": "combined",
+      "missing_steps": "",
+      "overlap": "False",
+      "pma_slots": "1",
+      "reconstruction_active": "True",
+      "seed": "0",
+      "sigreg_active": "True",
+      "target_genes": "5762",
+      "target_views": "1"
+    },
+    "S70O": {
+      "alignment": "centroid",
+      "alignment_active": "True",
+      "arm": "S70O",
+      "available_steps": "0;1800;3600;7200;18000;36000",
+      "completed_steps": "0;1800;3600;7200;18000;36000",
+      "context_genes": "13443",
+      "decoder": "mlp",
+      "decoder_guidance": "False",
+      "embedding_dim": 64,
+      "encoders": "shared",
+      "free_slots": "1",
+      "guidance": "none",
+      "guided_slots": "0",
+      "loss": "combined",
+      "missing_steps": "",
+      "overlap": "True",
+      "pma_slots": "1",
+      "reconstruction_active": "True",
+      "seed": "0",
+      "sigreg_active": "True",
+      "target_genes": "5762",
+      "target_views": "1"
+    }
+  },
+  "table_sha256": "2e9f3e59e24d1c7d739a6ab3bd561cb3ee35be57effa756af45404b7ccd48774"
+}

@@ -103,16 +103,16 @@ main <- function() {
   source(file.path(script_dir, "plot_tables.R"), local = TRUE)
   if (figure_mode == "prepare") {
     owner <- new.env(parent = environment())
-    sys.source(file.path(script_dir, "1d.R"), envir = owner)
+    sys.source(file.path(script_dir, "2b.R"), envir = owner)
     rows <- owner$load_benchmark_scores(figure_root)$rows[c("task_id", "method", "mean_auprc")]
   } else {
-    rows <- read_table("1d", "scores")
+    rows <- read_table("1g", "scores")
   }
   scores <- pooling_scores(rows)
   correlations <- cor(scores, method = "pearson")
   print(round(correlations, 6))
   if (figure_mode == "prepare") {
-    save_table("1d", "scores", rows)
+    save_table("1g", "scores", rows)
     return(invisible(NULL))
   }
   if (identical(args, "--check")) return(invisible(NULL))

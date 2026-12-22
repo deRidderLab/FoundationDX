@@ -1,0 +1,340 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="101.5mm" height="69mm" viewBox="0 0 287.716535 195.590551">
+  <title>Bilinear prediction and gene contributions</title>
+  <desc>Adapted from figure2C_new.pdf. Coordinates and type are in points at the final print size.</desc>
+  <g id="bilinear-head">
+    <g transform="translate(37.5 39.5) scale(0.218) translate(-196 -196)">
+      <rect x="86.2" y="48.2" width="33.3" height="33.3" rx="7" ry="7" fill="#e39255" />
+      <rect x="123.7" y="48.3" width="33.3" height="33.3" rx="7" ry="7" fill="#467cba" />
+      <rect x="160.8" y="48.5" width="33.6" height="33.3" rx="7" ry="7" fill="#e8c1a1" />
+      <rect x="198.3" y="48.5" width="33.6" height="33.3" rx="7" ry="7" fill="#9eb5ce" />
+      <rect x="235.8" y="48.4" width="33.6" height="33.3" rx="7" ry="7" fill="#a6bbd0" />
+      <rect x="272.9" y="48.5" width="33.9" height="33.3" rx="7" ry="7" fill="#bcc9d5" />
+      <rect x="85.9" y="85.5" width="33.6" height="33.3" rx="7" ry="7" fill="#5988be" />
+      <rect x="123.3" y="85.6" width="33.6" height="33.3" rx="7" ry="7" fill="#bac8d5" />
+      <rect x="160.8" y="85.9" width="33.3" height="32.9" rx="7" ry="7" fill="#8ca9ca" />
+      <rect x="198.2" y="85.8" width="33.6" height="33.3" rx="7" ry="7" fill="#e07a2f" />
+      <rect x="235.9" y="85.9" width="33.3" height="33.3" rx="7" ry="7" fill="#e9cbb2" />
+      <rect x="273" y="85.9" width="33.6" height="33.3" rx="7" ry="7" fill="#aec0d2" />
+      <rect x="85.9" y="123" width="33.3" height="33.6" rx="7" ry="7" fill="#b5c4d3" />
+      <rect x="123.3" y="123" width="33.6" height="33.6" rx="7" ry="7" fill="#97b1cd" />
+      <rect x="160.8" y="123" width="33.3" height="33.6" rx="7" ry="7" fill="#81a3c8" />
+      <rect x="198.1" y="123" width="33.6" height="33.6" rx="7" ry="7" fill="#abbed1" />
+      <rect x="235.9" y="123.3" width="33.3" height="33.3" rx="7" ry="7" fill="#e7be9d" />
+      <rect x="273" y="123.3" width="33.6" height="33.6" rx="7" ry="7" fill="#b9c7d4" />
+      <rect x="86" y="160.7" width="33.3" height="33.3" rx="7" ry="7" fill="#e6ad81" />
+      <rect x="123.3" y="160.7" width="33.6" height="33.3" rx="7" ry="7" fill="#becad5" />
+      <rect x="160.8" y="160.7" width="33.3" height="33.3" rx="7" ry="7" fill="#ebdfd1" />
+      <rect x="198.2" y="160.7" width="33.6" height="33.3" rx="7" ry="7" fill="#e49d67" />
+      <rect x="235.7" y="160.8" width="33.6" height="33.3" rx="7" ry="7" fill="#e7bb98" />
+      <rect x="273" y="160.8" width="33.6" height="33.3" rx="7" ry="7" fill="#a2b8cf" />
+      <rect x="85.9" y="197.9" width="33.3" height="33.6" rx="7" ry="7" fill="#c0cbd6" />
+      <rect x="123.2" y="198.1" width="33.6" height="33.3" rx="7" ry="7" fill="#e7bc99" />
+      <rect x="160.4" y="198.2" width="33.6" height="33.6" rx="7" ry="7" fill="#e39459" />
+      <rect x="198.2" y="198.1" width="33.3" height="33.6" rx="7" ry="7" fill="#b6c5d4" />
+      <rect x="235.6" y="198.2" width="33.6" height="33.6" rx="7" ry="7" fill="#b9c7d4" />
+      <rect x="273" y="198.2" width="33.6" height="33.6" rx="7" ry="7" fill="#e5ac7f" />
+      <rect x="85.9" y="235.6" width="33.3" height="33.3" rx="7" ry="7" fill="#8aa8ca" />
+      <rect x="123.3" y="235.6" width="33.3" height="33.3" rx="7" ry="7" fill="#b4c4d3" />
+      <rect x="160.4" y="235.7" width="33.6" height="33.3" rx="7" ry="7" fill="#e6af85" />
+      <rect x="198.2" y="235.8" width="33.3" height="33.3" rx="7" ry="7" fill="#e7ba96" />
+      <rect x="235.5" y="235.9" width="33.6" height="33.3" rx="7" ry="7" fill="#ead6c3" />
+      <rect x="273" y="235.9" width="33.6" height="33.3" rx="7" ry="7" fill="#e7b791" />
+      <rect x="85.9" y="273" width="33.3" height="33.6" rx="7" ry="7" fill="#3e77b8" />
+      <rect x="123.3" y="273" width="33.3" height="33.6" rx="7" ry="7" fill="#e5ab7e" />
+      <rect x="160.4" y="273" width="33.6" height="33.6" rx="7" ry="7" fill="#86a6c9" />
+      <rect x="198.2" y="273" width="33.3" height="33.6" rx="7" ry="7" fill="#6691c2" />
+      <rect x="235.6" y="273.3" width="33.6" height="33.3" rx="7" ry="7" fill="#e9c8ad" />
+      <rect x="272.8" y="273.3" width="33.9" height="33.6" rx="7" ry="7" fill="#e6b58f" />
+      <rect x="85.9" y="310.7" width="33.3" height="33.3" rx="7" ry="7" fill="#a7bbd0" />
+      <rect x="123.1" y="310.8" width="33.6" height="33.3" rx="7" ry="7" fill="#80a2c8" />
+      <rect x="160.4" y="310.7" width="33.6" height="33.3" rx="7" ry="7" fill="#ebded0" />
+      <rect x="197.8" y="310.7" width="33.6" height="33.3" rx="7" ry="7" fill="#d4d9db" />
+      <rect x="235.6" y="310.7" width="33.3" height="33.3" rx="7" ry="7" fill="#e4a06d" />
+      <rect x="272.6" y="310.8" width="33.6" height="33.3" rx="7" ry="7" fill="#e6b48c" />
+    </g>
+    <g transform="translate(81 39.5) scale(0.222) translate(-393 -194)">
+      <rect x="363.4" y="103.5" width="27.7" height="27.4" rx="7" ry="7" fill="#3974b7" />
+      <rect x="394.6" y="103.6" width="27.7" height="27.4" rx="7" ry="7" fill="#a3b8cf" />
+      <rect x="363.4" y="134.1" width="27.7" height="27.7" rx="7" ry="7" fill="#8aa8ca" />
+      <rect x="394.6" y="134.1" width="27.7" height="27.7" rx="7" ry="7" fill="#e6b38a" />
+      <rect x="363.4" y="165.2" width="27.7" height="27.4" rx="7" ry="7" fill="#2f6db5" />
+      <rect x="394.6" y="165.2" width="27.7" height="27.4" rx="7" ry="7" fill="#e39961" />
+      <rect x="363.4" y="196.1" width="27.7" height="27.4" rx="7" ry="7" fill="#e49d67" />
+      <rect x="394.6" y="196.1" width="27.7" height="27.4" rx="7" ry="7" fill="#5d8bbf" />
+      <rect x="363.4" y="226.9" width="27.7" height="27.4" rx="7" ry="7" fill="#7097c4" />
+      <rect x="394.5" y="226.9" width="27.7" height="27.4" rx="7" ry="7" fill="#7c9fc7" />
+      <rect x="363.4" y="257.8" width="27.7" height="27.4" rx="7" ry="7" fill="#ead9c8" />
+      <rect x="394.5" y="257.8" width="27.7" height="27.4" rx="7" ry="7" fill="#e6ae82" />
+    </g>
+    <g transform="translate(110.5 39.5) scale(0.216) translate(-532 -209)">
+      <rect x="503.3" y="87.3" width="27" height="27.4" rx="7" ry="7" fill="#769bc5" />
+      <rect x="533.8" y="87.3" width="27.4" height="27.4" rx="7" ry="7" fill="#bdc9d5" />
+      <rect x="503.1" y="118.2" width="27.4" height="27" rx="7" ry="7" fill="#e07a2f" />
+      <rect x="533.8" y="118.1" width="27.4" height="27.4" rx="7" ry="7" fill="#618dc0" />
+      <rect x="503" y="148.6" width="27.4" height="27.7" rx="7" ry="7" fill="#e6b086" />
+      <rect x="533.8" y="148.8" width="27" height="27.7" rx="7" ry="7" fill="#a0b7cf" />
+      <rect x="503" y="179.5" width="27.4" height="27.7" rx="7" ry="7" fill="#b6c5d4" />
+      <rect x="533.8" y="179.5" width="27" height="27.7" rx="7" ry="7" fill="#7fa1c7" />
+      <rect x="503" y="210.6" width="27.4" height="27.4" rx="7" ry="7" fill="#6c95c3" />
+      <rect x="533.9" y="210.6" width="27" height="27.4" rx="7" ry="7" fill="#e4a270" />
+      <rect x="503" y="241.5" width="27.4" height="27.4" rx="7" ry="7" fill="#e9ceb6" />
+      <rect x="533.5" y="241.3" width="27.4" height="27.7" rx="7" ry="7" fill="#e9c8ad" />
+      <rect x="503" y="272" width="27" height="27.7" rx="7" ry="7" fill="#e3965c" />
+      <rect x="533.4" y="272" width="27.4" height="27.7" rx="7" ry="7" fill="#e6ad80" />
+      <rect x="503" y="303.1" width="27" height="27.4" rx="7" ry="7" fill="#ebddce" />
+      <rect x="533.5" y="303.1" width="27.4" height="27.4" rx="7" ry="7" fill="#b0c1d2" />
+      <rect x="499.704" y="84.668" width="64.08" height="32.091" rx="10.596" ry="10.596" fill="none" stroke="#ba2025" stroke-width="3" />
+    </g>
+    <g transform="translate(151.5 39.5) scale(0.216) translate(-694 -209)">
+      <rect x="665.1" y="87.3" width="27" height="27.4" rx="7" ry="7" fill="#e2e1de" />
+      <rect x="695.6" y="87.3" width="27" height="27.4" rx="7" ry="7" fill="#e18541" />
+      <rect x="664.8" y="118.1" width="27.4" height="27.4" rx="7" ry="7" fill="#e39a62" />
+      <rect x="695.6" y="118.1" width="27" height="27.4" rx="7" ry="7" fill="#e7be9d" />
+      <rect x="664.8" y="149" width="27.4" height="27.4" rx="7" ry="7" fill="#95afcc" />
+      <rect x="695.4" y="149" width="27.4" height="27.4" rx="7" ry="7" fill="#e7b792" />
+      <rect x="664.7" y="179.7" width="27.4" height="27.7" rx="7" ry="7" fill="#d4d8db" />
+      <rect x="695.3" y="179.8" width="27.4" height="27.7" rx="7" ry="7" fill="#e9ceb7" />
+      <rect x="664.8" y="210.6" width="27" height="27.4" rx="7" ry="7" fill="#628ec1" />
+      <rect x="695.2" y="210.6" width="27.4" height="27.7" rx="7" ry="7" fill="#e8c7ab" />
+      <rect x="664.8" y="241.2" width="27" height="27.7" rx="7" ry="7" fill="#b9c7d4" />
+      <rect x="695.2" y="241.5" width="27.4" height="27.4" rx="7" ry="7" fill="#e5a675" />
+      <rect x="664.8" y="272.3" width="27" height="27.4" rx="7" ry="7" fill="#ead8c5" />
+      <rect x="695.2" y="272.3" width="27.4" height="27.4" rx="7" ry="7" fill="#e6b087" />
+      <rect x="664.5" y="303.1" width="27.4" height="27.4" rx="7" ry="7" fill="#e07a2f" />
+      <rect x="695.1" y="303.1" width="27.4" height="27.4" rx="7" ry="7" fill="#e07a2f" />
+      <rect x="661.808" y="84.954" width="64.08" height="32.091" rx="10.596" ry="10.596" fill="none" stroke="#ba2025" stroke-width="3" />
+    </g>
+    <g transform="translate(191.5 39.5) scale(0.222) translate(-887.4 -194)">
+      <rect x="858.4" y="180.8" width="27.4" height="26.7" rx="7" ry="7" fill="#e07a2f" />
+      <rect x="889" y="180.8" width="27.4" height="26.7" rx="7" ry="7" fill="#98b1cd" />
+    </g>
+    <g transform="translate(131 39.5) scale(0.222) translate(-612 -212)">
+      <circle cx="612" cy="212" r="17" fill="none" stroke="#44546a" stroke-width="3" />
+      <circle cx="612" cy="212" r="3.5" fill="#44546a" />
+    </g>
+    <text x="7.8" y="39.5" fill="#231f20" font-family="Helvetica" font-size="7" font-weight="400" text-anchor="middle" transform="rotate(-90 7.8 39.5)">gene token matrix</text>
+    <text x="37.5" y="80" fill="#231f20" font-family="Helvetica" font-size="7" font-weight="400" text-anchor="middle">genes × 128</text>
+    <text x="67.9" y="41.9" fill="#44546a" font-family="Helvetica" font-size="9.4" font-weight="400" text-anchor="middle">×</text>
+    <text x="81" y="13.5" fill="#44546a" font-family="Helvetica" font-size="8.5" font-weight="700" text-anchor="middle">V</text>
+    <text x="81" y="69.4" fill="#231f20" font-family="Helvetica" font-size="7" font-weight="400" text-anchor="middle">128 × R</text>
+    <text x="95.5" y="41.9" fill="#44546a" font-family="Helvetica" font-size="9.4" font-weight="400" text-anchor="middle">=</text>
+    <text x="110.5" y="9.4" fill="#44546a" font-family="Helvetica" font-size="8.5" font-weight="700" text-anchor="middle">P</text>
+    <text x="110.5" y="75.2" fill="#231f20" font-family="Helvetica" font-size="7" font-weight="400" text-anchor="middle">R ranks</text>
+    <text x="110.5" y="83.4" fill="#231f20" font-family="Helvetica" font-size="7" font-weight="400" text-anchor="middle">per gene</text>
+    <text x="151.5" y="9.4" fill="#44546a" font-family="Helvetica" font-size="8.5" font-weight="700" text-anchor="middle">U</text>
+    <text x="151.5" y="75.2" fill="#44546a" font-family="Helvetica" font-size="7" font-weight="400" text-anchor="middle">per-gene <tspan font-family="DejaVu Sans">β</tspan></text>
+    <text x="171.5" y="34.5" fill="#b5541a" font-family="DejaVu Sans" font-size="8.5" font-weight="400" text-anchor="middle">Σ</text>
+    <line x1="162.5" y1="39.5" x2="177.9" y2="39.5" stroke="#44546a" stroke-width="0.6" />
+    <g transform="translate(180.5 39.5) scale(0.29) translate(-797 -200)">
+      <path d="M785,194L797,200L785,206Z" fill="#44546a" />
+    </g>
+    <text x="191.5" y="31.5" fill="#44546a" font-family="DejaVu Sans" font-size="8.5" font-weight="400" text-anchor="middle">φ</text>
+    <text x="191.5" y="53" fill="#231f20" font-family="Helvetica" font-size="7" font-weight="400" text-anchor="middle">one score</text>
+    <text x="191.5" y="61.2" fill="#231f20" font-family="Helvetica" font-size="7" font-weight="400" text-anchor="middle">per rank</text>
+    <line x1="202.5" y1="39.5" x2="214.9" y2="39.5" stroke="#44546a" stroke-width="0.6" />
+    <g transform="translate(217.5 39.5) scale(0.29) translate(-967 -192)">
+      <path d="M955,186L967,192L955,198Z" fill="#44546a" />
+    </g>
+    <text x="248.5" y="23.5" fill="#b5541a" font-family="Helvetica" font-size="8.5" font-weight="400" text-anchor="middle">b + w·<tspan font-family="DejaVu Sans">φ</tspan></text>
+    <g transform="translate(248.5 39.5) scale(0.243) translate(-1106 -206)">
+      <rect x="997" y="163" width="218" height="86" rx="22" ry="22" fill="#fbf9f4" stroke="#e08a3c" stroke-width="2.5" />
+    </g>
+    <text x="248.5" y="42" fill="#231f20" font-family="Helvetica" font-size="7" font-weight="700" text-anchor="middle">Risk score</text>
+  </g>
+  <g id="token-contribution">
+    <line x1="131" y1="78.5" x2="131" y2="86.7" stroke="#44546a" stroke-width="0.6" />
+    <g transform="translate(131 89.3) scale(0.29) translate(-623 -427)">
+      <path d="M629,415L623,427L617,415Z" fill="#44546a" />
+    </g>
+    <g transform="translate(113 96.4) scale(0.212) translate(-622 -457.5)">
+      <rect x="470.5" y="440.7" width="33.6" height="33.6" rx="7" ry="7" fill="#e2bb98" />
+      <rect x="547.7" y="440.7" width="33.6" height="33.6" rx="7" ry="7" fill="#e2c9b1" />
+      <rect x="663.4" y="440.7" width="33.6" height="33.6" rx="7" ry="7" fill="#bac7d8" />
+      <rect x="701.9" y="440.7" width="33.6" height="33.6" rx="7" ry="7" fill="#e1b287" />
+      <rect x="509.2" y="441" width="33.3" height="33.3" rx="7" ry="7" fill="#d3d8df" />
+      <rect x="586.2" y="440.9" width="33.6" height="33.3" rx="7" ry="7" fill="#e3e2e0" />
+      <rect x="624.9" y="441" width="33.3" height="33.3" rx="7" ry="7" fill="#d3d8df" />
+      <rect x="740.6" y="441" width="33.3" height="33.3" rx="7" ry="7" fill="#cbd2dc" />
+      <rect x="467.905" y="438.555" width="38.713" height="38.713" rx="10.596" ry="10.596" fill="none" stroke="#ba2025" stroke-width="3" />
+    </g>
+    <text x="71.75" y="99.1" fill="#44546a" font-family="Helvetica" font-size="8.5" font-weight="400" text-anchor="middle">C</text>
+    <text x="76.45" y="101" fill="#44546a" font-family="Helvetica" font-size="6.3" font-weight="400" text-anchor="middle">g</text>
+    <text x="113" y="110.5" fill="#231f20" font-family="Helvetica" font-size="7" font-weight="400" text-anchor="middle">risk share per token</text>
+  </g>
+  <g id="expression-and-context">
+    <g transform="translate(25 121) scale(0.308) translate(-498 -556)">
+      <line x1="498" y1="741" x2="750" y2="741" fill="none" stroke="#44546a" stroke-width="2" />
+      <line x1="498" y1="556" x2="498" y2="741" fill="none" stroke="#44546a" stroke-width="2" />
+      <circle cx="563.8" cy="665.6" r="3.6" stroke="#fff" stroke-width=".7" fill="#e1b185" />
+      <circle cx="545.3" cy="681.4" r="3.6" stroke="#fff" stroke-width=".7" fill="#e2bd9c" />
+      <circle cx="525.2" cy="738.9" r="3.6" stroke="#fff" stroke-width=".7" fill="#3f72b5" />
+      <circle cx="692.5" cy="599.4" r="3.6" stroke="#fff" stroke-width=".7" fill="#e0914a" />
+      <circle cx="684.5" cy="622.1" r="3.6" stroke="#fff" stroke-width=".7" fill="#e3d6ca" />
+      <circle cx="573.1" cy="653.5" r="3.6" stroke="#fff" stroke-width=".7" fill="#e09653" />
+      <circle cx="549.4" cy="679.3" r="3.6" stroke="#fff" stroke-width=".7" fill="#e2c1a3" />
+      <circle cx="721.5" cy="589.6" r="3.6" stroke="#fff" stroke-width=".7" fill="#e2c8b1" />
+      <circle cx="699" cy="605.8" r="3.6" stroke="#fff" stroke-width=".7" fill="#e2bc9a" />
+      <circle cx="554.1" cy="712.2" r="3.6" stroke="#fff" stroke-width=".7" fill="#3f72b5" />
+      <circle cx="580.6" cy="688" r="3.6" stroke="#fff" stroke-width=".7" fill="#6089be" />
+      <circle cx="704.9" cy="630.4" r="3.6" stroke="#fff" stroke-width=".7" fill="#5d86bd" />
+      <circle cx="710.7" cy="587.6" r="3.6" stroke="#fff" stroke-width=".7" fill="#e09a59" />
+      <circle cx="663.1" cy="625.4" r="3.6" stroke="#fff" stroke-width=".7" fill="#e2b790" />
+      <circle cx="625.4" cy="643.6" r="3.6" stroke="#fff" stroke-width=".7" fill="#e2c4a9" />
+      <circle cx="530.4" cy="687.5" r="3.6" stroke="#fff" stroke-width=".7" fill="#e1a36b" />
+      <circle cx="723.1" cy="581.4" r="3.6" stroke="#fff" stroke-width=".7" fill="#e1af81" />
+      <circle cx="578.5" cy="685.9" r="3.6" stroke="#fff" stroke-width=".7" fill="#7698c4" />
+      <circle cx="717.2" cy="631" r="3.6" stroke="#fff" stroke-width=".7" fill="#3f72b5" />
+      <circle cx="703.4" cy="627.4" r="3.6" fill="#7a9bc5" stroke="#fff" stroke-width=".7" />
+      <circle cx="625.9" cy="670.4" r="3.6" stroke="#fff" stroke-width=".7" fill="#5d86bd" />
+      <circle cx="608.3" cy="646.6" r="3.6" stroke="#fff" stroke-width=".7" fill="#e2b791" />
+      <circle cx="546.8" cy="700.2" r="3.6" stroke="#fff" stroke-width=".7" fill="#9bb2cf" />
+      <circle cx="519.9" cy="686.7" r="3.6" stroke="#fff" stroke-width=".7" fill="#e08a3c" />
+      <circle cx="520.6" cy="723.3" r="3.6" stroke="#fff" stroke-width=".7" fill="#a1b6d1" />
+      <circle cx="631.9" cy="658.8" r="3.6" stroke="#fff" stroke-width=".7" fill="#a0b5d0" />
+      <circle cx="617.4" cy="685.4" r="3.6" stroke="#fff" stroke-width=".7" fill="#3f72b5" />
+      <circle cx="554.6" cy="637.8" r="3.6" stroke="#fff" stroke-width=".7" fill="#e08a3c" />
+      <circle cx="604.1" cy="652.7" r="3.6" stroke="#fff" stroke-width=".7" fill="#e2c9b2" />
+      <circle cx="573" cy="651.4" r="3.6" stroke="#fff" stroke-width=".7" fill="#e08e43" />
+      <circle cx="591.1" cy="665" r="3.6" stroke="#fff" stroke-width=".7" fill="#e2e2e3" />
+      <circle cx="637.3" cy="661.7" r="3.6" stroke="#fff" stroke-width=".7" fill="#7d9dc6" />
+      <circle cx="716.2" cy="597" r="3.6" stroke="#fff" stroke-width=".7" fill="#e3d1c2" />
+      <circle cx="562.2" cy="676.1" r="3.6" stroke="#fff" stroke-width=".7" fill="#e3d6ca" />
+      <circle cx="684.5" cy="634.6" r="3.6" stroke="#fff" stroke-width=".7" fill="#a4b7d1" />
+      <circle cx="585.5" cy="675.2" r="3.6" stroke="#fff" stroke-width=".7" fill="#abbcd3" />
+      <circle cx="550.5" cy="692" r="3.6" stroke="#fff" stroke-width=".7" fill="#c2cdda" />
+      <circle cx="669" cy="632.9" r="3.6" stroke="#fff" stroke-width=".7" fill="#e3dfdb" />
+      <circle cx="714.3" cy="578" r="3.6" stroke="#fff" stroke-width=".7" fill="#e08a3c" />
+      <circle cx="728.8" cy="596.3" r="3.6" stroke="#fff" stroke-width=".7" fill="#aebfd4" />
+      <circle cx="514.1" cy="731.5" r="3.6" transform="translate(-240.8 252.42) rotate(-22.5)" stroke="#fff" stroke-width=".7" fill="#9ab1cf" />
+      <circle cx="686.8" cy="583.2" r="3.6" stroke="#fff" stroke-width=".7" fill="#e08a3c" />
+      <circle cx="603.6" cy="638.4" r="3.6" stroke="#fff" stroke-width=".7" fill="#e09149" />
+      <circle cx="696.5" cy="625.7" r="3.6" stroke="#fff" stroke-width=".7" fill="#abbdd3" />
+      <circle cx="576.9" cy="665" r="3.6" stroke="#fff" stroke-width=".7" fill="#e2cbb5" />
+      <circle cx="541.1" cy="678.1" r="3.6" stroke="#fff" stroke-width=".7" fill="#e1a36c" />
+      <circle cx="597" cy="648.1" r="3.6" stroke="#fff" stroke-width=".7" fill="#e1ac7c" />
+      <circle cx="512.1" cy="727.1" r="3.6" transform="translate(-239.27 251.32) rotate(-22.5)" stroke="#fff" stroke-width=".7" fill="#cbd2dc" />
+      <circle cx="520.2" cy="700.6" r="3.6" stroke="#fff" stroke-width=".7" fill="#e1ae7f" />
+      <circle cx="592.7" cy="639.1" r="3.6" stroke="#fff" stroke-width=".7" fill="#e08a3c" />
+      <circle cx="576.2" cy="634" r="3.6" stroke="#fff" stroke-width=".7" fill="#e08a3c" />
+      <circle cx="606.7" cy="632.1" r="3.6" stroke="#fff" stroke-width=".7" fill="#e08a3c" />
+      <circle cx="557.4" cy="677.5" r="3.6" stroke="#fff" stroke-width=".7" fill="#e3d0be" />
+      <circle cx="548.5" cy="686.9" r="3.6" stroke="#fff" stroke-width=".7" fill="#e3dcd5" />
+      <circle cx="664.3" cy="633.6" r="3.6" stroke="#fff" stroke-width=".7" fill="#e3d9cf" />
+      <circle cx="621.9" cy="649.2" r="3.6" stroke="#fff" stroke-width=".7" fill="#e3d5c8" />
+      <circle cx="566.8" cy="668.5" r="3.6" stroke="#fff" stroke-width=".7" fill="#e2c3a7" />
+      <circle cx="630.7" cy="649.9" r="3.6" stroke="#fff" stroke-width=".7" fill="#e3e3e3" />
+      <circle cx="686.4" cy="665.1" r="3.6" stroke="#fff" stroke-width=".7" fill="#3f72b5" />
+      <circle cx="618.9" cy="628" r="3.6" stroke="#fff" stroke-width=".7" fill="#e08a3c" />
+      <path d="M510,726.2l4.6-5.5,4.5-5.1,4.6-4.9,4.5-4.6,4.6-4.3,4.6-4.1,4.5-3.8,4.6-3.6,4.5-3.3,4.6-3.2,4.6-3,4.5-2.8,4.6-2.6,4.5-2.5,4.6-2.3,4.6-2.2,4.5-2.1,4.6-2,4.5-1.9,4.6-1.8,4.6-1.8,4.5-1.7,4.6-1.6,4.5-1.7,4.6-1.6,4.6-1.6,4.5-1.7,4.6-1.6,4.5-1.7,4.6-1.8,4.6-1.8,4.5-1.9,4.6-2,4.5-2.1,4.6-2.2,4.6-2.3,4.5-2.5,4.6-2.6,4.5-2.8,4.6-3,4.6-3.2,4.5-3.3,4.6-3.6,4.5-3.8,4.6-4.1,4.6-4.3,4.5-4.6,4.6-4.9,4.5-5.1,4.6-5.5" fill="none" stroke-linecap="round" stroke="#44546a" stroke-width="3.5" />
+      <line x1="692.4" y1="620.6" x2="692.4" y2="598.9" fill="none" stroke-width="3.5" stroke="#e08a3c" />
+      <circle cx="692.4" cy="593.9" r="6" stroke="#44546a" fill="#e08e44" stroke-width="1.8" />
+      <line x1="692.4" y1="708" x2="660.5" y2="643.1" fill="none" stroke="#44546a" stroke-width="1.1" />
+    </g>
+    <text x="63.8" y="189.5" fill="#231f20" font-family="Helvetica" font-size="7" font-weight="400" text-anchor="middle">expression of gene g</text>
+    <text x="19.7" y="149.5" fill="#231f20" font-family="Helvetica" font-size="7" font-weight="400" text-anchor="middle" transform="rotate(-90 19.7 149.5)">gene token g</text>
+    <text x="68" y="134.25" fill="#b5541a" font-family="Helvetica" font-size="6.3" font-weight="400" text-anchor="middle">context</text>
+    <text x="80.7" y="174.8" fill="#44546a" font-family="Helvetica" font-size="6.3" font-weight="400" text-anchor="middle">own (cubic fit)</text>
+    <line x1="107" y1="149.5" x2="145.9" y2="149.5" stroke="#44546a" stroke-width="0.6" />
+    <g transform="translate(148.5 149.5) scale(0.29) translate(-833 -648)">
+      <path d="M821,642L833,648L821,654Z" fill="#44546a" />
+    </g>
+    <text x="127.75" y="145.5" fill="#44546a" font-family="Helvetica" font-size="7" font-weight="400" text-anchor="middle">expression</text>
+    <text x="127.75" y="158.1" fill="#44546a" font-family="Helvetica" font-size="7" font-weight="400" text-anchor="middle">vs context</text>
+  </g>
+  <g id="low-and-high-risk">
+    <text x="248.5" y="70.5" fill="#44546a" font-family="Helvetica" font-size="7" font-weight="400" text-anchor="middle">token contribution in</text>
+    <text x="248.5" y="79" fill="#44546a" font-family="Helvetica" font-size="7" font-weight="400" text-anchor="middle">low- vs high-risk patients</text>
+    <line x1="248.5" y1="83.5" x2="248.5" y2="94.7" stroke="#e08a3c" stroke-width="0.6" />
+    <g transform="translate(248.5 97.3) scale(0.29) translate(-1106 -425)">
+      <path d="M1112,413L1106,425L1100,413Z" fill="#e08a3c" />
+    </g>
+    <rect x="152" y="100.5" width="134" height="87.5" rx="6" ry="6" fill="#fbf9f4" stroke="#e08a3c" stroke-width="0.675" />
+    <g transform="translate(183.5 110.5) scale(0.32) translate(-986 -464)">
+      <circle cx="986" cy="464" r="4.6" stroke="#44546a" fill="#fbf9f4" stroke-width="2.1" />
+    </g>
+    <g transform="translate(224.3 110.5) scale(0.32) translate(-1086 -464)">
+      <circle cx="1086" cy="464" r="5.4" fill="#44546a" />
+    </g>
+    <text x="201.2" y="112.85" fill="#44546a" font-family="Helvetica" font-size="7" font-weight="400" text-anchor="middle">low-risk</text>
+    <text x="243.4" y="112.85" fill="#44546a" font-family="Helvetica" font-size="7" font-weight="400" text-anchor="middle">high-risk</text>
+    <text x="168.4" y="145.075" fill="#b5541a" font-family="Helvetica" font-size="7" font-weight="700" text-anchor="middle">gene A</text>
+    <text x="168.4" y="174.235" fill="#44546a" font-family="Helvetica" font-size="7" font-weight="700" text-anchor="middle">gene B</text>
+    <rect x="240.5" y="117" width="43" height="10" rx="5.0" fill="#f6dfd2" />
+    <text x="262" y="124.2" fill="#b5541a" font-family="Helvetica" font-size="6.3" font-weight="700" text-anchor="middle">context shift</text>
+    <rect x="184" y="117" width="54" height="10" rx="5.0" fill="#e3e8f0" />
+    <text x="211" y="124.2" fill="#44546a" font-family="Helvetica" font-size="6.3" font-weight="700" text-anchor="middle">expression shift</text>
+    <g transform="translate(211 103) scale(0.27) translate(-1045 -428)">
+      <circle cx="990" cy="571.6" r="4.4" fill="#fbf9f4" stroke-width="2.1" stroke="#6b7a90" />
+      <circle cx="1014.7" cy="570.5" r="4.4" fill="#fbf9f4" stroke-width="2.1" stroke="#6b7a90" />
+      <circle cx="999.4" cy="579.9" r="4.4" fill="#fbf9f4" stroke-width="2.1" stroke="#6b7a90" />
+      <circle cx="1024.2" cy="585.6" r="4.4" fill="#fbf9f4" stroke-width="2.1" stroke="#6b7a90" />
+      <circle cx="1008.9" cy="587.8" r="4.4" fill="#fbf9f4" stroke-width="2.1" stroke="#6b7a90" />
+      <circle cx="993.6" cy="580.2" r="4.4" fill="#fbf9f4" stroke-width="2.1" stroke="#6b7a90" />
+      <circle cx="1018.3" cy="587.3" r="4.4" fill="#fbf9f4" stroke-width="2.1" stroke="#6b7a90" />
+      <line x1="983" y1="580.2" x2="1037" y2="580.2" fill="none" stroke="#1c2430" stroke-width="2.8" />
+      <circle cx="1060" cy="556.9" r="5.2" fill="#6b7a90" />
+      <circle cx="1084.7" cy="577.3" r="5.2" fill="#6b7a90" />
+      <circle cx="1069.4" cy="570.1" r="5.2" fill="#6b7a90" />
+      <circle cx="1094.2" cy="571.8" r="5.2" fill="#6b7a90" />
+      <circle cx="1078.9" cy="567.1" r="5.2" fill="#6b7a90" />
+      <circle cx="1063.6" cy="582.3" r="5.2" fill="#6b7a90" />
+      <circle cx="1088.3" cy="575.6" r="5.2" fill="#6b7a90" />
+      <line x1="1053" y1="571.8" x2="1107" y2="571.8" fill="none" stroke="#1c2430" stroke-width="2.8" />
+    </g>
+    <g transform="translate(262 103) scale(0.27) translate(-1199 -428)">
+      <circle cx="1144" cy="596.8" r="4.4" fill="#fbf9f4" stroke-width="2.1" stroke="#e08a3c" />
+      <circle cx="1168.7" cy="588.9" r="4.4" fill="#fbf9f4" stroke-width="2.1" stroke="#e08a3c" />
+      <circle cx="1153.4" cy="603.7" r="4.4" fill="#fbf9f4" stroke-width="2.1" stroke="#e08a3c" />
+      <circle cx="1178.2" cy="590.7" r="4.4" fill="#fbf9f4" stroke-width="2.1" stroke="#e08a3c" />
+      <circle cx="1162.9" cy="599.2" r="4.4" fill="#fbf9f4" stroke-width="2.1" stroke="#e08a3c" />
+      <circle cx="1147.6" cy="599.2" r="4.4" fill="#fbf9f4" stroke-width="2.1" stroke="#e08a3c" />
+      <circle cx="1172.3" cy="584.5" r="4.4" fill="#fbf9f4" stroke-width="2.1" stroke="#e08a3c" />
+      <line x1="1137" y1="596.8" x2="1191" y2="596.8" fill="none" stroke="#1c2430" stroke-width="2.8" />
+      <circle cx="1214" cy="560.2" r="5.2" fill="#e08a3c" />
+      <circle cx="1238.7" cy="557.3" r="5.2" fill="#e08a3c" />
+      <circle cx="1223.4" cy="563.6" r="5.2" fill="#e08a3c" />
+      <circle cx="1248.2" cy="558.1" r="5.2" fill="#e08a3c" />
+      <circle cx="1232.9" cy="554.2" r="5.2" fill="#e08a3c" />
+      <circle cx="1217.6" cy="557.7" r="5.2" fill="#e08a3c" />
+      <circle cx="1242.3" cy="549.9" r="5.2" fill="#e08a3c" />
+      <line x1="1207" y1="557.7" x2="1261" y2="557.7" fill="none" stroke="#1c2430" stroke-width="2.8" />
+    </g>
+    <g transform="translate(211 103) scale(0.27) translate(-1045 -428)">
+      <circle cx="990" cy="707.3" r="4.4" fill="#fbf9f4" stroke-width="2.1" stroke="#6b7a90" />
+      <circle cx="1014.7" cy="707.1" r="4.4" fill="#fbf9f4" stroke-width="2.1" stroke="#6b7a90" />
+      <circle cx="999.4" cy="694.7" r="4.4" fill="#fbf9f4" stroke-width="2.1" stroke="#6b7a90" />
+      <circle cx="1024.2" cy="714.9" r="4.4" fill="#fbf9f4" stroke-width="2.1" stroke="#6b7a90" />
+      <circle cx="1008.9" cy="700.3" r="4.4" fill="#fbf9f4" stroke-width="2.1" stroke="#6b7a90" />
+      <circle cx="993.6" cy="714.6" r="4.4" fill="#fbf9f4" stroke-width="2.1" stroke="#6b7a90" />
+      <circle cx="1018.3" cy="691.8" r="4.4" fill="#fbf9f4" stroke-width="2.1" stroke="#6b7a90" />
+      <line x1="983" y1="707.1" x2="1037" y2="707.1" fill="none" stroke="#1c2430" stroke-width="2.8" />
+      <circle cx="1060" cy="658.1" r="5.2" fill="#6b7a90" />
+      <circle cx="1084.7" cy="673.7" r="5.2" fill="#6b7a90" />
+      <circle cx="1069.4" cy="666.8" r="5.2" fill="#6b7a90" />
+      <circle cx="1094.2" cy="661" r="5.2" fill="#6b7a90" />
+      <circle cx="1078.9" cy="651.5" r="5.2" fill="#6b7a90" />
+      <circle cx="1063.6" cy="661.5" r="5.2" fill="#6b7a90" />
+      <circle cx="1088.3" cy="672.8" r="5.2" fill="#6b7a90" />
+      <line x1="1053" y1="661.5" x2="1107" y2="661.5" fill="none" stroke="#1c2430" stroke-width="2.8" />
+    </g>
+    <g transform="translate(262 103) scale(0.27) translate(-1199 -428)">
+      <circle cx="1144" cy="685.4" r="4.4" fill="#fbf9f4" stroke-width="2.1" stroke="#e08a3c" />
+      <circle cx="1168.7" cy="680.2" r="4.4" fill="#fbf9f4" stroke-width="2.1" stroke="#e08a3c" />
+      <circle cx="1153.4" cy="685.2" r="4.4" fill="#fbf9f4" stroke-width="2.1" stroke="#e08a3c" />
+      <circle cx="1178.2" cy="685.8" r="4.4" fill="#fbf9f4" stroke-width="2.1" stroke="#e08a3c" />
+      <circle cx="1162.9" cy="690" r="4.4" fill="#fbf9f4" stroke-width="2.1" stroke="#e08a3c" />
+      <circle cx="1147.6" cy="685.1" r="4.4" fill="#fbf9f4" stroke-width="2.1" stroke="#e08a3c" />
+      <circle cx="1172.3" cy="676.1" r="4.4" fill="#fbf9f4" stroke-width="2.1" stroke="#e08a3c" />
+      <line x1="1137" y1="685.2" x2="1191" y2="685.2" fill="none" stroke="#1c2430" stroke-width="2.8" />
+      <circle cx="1214" cy="688.1" r="5.2" fill="#e08a3c" />
+      <circle cx="1238.7" cy="673.4" r="5.2" fill="#e08a3c" />
+      <circle cx="1223.4" cy="683.2" r="5.2" fill="#e08a3c" />
+      <circle cx="1248.2" cy="683.1" r="5.2" fill="#e08a3c" />
+      <circle cx="1232.9" cy="686.2" r="5.2" fill="#e08a3c" />
+      <circle cx="1217.6" cy="688" r="5.2" fill="#e08a3c" />
+      <circle cx="1242.3" cy="686" r="5.2" fill="#e08a3c" />
+      <line x1="1207" y1="686" x2="1261" y2="686" fill="none" stroke="#1c2430" stroke-width="2.8" />
+    </g>
+  </g>
+</svg>

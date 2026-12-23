@@ -2,7 +2,7 @@
 
 We pretrained FoundationDX on bulk RNA-seq profiles from the [ARCHS4 v2.5 cancer subset](../Datasets/README.md#archs4-cancer-subset-for-pretraining). The model learns a 128-dimensional representation of each gene in the context of the other genes in a sample. For the paper’s bilinear analyses, we froze the encoder and fitted a separate low-rank bilinear head for each prediction task.
 
-**To use FoundationDX on your own data**, download the wheel from [release v1.0.0](https://github.com/deRidderLab/FoundationDX/releases/tag/v1.0.0) and follow the [BYOD quickstart](../bring_your_own_data/README.md#install-and-run-the-example). The wheel includes the epoch-775 encoder, gene order and normalization statistics. You can skip the training setup below.
+**To use FoundationDX on your own data**, download the wheel from [release v1.0.1](https://github.com/deRidderLab/FoundationDX/releases/tag/v1.0.1) and follow the [BYOD quickstart](../bring_your_own_data/README.md#install-and-run-the-example). The wheel includes the epoch-775 encoder, gene order and normalization statistics. You can skip the training setup below.
 
 ## How we trained the encoder
 

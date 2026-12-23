@@ -1,6 +1,7 @@
 """Integrity, synthetic reference and deployment tests for the paper encoder."""
 import json
 from pathlib import Path
+import tomllib
 
 import numpy as np
 import pandas as pd
@@ -15,6 +16,17 @@ from foundationdx_byod.preprocessing import NativeExpressionScaler
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "assets"
+
+
+def test_release_license_and_citation_match_package():
+    project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]
+    assert project["license"] == "LicenseRef-FoundationDX-EULA"
+    assert project["license-files"] == ["LICENSE.md"]
+    assert (ROOT / "LICENSE.md").read_bytes() == (ROOT.parent / "LICENSE.md").read_bytes()
+    citation = (ROOT / "CITATION.md").read_text(encoding="utf-8")
+    assert project["urls"]["Preprint"] in citation
+    assert f"BYOD v{project['version']}" in citation
+    assert f"foundationdx_byod-{project['version']}-py3-none-any.whl" in (ROOT / "README.md").read_text(encoding="utf-8")
 
 
 def test_reject_other_epochs_and_registries(tmp_path):

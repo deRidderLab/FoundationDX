@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Build seven single-page A4 supplements without modifying the source figures.
 
-Run with python -B scripts/assemble_supplements.py from figure_scripts.
+Run with python -B figure_scripts/scripts/assemble_supplements.py from the repository root.
 The source panel numbers refer to the original files in figures/ and plot_data/.
 """
 
+import argparse
 from collections import Counter, defaultdict
 from itertools import groupby
 import json
@@ -21,7 +22,6 @@ sys.path.insert(0, str(ROOT))
 import paper
 
 
-OUT = ROOT / "supp_combined"
 ART = ROOT / "figures"
 DATA = ROOT / "plot_data"
 A4 = (210 * 72 / 25.4, 297 * 72 / 25.4)
@@ -547,9 +547,15 @@ FIGURES = (
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, default=ROOT.parent / "paper_outputs" / "supp_combined",
+                        help="Directory for the rebuilt PDFs (default: paper_outputs/supp_combined)")
+    output = parser.parse_args().output.resolve()
+    if output in {(ROOT / "supp_combined").resolve(), ART.resolve(), DATA.resolve()}:
+        parser.error("Choose a directory separate from the published figures and plotting inputs")
     paper.verify_inputs([f"supp{s}" for s in SOURCES])
-    OUT.mkdir(exist_ok=True)
-    with TemporaryDirectory(dir=OUT) as work:
+    output.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=output) as work:
         for n, (name, landscape, draw) in enumerate(FIGURES, 1):
             title = f"Supplementary Figure {n} - {name}"
             width, height = A4[::-1] if landscape else A4
@@ -568,8 +574,8 @@ def main():
                 doc.set_metadata({"title": title})
                 doc.save(Path(work) / (title + ".pdf"), garbage=4, deflate=True, no_new_id=True)
         for path in sorted(Path(work).glob("*.pdf")):
-            path.replace(OUT / path.name)
-            print(OUT / path.name)
+            path.replace(output / path.name)
+            print(output / path.name)
 
 
 if __name__ == "__main__":

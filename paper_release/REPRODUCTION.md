@@ -7,7 +7,7 @@ Run the commands below from the repository root. Start with Python 3.11 and the 
 | Goal | Start here |
 |---|---|
 | Redraw or verify the main and supplementary figures | [Figure guide and environment setup](../figure_scripts/README.md#redraw-from-a-clone) |
-| Check survival summary tables | [Public survival verification](../survival_complete/PAPER_RELEASE.md#check-the-public-results) |
+| Check the paper’s survival results | [TD-AUC tables and horizons](../survival_complete/README.md#paper-td-aucs) and [verification commands](../survival_complete/PAPER_RELEASE.md#check-the-public-results) |
 | Check mutation fold metrics and task means | [Public mutation verification and CPU setup](../mutation_tasks/README.md#verify-the-paper-tables) |
 | Run FoundationDX on your own data | [BYOD quickstart and release wheel](../bring_your_own_data/README.md#install-and-run-the-example) |
 

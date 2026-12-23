@@ -4,9 +4,11 @@ build-backend = "hatchling.build"
 
 [project]
 name = "foundationdx-byod"
-version = "1.0.0"
+version = "1.0.1"
 description = "Fit downstream bilinear heads using the frozen FoundationDX transcriptome encoder"
 readme = "README.md"
+license = "LicenseRef-FoundationDX-EULA"
+license-files = ["LICENSE.md"]
 requires-python = ">=3.11"
 dependencies = [
   "numpy>=1.26,<3",
@@ -26,6 +28,8 @@ foundationdx-byod = "foundationdx_byod.cli:main"
 
 [project.urls]
 Repository = "https://github.com/deRidderLab/FoundationDX"
+License = "https://github.com/deRidderLab/FoundationDX/blob/main/LICENSE.md"
+Preprint = "https://www.medrxiv.org/content/10.64898/2026.12.22.26371247v1"
 
 [tool.hatch.build]
 # hatch_build.py adds the paper resources using their exact release member names.

@@ -2,6 +2,8 @@
 
 Gene-symbol inputs use the checkpoint’s bundled gene order. For Ensembl inputs, obtain an authorized copy of the paper mapping CSV with headers `ensembl_id,gene_symbol`. BYOD checks the exact file against its recorded SHA-256. [Mapping provenance](ensembl_to_symbol.provenance.json)
 
+Ask the [FoundationDX maintainers](https://github.com/deRidderLab/FoundationDX/issues) about access to `ensembl_to_symbol.csv`. Include the package version and mapping checksum in the request. Keep sample identifiers, expression and outcomes out of public issues.
+
 Set `FOUNDATIONDX_ENSEMBL_MAPPING` to the file’s absolute path before running BYOD. Use `"gene_id_type": "ensembl"` in the input settings to select Ensembl inputs explicitly.
 
 ```bash

@@ -1,4 +1,4 @@
-# Matched TCGA patients for pooled HRs (2E) and fold-level discrimination (S4).
+# Matched TCGA patients for pooled HRs (2E) and fold-level discrimination (S5).
 minimum_fold_support <- 5L
 
 checked_prediction_file <- function(survival_root, receipt) {

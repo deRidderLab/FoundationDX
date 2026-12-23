@@ -25,6 +25,8 @@ PLOT_FIXTURE_SHA256 = "00aa5c29e34273aa4c1cdd3676ac6210b958fa0131735db113dba0eac
 SUBJECT = re.compile(rb"\bTCGA-[A-Za-z0-9]{2}-[A-Za-z0-9]{4}\b|\bGSM\d{5,}\b")
 SECRET = re.compile(rb"-----BEGIN (?:OPENSSH |RSA |EC )?PRIVATE KEY-----|\b(?:ghp_|github_pat_)[a-zA-Z0-9_]{36,}")
 SYNTHETIC = {"bring_your_own_data/examples/expression.csv", "bring_your_own_data/examples/outcomes.csv"}
+LOCAL_PATH = re.compile(rb"(?i)/(?:users|home|hpc|gpfs)/|[a-z]:\\users\\")
+ABSOLUTE_PROBE_PATH = re.compile(rb'"\s*:\s*"(?:/|[A-Za-z]:[\\/])')
 
 
 def git(*args, **kwargs):
@@ -45,6 +47,8 @@ def audit():
         entries[path] = (mode, digest)
     if not entries:
         raise ValueError("Empty Git index")
+    if "LICENSE.md" not in entries or entries["LICENSE.md"] != entries.get("bring_your_own_data/LICENSE.md"):
+        issues.append("The repository and BYOD package must contain the same license")
     paths = b"\0".join(os.fsencode(p) for p in entries) + b"\0"
     ignored = subprocess.run(["git","-C",str(ROOT),"check-ignore","--no-index","--stdin","-z"],
                              input=paths, stdout=subprocess.PIPE)
@@ -98,6 +102,10 @@ def audit():
                     issues.append(f"{path}: unresolved or nonlocal symlink")
             elif mode not in ("100644","100755"):
                 issues.append(f"{path}: unexpected Git mode {mode}")
+            # Check verbatim paths in exported Illustrator metadata and probe source references.
+            if ((path.lower().endswith(".pdf") and LOCAL_PATH.search(data))
+                    or (path.startswith("probes/") and path.endswith(".json") and ABSOLUTE_PROBE_PATH.search(data))):
+                issues.append(f"{path}: remove local filesystem paths from the export")
             if pinned or PurePosixPath(path).suffix.lower() in {".pdf",".png",".npz"}:
                 continue
             if SECRET.search(data) or SUBJECT.search(data):

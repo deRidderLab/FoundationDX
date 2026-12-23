@@ -10,10 +10,11 @@ FoundationDX is available for academic research only under the [Evaluation Softw
 
 The Bring Your Own Data (BYOD) wheel includes the 128-dimensional M1000 encoder, its ordered list of 19,205 genes, and the frozen normalization statistics. The paper uses the checkpoint with the lowest pretraining validation loss, saved at epoch 775 (558,000 updates).
 
-Open the **v1.0.0** release and download `foundationdx_byod-1.0.0-py3-none-any.whl` under **Assets**. Run the following from the download directory in an active Python 3.11 or newer environment. [FoundationDX releases](https://github.com/deRidderLab/FoundationDX/releases)
+Download `foundationdx_byod-1.0.1-py3-none-any.whl` and `SHA256SUMS` from [FoundationDX BYOD v1.0.1](https://github.com/deRidderLab/FoundationDX/releases/tag/v1.0.1). The wheel includes the evaluation license. Run these commands from the download directory with Python 3.11 or later.
 
 ```bash
-python -m pip install ./foundationdx_byod-1.0.0-py3-none-any.whl
+sha256sum --check SHA256SUMS
+python -m pip install ./foundationdx_byod-1.0.1-py3-none-any.whl
 foundationdx-byod init my-study
 cd my-study
 foundationdx-byod run --config config.json --preflight-only
@@ -31,7 +32,7 @@ BYOD supports binary and multiclass classification, regression, and survival. Th
 | What you want to inspect | Where to start |
 |---|---|
 | Paper figures and supplements | [Figure guide](figure_scripts/README.md) and [panel index](figure_scripts/index.csv) |
-| Progression-free survival across 25 TCGA cancers and survival in external cohorts | [Survival benchmark](survival_complete/PAPER_RELEASE.md) |
+| Progression-free survival across 25 TCGA cancers and survival in external cohorts | [Paper TD-AUCs](survival_complete/README.md#paper-td-aucs) and [survival benchmark](survival_complete/PAPER_RELEASE.md) |
 | Mutation prediction across 100 TCGA tasks | [Mutation benchmark](mutation_tasks/README.md) |
 | How representations change during pretraining | [Probe results](probes/README.md) and [pretraining comparisons](pretraining_comparisons/README.md) |
 | Supplementary tables | [Model comparisons](pretraining_comparisons/table_S1.md) and [external cohorts](Datasets/table_S2.md) |
@@ -54,4 +55,4 @@ If you use FoundationDX, please cite the preprint.
 
 > Ahmadreza Iranpour, Carlos Manuel Garcia Fernandez, Lisa de Groot, Dieter Stoker, Joske Ubels and Jeroen de Ridder. [Robust cancer outcome prediction across tumor types with bulk gene expression embeddings](https://www.medrxiv.org/content/10.64898/2026.12.22.26371247v1). *medRxiv*, version 1, 22 December 2026. [doi:10.64898/2026.12.22.26371247](https://doi.org/10.64898/2026.12.22.26371247)
 
-Report the software version and checkpoint you used. For the wheel above, report BYOD v1.0.0 and M1000 128D at epoch 775. [Citation notes](bring_your_own_data/CITATION.md) · [Redistribution notice](bring_your_own_data/REDISTRIBUTION_NOTICE.md)
+Report the software version and checkpoint you used. For the wheel above, report BYOD v1.0.1 and M1000 128D at epoch 775. [Citation notes](bring_your_own_data/CITATION.md) · [Redistribution notice](bring_your_own_data/REDISTRIBUTION_NOTICE.md)

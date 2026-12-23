@@ -1,6 +1,6 @@
 #!/usr/bin/env Rscript
 
-# Figure 2E and both pages of S4 use the same direct TCGA PFS benchmark.
+# Figure 2E and both pages of supp4 (combined S5) use the same TCGA PFS benchmark.
 head_epoch <- 10L
 tcga_models <- data.frame(
   id = c("m1000_step558000_bilinear", "raw_coxnet_fixed", "bulkrnabert_mlp_cox",
@@ -14,7 +14,7 @@ tcga_models <- data.frame(
 
 tcga_result_files <- function(survival_root) {
   release <- jsonlite::fromJSON(file.path(survival_root, "provenance/current_results.json"))
-  if (!identical(release$status, "complete") || !identical(release$schema, "m1000_current_survival_results_v1")) {
+  if (!identical(release$status, "complete") || !identical(release$schema, "m1000_current_survival_results_v2")) {
     stop("Expected the current TCGA benchmark release.", call. = FALSE)
   }
   release$files
@@ -143,7 +143,7 @@ prepare_tcga_panels <- function(figure_root, panel) {
     hr$axes <- axes(2, 2)
     return(list(hr = hr, continuous = list(scores = tcga_continuous_scores(predictions, tcga_models))))
   }
-  # Retain the released table IDs, labels and ordering for both S4 metrics.
+  # Retain the released table IDs, labels and ordering for both S5 metrics.
   auc <- evaluate_tcga_folds(predictions, evaluate_set, tcga_models, "auc")
   models <- tcga_models
   models$label[c(1L, 4L)] <- c("FoundationDX", "Mean pooling")

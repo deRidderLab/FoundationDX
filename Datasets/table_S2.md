@@ -36,7 +36,7 @@ Models trained on The Cancer Genome Atlas (TCGA) were evaluated in 19 external c
 
 ² The Farshidfar row lists the instruments reported across study sites in the [original methods](https://www.nature.com/articles/s41467-022-28566-4). The [GEO platform record](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GPL16791) lists only the HiSeq 2500.
 
-The [Table S2 CSV](table_S2.csv) includes clinical setting, censoring counts, gene coverage, study identifiers, platform sources and publication identifiers. It also gives each cohort’s time-dependent AUC horizon in the stated time unit, the number of cases with an event by that horizon and the number of controls followed beyond it.
+The [Table S2 CSV](table_S2.csv) includes clinical setting, censoring counts, gene coverage, study identifiers, platform sources and publication identifiers. The column `in_figures_1b_and_4` identifies the 17 cohorts in the transfer panels. For all 19 cohorts, the CSV gives the [paper TD-AUC](../survival_complete/README.md#paper-td-aucs) horizon in the stated time unit, the number of cases with an event by that horizon and the number of controls followed beyond it.
 
 ### References for Table S2
 

@@ -245,8 +245,7 @@ write_figure <- function(path, bars, points, title, subtitle, decimals, metric, 
 
 run_transfer_panel <- function(panel, model, family, tcga_model, title, subtitle = NULL,
                                external_model = tcga_model, decimals = 2L, metric = c("auc", "cindex"),
-                               compact = TRUE, external_route = "native_source_coordinate", prediction_root = ".",
-                               colon_dirs = c("colon/results", "colon/combat_transductive/results")) {
+                               compact = TRUE, external_route = "native_source_coordinate") {
   metric <- match.arg(metric)
   y_label <- if (metric == "auc") "Time-dependent AUC" else "Harrell’s C-index"
   args <- commandArgs(trailingOnly = TRUE)
@@ -281,7 +280,7 @@ run_transfer_panel <- function(panel, model, family, tcga_model, title, subtitle
   }
   survival_root <- file.path(dirname(figure_root), "survival_complete")
   read_panel_predictions <- function(directory, saved_models) {
-    read_predictions(file.path(survival_root, prediction_root, directory, "predictions.csv.gz"), family, saved_models)
+    read_predictions(file.path(survival_root, directory, "predictions.csv.gz"), family, saved_models)
   }
 
   cancers <- data.frame(
@@ -290,12 +289,12 @@ run_transfer_panel <- function(panel, model, family, tcga_model, title, subtitle
     task = c("colon", "soft_tissue_sarcoma", "melanoma")
   )
   external_dirs <- list(
-    colon = colon_dirs,
+    colon = c("colon/results", "colon/combat_transductive/results"),
     soft_tissue_sarcoma = "soft_tissue_sarcoma_oneModel/results",
     melanoma = "melanoma_oneModel/results"
   )
   design <- jsonlite::fromJSON(file.path(
-    survival_root, "runs/tcga-external-v1/config/tcga_external.json"
+    survival_root, "workflow/config/tcga_external.json"
   ), simplifyVector = FALSE)$tasks
   external_cohorts <- setNames(
     lapply(design, function(task) unlist(task$external_datasets, use.names = FALSE)),
@@ -365,8 +364,7 @@ run_transfer_panel <- function(panel, model, family, tcga_model, title, subtitle
 
 run_coxnet_panel <- function(panel, title, metric) {
   run_transfer_panel(panel = panel, model = "Coxnet", family = "penalized_cox",
-                     tcga_model = "raw_coxnet_fixed", prediction_root = "reports/coxnet_fixed",
-                     colon_dirs = "colon/results", decimals = 4L, title = title, metric = metric)
+                     tcga_model = "raw_coxnet_fixed", decimals = 4L, title = title, metric = metric)
 }
 
 run_bulkrnabert_panel <- function(panel, title, metric) {

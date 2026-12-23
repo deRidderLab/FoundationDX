@@ -420,7 +420,7 @@ def run_panel(record, action, output, work, rscript):
             cmd += ["--output", str(output / f"{panel}.pdf" if action == "redraw" else work / f"{panel}.pdf")]
     env = dict(os.environ, M1000_FIGURE_PYTHON=sys.executable, M1000_FIGURE_MODE=action,
                M1000_FIGURE_DATA=str(output if action == "prepare" else DATA),
-               M1000_FIGURE_OUTPUT=str(output), M1000_TCGA100_FIGURE_OUTPUT=str(output),
+               M1000_FIGURE_OUTPUT=str(output),
                PYTHONDONTWRITEBYTECODE="1", MPLBACKEND="Agg", MPLCONFIGDIR=str(work / "mpl"),
                XDG_CACHE_HOME=str(work / "cache"), TMPDIR=str(work),
                OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1", NUMEXPR_NUM_THREADS="1")

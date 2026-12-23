@@ -14,8 +14,7 @@ figure_4b_arms <- data.frame(
   route = c("direct", rep("native_source_coordinate", 2L)),
   correction = c("none", "none", "combat_transductive"),
   setting = 1:3,
-  label = c("FoundationDX (no ComBat)", "Coxnet (no ComBat)", "Coxnet (ComBat)"),
-  prediction_root = c(".", rep("reports/coxnet_fixed", 2L))
+  label = c("FoundationDX (no ComBat)", "Coxnet (no ComBat)", "Coxnet (ComBat)")
 )
 
 encoder_comparison_arms <- function(family, saved_model, label) {
@@ -28,8 +27,7 @@ encoder_comparison_arms <- function(family, saved_model, label) {
       route = "native_source_coordinate",
       correction = c("none", "combat_transductive"),
       setting = 2:3,
-      label = paste0(label, c(" (no ComBat)", " (ComBat)")),
-      prediction_root = "."
+      label = paste0(label, c(" (no ComBat)", " (ComBat)"))
     )
   )
 }
@@ -105,7 +103,7 @@ evaluate_cohort <- function(predictions, arms, cohort, evaluate_set, minimum_sup
 
 evaluate_cohorts <- function(survival_root, arms, read_predictions, evaluate_set, minimum_support, metric) {
   design <- jsonlite::fromJSON(file.path(
-    survival_root, "runs/tcga-external-v1/config/tcga_external.json"
+    survival_root, "workflow/config/tcga_external.json"
   ), simplifyVector = FALSE)$tasks
   names(design) <- vapply(design, function(task) task$task, character(1))
   results <- lapply(seq_len(nrow(cancers)), function(i) {
@@ -114,12 +112,11 @@ evaluate_cohorts <- function(survival_root, arms, read_predictions, evaluate_set
     if (is.null(task)) stop("Missing TCGA external design for ", cancer$task, call. = FALSE)
     # The breast and colon releases store the ComBat arm in a separate directory.
     correction_subdirectory <- ifelse(
-      arms$prediction_root == "." & arms$correction == "combat_transductive",
+      arms$correction == "combat_transductive",
       cancer$combat_subdirectory, "."
     )
     paths <- file.path(
-      survival_root, arms$prediction_root,
-      cancer$directory, correction_subdirectory, "results", "predictions.csv.gz"
+      survival_root, cancer$directory, correction_subdirectory, "results", "predictions.csv.gz"
     )
     predictions <- do.call(rbind, lapply(seq_len(nrow(arms)), function(j) {
       read_test_arm(paths[j], arms[j, ], task, read_predictions)

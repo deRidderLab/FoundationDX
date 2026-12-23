@@ -16,7 +16,7 @@ prepare_panel <- function(metric) {
     suppressPackageStartupMessages(library(timeROC))
   }
   root <- file.path(dirname(figure_root), "survival_complete")
-  tasks <- jsonlite::fromJSON(file.path(root, "runs/tcga-external-v1/config/tcga_external.json"),
+  tasks <- jsonlite::fromJSON(file.path(root, "workflow/config/tcga_external.json"),
                               simplifyVector = FALSE)$tasks
   cohorts <- setNames(lapply(tasks, function(t) unlist(t$external_datasets, use.names = FALSE)),
                       vapply(tasks, function(t) t$task, character(1)))
@@ -27,16 +27,9 @@ prepare_panel <- function(metric) {
   read_models <- function(directory, saved_models) {
     fields <- c("sample_id", "patient_id", "time", "event", "endpoint", "time_unit", "cohort", "task",
                 "branch", "risk", "fold", "model", "route", "correction", "source_job_id")
-    encoders <- read_predictions(file.path(root, directory, "predictions.csv.gz"),
-                                 c("bulkrnabert", "bulkformer"), intersect(saved_models, models[-1]))
-    rows <- encoders[fields]
-    # The fixed-Coxnet release stores both colon corrections together under colon/results.
-    if (directory != "colon/combat_transductive/results") {
-      coxnet <- read_predictions(file.path(root, "reports/coxnet_fixed", directory, "predictions.csv.gz"),
-                                 "penalized_cox", models[["Coxnet"]])
-      rows <- rbind(rows, coxnet[fields])
-    }
-    rows[rows$route == "native_source_coordinate", , drop = FALSE]
+    rows <- read_predictions(file.path(root, directory, "predictions.csv.gz"),
+                             c("penalized_cox", "bulkrnabert", "bulkformer"), saved_models)
+    rows[rows$route == "native_source_coordinate", fields, drop = FALSE]
   }
 
   keys <- data.frame(model = names(models), saved_model = unname(models), correction = "none", setting = 1L)

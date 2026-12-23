@@ -33,6 +33,10 @@ def sha256(path):
 class PaperAssetsHook(BuildHookInterface):
     def initialize(self, version, build_data):
         root = Path(self.root)
+        # A standalone source export carries the same agreement as the repository.
+        agreement = root.parent / "LICENSE.md"
+        if agreement.is_file() and sha256(root / "LICENSE.md") != sha256(agreement):
+            raise ValueError("The package LICENSE.md differs from the repository EULA")
         release = json.loads((root / "assets/release.json").read_bytes())
         members = release["inference"]["members"]
         if (release["epoch"], release["step"], len(members)) != (775, 558000, 13):
@@ -61,6 +65,7 @@ class PaperAssetsHook(BuildHookInterface):
         with ZipFile(artifact_path) as wheel:
             files = wheel.namelist()
             metadata = f"{Path(artifact_path).name.split('-')[0]}-{self.metadata.version}.dist-info/"
+            sources[metadata + "licenses/LICENSE.md"] = Path(self.root) / "LICENSE.md"
             expected = set(sources) | {metadata + name for name in ("METADATA", "WHEEL", "entry_points.txt", "RECORD")}
             if len(files) != len(expected) or set(files) != expected:
                 raise ValueError(f"Unexpected wheel inventory: {sorted(set(files) ^ expected)}")

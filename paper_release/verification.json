@@ -1,6 +1,7 @@
 {
   "access": {
     "full_model_training": "not rerun",
+    "license_sha256": "403525f9fe7cfe1e081389bedf7391fc39053767943ca80ebb867b4661e54502",
     "open_panel_sources": [
       "4f",
       "Figure3_v2",
@@ -10,7 +11,7 @@
       "figure5_v3"
     ],
     "participant_data": "authorized mirror",
-    "public_upload": "pending lab approval"
+    "public_upload": "approved under the FoundationDX Evaluation Software License Agreement"
   },
   "archs4_subset": {
     "archs4_release": "2.5",
@@ -37,9 +38,13 @@
     "reloaded_deployment_predictions": 20,
     "rows_per_fold": 4,
     "step": 558000,
-    "synthetic_tests_passed": 29,
+    "synthetic_tests_passed": 35,
     "tensor_values_compared": 4440833,
-    "tensors_compared_to_training_state": 126
+    "tensors_compared_to_training_state": 126,
+    "verified_on": "2026-12-23",
+    "version": "1.0.1",
+    "wheel_bytes": 17320200,
+    "wheel_sha256": "6f61d54299ffc504706420c0ff6d11f177a9b0276086fef4c80b786eb506c638"
   },
   "paper_figures": {
     "combined_supplements": {
@@ -321,12 +326,27 @@
     "prediction_support": 496738,
     "status": "verified",
     "summary_rows": 1100,
-    "tasks": 100
+    "tasks": 100,
+    "verified_prediction_rows": 496738
   },
   "public_survival": {
     "fits": 1829,
     "full_fitted_binary_rehash": "not repeated",
     "metric_cells": 1349,
+    "paper_external_td_auc_scores_verified": 133,
+    "paper_plot_inputs_reproduced": [
+      "1b",
+      "4a",
+      "4b",
+      "4c",
+      "4d",
+      "supp4",
+      "supp7",
+      "supp9",
+      "supp10",
+      "supp11",
+      "supp12"
+    ],
     "prediction_support": 344439,
     "rebuilt_receipt_files": 236,
     "scope": "current_aggregates",

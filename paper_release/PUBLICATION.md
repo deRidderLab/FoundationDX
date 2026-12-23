@@ -1,13 +1,12 @@
-# FoundationDX publication handoff
+# FoundationDX publication and release checks
 
-The BYOD wheel and checksum are published in GitHub v1.0.0. Use the [BYOD guide](../bring_your_own_data/README.md#install-and-run-the-example) to install that release. [FoundationDX BYOD v1.0.0](https://github.com/deRidderLab/FoundationDX/releases/tag/v1.0.0)
+The laboratory approved distribution of FoundationDX under the [Evaluation Software License Agreement](../LICENSE.md). The [Word copy](FoundationDx_EULA.docx) and the [BYOD package copy](../bring_your_own_data/LICENSE.md) include the dependency table in Article 4. The wheel contains the same agreement in its license metadata directory. [Install BYOD v1.0.1](../bring_your_own_data/README.md#install-and-run-the-example)
 
 ## Before making the repository public
 
-- Check that the [Evaluation Software License Agreement](../LICENSE.md) and its [Word copy](FoundationDx_EULA.docx) match, including the dependency table in Article 4.
-- Confirm checkpoint and artwork redistribution permissions and applicable source-data terms. Preserve the [BulkFormer](../Pretraining/bulkformer/LICENSE) and [BulkRNABERT](../Pretraining/bulkrnabert/LICENSE.md) notices. [Redistribution notice](../bring_your_own_data/REDISTRIBUTION_NOTICE.md)
+- Keep the approved agreement with the code and the wheel. Preserve the [BulkFormer](../Pretraining/bulkformer/LICENSE) and [BulkRNABERT](../Pretraining/bulkrnabert/LICENSE.md) notices. [Redistribution notice](../bring_your_own_data/REDISTRIBUTION_NOTICE.md)
 - Keep the [preferred citation](../CITATION.cff), [README](../README.md#citation-and-reuse) and [BYOD citation](../bring_your_own_data/CITATION.md) aligned with the [medRxiv preprint](https://www.medrxiv.org/content/10.64898/2026.12.22.26371247v1).
-- Confirm the attribution for the supplied figures. Add version-specific links for the study assets and model deposit when available.
+- Preserve attribution for supplied artwork and check exports for private file paths.
 - Keep participant outcomes, individual predictions and user-submitted expression on their authorized access routes. The optional Ensembl mapping is supplied separately. [Dataset access and checksums](../Datasets/README.md#finding-and-verifying-files)
 
 ## Audit the Git index
@@ -19,11 +18,11 @@ git config core.hooksPath .githooks
 python -B paper_release/check_index.py --json
 ```
 
-The audit checks blob sizes, exclusions, links, notebooks and common subject identifiers. The general size limit is 10 MiB. The checker verifies the exact bundled BYOD inference files against the frozen manifest.
+The audit checks file sizes, exclusions, links, notebooks, common subject identifiers and plain-text local paths in PDFs and probe JSON files. The general size limit is 10 MiB. The checker compares the two license copies and verifies the bundled BYOD inference files against the frozen manifest.
 
 ## Verify the BYOD assets
 
-From `bring_your_own_data/` in the BYOD environment:
+Run these commands from `bring_your_own_data/` in the BYOD environment.
 
 ```bash
 python install_assets.py
@@ -36,15 +35,15 @@ With the complete original training export, run `python -B bring_your_own_data/b
 
 ## BYOD wheel release
 
-The following rebuilds v1.0.0 from its tagged packaging commit. Use a Python 3.11 or later environment with `build` installed. It writes the wheel and checksum to a separate directory for comparison with the published assets.
+To rebuild [v1.0.1](https://github.com/deRidderLab/FoundationDX/releases/tag/v1.0.1), run these commands from a clone with the release tag available. Use Python 3.11 or later with `build` installed. The build compares the package license with the agreement at the repository root and checks the 13 inference files.
 
 ```bash
-release_dir="$PWD/dist/rebuild-v1.0.0"
+release_dir="$PWD/dist/rebuild-v1.0.1"
 mkdir -p "$release_dir"
-build_dir=$(mktemp -d)
-git archive 063636931c459891211910913e908c52a75dee14 bring_your_own_data | tar -xf - -C "$build_dir"
+build_dir=$(mktemp -d "$release_dir/source.XXXXXXXX")
+git archive v1.0.1 LICENSE.md bring_your_own_data | tar -xf - -C "$build_dir"
 python -m build --wheel --outdir "$release_dir" "$build_dir/bring_your_own_data"
-(cd "$release_dir" && sha256sum foundationdx_byod-1.0.0-py3-none-any.whl > SHA256SUMS)
+(cd "$release_dir" && sha256sum foundationdx_byod-1.0.1-py3-none-any.whl)
 ```
 
-For a future release, bump the package version and use a new GitHub tag. Build from the tested packaging commit and verify the downloaded wheel against its posted checksum. In a clean environment, install the wheel and compare the synthetic quickstart with the checkout run, including sample IDs, fold assignments, classes and probabilities. Attach the wheel and checksum to that version’s release. [Reader quickstart](../bring_your_own_data/README.md#install-and-run-the-example)
+Compare the digest with the downloaded `SHA256SUMS`. For future releases, use a new version and tag. Verify the downloaded wheel and run the [synthetic example](../bring_your_own_data/README.md#install-and-run-the-example) in a clean environment before announcing the release.

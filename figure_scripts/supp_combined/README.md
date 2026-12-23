@@ -1,5 +1,7 @@
 # Supplementary figures
 
+## Figure numbering
+
 | Figure | Panels in order | Original files in `figures/` |
 |---|---|---|
 | [S1](Supplementary%20Figure%201%20-%20encoder%20architecture.pdf) | FoundationDX encoder architecture. | `supp5.pdf` |
@@ -12,7 +14,9 @@
 
 The assembly embeds Nimbus Sans at the final A4 print size. Bold panel letters and headings use 10 pt, labels 9 pt and table entries and ticks 8 pt. The architecture title on S1 uses 12 pt. S2A uses the [same comparisons](../scripts/supp1_compact.py) as the standalone compact figure, with wider columns for the larger type.
 
-To rebuild all seven PDFs from the [standalone figures](../figures/) and [plotting inputs](../plot_data/), run the following command at the repository root.
+## Rebuild the supplements
+
+Run the following command at the repository root to assemble all seven PDFs from the [standalone figures](../figures/) and [plotting inputs](../plot_data/). The default destination is `paper_outputs/supp_combined/`. Use `--output` to choose another directory. The script protects the published PDFs from being overwritten.
 
 ```bash
 python -B figure_scripts/scripts/assemble_supplements.py

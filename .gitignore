@@ -79,7 +79,6 @@
 !/Pretraining/M1000_128D_best_validation_step_558000/metadata/selection.json
 !/Pretraining/M1000_128D_best_validation_step_558000/metadata/validation_history.csv
 !/Pretraining/M1000_128D_epoch0_reconstructed/provenance.json
-!/Pretraining/M1000_128D_step_072000/config.json
 !/Pretraining/bulkformer/**/LICENSE*
 !/Pretraining/bulkrnabert/**/LICENSE*
 !/Pretraining/bulkformer/**/*.py
@@ -170,7 +169,6 @@ archive/
 !/mutation_tasks/outputs/tasks/task_panel_top100.csv
 !/Pretraining/M1000_128D_best_validation_step_558000/EXPORT_MANIFEST.json
 !/figure_scripts/checksums.csv
-!/Datasets/build_asset_inventory.py
 !/Datasets/archs4_cancer_subset.py
 # Prune entire local-only trees so normal git status does not scan study outputs.
 /Datasets/*/
@@ -208,6 +206,7 @@ archive/
 /mutation_tasks/outputs/representations/
 /survival_complete/reports/coxnet_fixed/
 /survival_complete/reports/random_projection/
+/Pretraining/M1000_128D_step_072000/
 /Pretraining/M1000_128D_step_432000/
 
 # Verified epoch-775 inference package
@@ -225,11 +224,9 @@ archive/
 !/bring_your_own_data/assets/models/m1000_128d_best_validation_step558000/metadata/validation_history.csv
 !/bring_your_own_data/assets/models/m1000_128d_best_validation_step558000/reference/synthetic_check.npz
 
-# Supplementary tables and literature references
+# Supplementary tables and probe documentation
 !/Datasets/table_S2.csv
 !/Datasets/table_S2.md
-!/Datasets/table_S2.bib
-!/Datasets/table_S2.pdf
 !/pretraining_comparisons/table_S1.md
 !/pretraining_comparisons/table_S1.csv
 !/probes/pretraining_comparisons/original_probes/code/docs/probe_01_pathway_neighbors.md

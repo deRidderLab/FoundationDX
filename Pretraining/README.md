@@ -33,8 +33,7 @@ We used the name M1000 for FoundationDX during training. For BulkFormer and Bulk
 | Directory | What it contains |
 | --- | --- |
 | [M1000_128D_best_validation_step_558000](M1000_128D_best_validation_step_558000/) | Encoder, training and extraction code, configuration and validation history for the selected model. For the weights and smoke-test files used by these scripts, follow the restoration steps below. |
-| [M1000_128D_epoch0_reconstructed](M1000_128D_epoch0_reconstructed/provenance.json) | Record of how we reconstructed the untrained, seed-0 comparator. |
-| [M1000_128D_step_072000](M1000_128D_step_072000/config.json) | Configuration used to reconstruct epoch 0. Git includes only the configuration for this step. |
+| [M1000_128D_epoch0_reconstructed](M1000_128D_epoch0_reconstructed/provenance.json) | Record of how we reconstructed the untrained, seed-0 comparator. The [configuration in the selected model’s directory](M1000_128D_best_validation_step_558000/config.json) has the same SHA-256 checksum as the original configuration listed in this record. |
 | [autoencoders](autoencoders/model_code/AE_model.py) | Our ARCHS4 masked autoencoder baseline with a 1,028-dimensional latent representation. |
 | [bulkformer](bulkformer/) | BulkFormer extraction code. [Kang et al. (2026)](https://doi.org/10.1016/j.cels.2026.101657) · [Original repository](https://github.com/KangBoming/BulkFormer) · [License](bulkformer/LICENSE) |
 | [bulkrnabert](bulkrnabert/) | BulkRNABERT extraction code. [Gélard et al. (2025)](https://proceedings.mlr.press/v259/gelard25a.html) · [Original repository](https://github.com/instadeepai/multiomics-open-research) · [License](bulkrnabert/LICENSE.md) |

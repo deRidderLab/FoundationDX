@@ -4,7 +4,8 @@ The BYOD wheel and checksum are published in GitHub v1.0.0. Use the [BYOD guide]
 
 ## Before making the repository public
 
-- Confirm the project license, checkpoint and artwork redistribution permissions, applicable source-data terms, and the final author and paper citation. Preserve the [BulkFormer](../Pretraining/bulkformer/LICENSE) and [BulkRNABERT](../Pretraining/bulkrnabert/LICENSE.md) notices. [Redistribution notice](../bring_your_own_data/REDISTRIBUTION_NOTICE.md)
+- Check that the [Evaluation Software License Agreement](../LICENSE.md) and its [Word copy](FoundationDx_EULA.docx) match, including the dependency table in Article 4.
+- Confirm checkpoint and artwork redistribution permissions, applicable source-data terms, and the final author and paper citation. Preserve the [BulkFormer](../Pretraining/bulkformer/LICENSE) and [BulkRNABERT](../Pretraining/bulkrnabert/LICENSE.md) notices. [Redistribution notice](../bring_your_own_data/REDISTRIBUTION_NOTICE.md)
 - Confirm the attribution for the supplied figures. Use version-specific links when the study asset deposit and paper citation are finalized.
 - Keep participant outcomes, individual predictions and user-submitted expression on their authorized access routes. The optional Ensembl mapping is supplied separately. [Dataset access and checksums](../Datasets/README.md#finding-and-verifying-files)
 

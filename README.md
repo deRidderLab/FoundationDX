@@ -2,6 +2,10 @@
 
 This repository accompanies *Robust clinical cancer prediction with bulk gene expression embeddings*. FoundationDX learns a representation for each gene in the context of a bulk expression profile. We pretrain the encoder on ARCHS4 profiles, then freeze it and fit a low-rank bilinear head for each prediction task. In the paper, we evaluate mutation status and progression-free survival in TCGA and test how survival models transfer to independent cohorts.
 
+## License
+
+FoundationDX is available for academic research only under the [Evaluation Software License Agreement](LICENSE.md). Please review the agreement before using the software. [Download the Word version](paper_release/FoundationDx_EULA.docx).
+
 ## Run FoundationDX on your own data
 
 The Bring Your Own Data (BYOD) wheel includes the 128-dimensional M1000 encoder, its ordered list of 19,205 genes, and the frozen normalization statistics. The paper uses the checkpoint with the lowest pretraining validation loss, saved at epoch 775 (558,000 updates).

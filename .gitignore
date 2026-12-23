@@ -3,6 +3,8 @@
 !*/
 !/.gitignore
 !/README.md
+!/LICENSE.md
+!/paper_release/FoundationDx_EULA.docx
 !/.githooks/pre-commit
 !/paper_release/*.py
 !/paper_release/*.md

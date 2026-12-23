@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "If you use FoundationDX, please cite the medRxiv preprint listed below."
+title: FoundationDX
+type: software
+repository-code: "https://github.com/deRidderLab/FoundationDX"
+authors:
+  - given-names: Jeroen
+    family-names: de Ridder
+  - given-names: Joske
+    family-names: Ubels
+  - given-names: Ahmadreza
+    family-names: Iranpour
+  - given-names: Carlos Manuel
+    family-names: Garcia Fernandez
+preferred-citation:
+  type: article
+  title: "Robust cancer outcome prediction across tumor types with bulk gene expression embeddings"
+  authors:
+    - given-names: Ahmadreza
+      family-names: Iranpour
+    - given-names: Carlos Manuel
+      family-names: Garcia Fernandez
+    - given-names: Lisa
+      family-names: de Groot
+    - given-names: Dieter
+      family-names: Stoker
+    - given-names: Joske
+      family-names: Ubels
+    - given-names: Jeroen
+      family-names: de Ridder
+  journal: medRxiv
+  year: 2026
+  month: 12
+  date-published: "2026-12-22"
+  doi: "10.64898/2026.12.22.26371247"
+  url: "https://www.medrxiv.org/content/10.64898/2026.12.22.26371247v1"
+  notes: "Preprint, version 1."

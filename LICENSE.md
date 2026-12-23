@@ -19,7 +19,7 @@
 - export or re-export the Software or any copy or adaptation, whether in violation of any applicable laws or regulations or otherwise; and
 - Publish results obtained through YOUR use of the Software without informing Oncode in writing prior to submission, and without appropriate reference to the original source code of the Software.
 
-**4)** The Software was developed by Prof. Jeroen de Ridder, Dr. Joske Ubels, Ahmedreza Iranpour and Carlos Manuel Garcia Fernandez of the Máxima  and UMCU. The Software has the following dependencies, which are subject to their own open source licenses. Please review and agree to the appropriate open source license prior to using the Software:
+**4)** The Software was developed by Prof. Jeroen de Ridder, Dr. Joske Ubels, Ahmadreza Iranpour and Carlos Manuel Garcia Fernandez of the Máxima  and UMCU. The Software has the following dependencies, which are subject to their own open source licenses. Please review and agree to the appropriate open source license prior to using the Software:
 
 | Code | Link | OS License |
 | --- | --- | --- |

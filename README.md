@@ -1,6 +1,6 @@
 # FoundationDX
 
-This repository accompanies *Robust clinical cancer prediction with bulk gene expression embeddings*. FoundationDX learns a representation for each gene in the context of a bulk expression profile. We pretrain the encoder on ARCHS4 profiles, then freeze it and fit a low-rank bilinear head for each prediction task. In the paper, we evaluate mutation status and progression-free survival in TCGA and test how survival models transfer to independent cohorts.
+This repository accompanies the medRxiv preprint [*Robust cancer outcome prediction across tumor types with bulk gene expression embeddings*](https://www.medrxiv.org/content/10.64898/2026.12.22.26371247v1). FoundationDX learns a representation for each gene in the context of a bulk expression profile. We pretrain the encoder on ARCHS4 profiles, then freeze it and fit a low-rank bilinear head for each prediction task. In the paper, we evaluate mutation status and progression-free survival in TCGA and test how survival models transfer to independent cohorts.
 
 ## License
 
@@ -50,4 +50,8 @@ These checks use the files in the checkout. To rerun training or recompute score
 
 ## Citation and reuse
 
-If you use FoundationDX, cite the accompanying paper and record the software version and checkpoint you used. For the wheel above, report BYOD v1.0.0 and M1000 128D at epoch 775. [Citation notes](bring_your_own_data/CITATION.md) · [Redistribution notice](bring_your_own_data/REDISTRIBUTION_NOTICE.md)
+If you use FoundationDX, please cite the preprint.
+
+> Ahmadreza Iranpour, Carlos Manuel Garcia Fernandez, Lisa de Groot, Dieter Stoker, Joske Ubels and Jeroen de Ridder. [Robust cancer outcome prediction across tumor types with bulk gene expression embeddings](https://www.medrxiv.org/content/10.64898/2026.12.22.26371247v1). *medRxiv*, version 1, 22 December 2026. [doi:10.64898/2026.12.22.26371247](https://doi.org/10.64898/2026.12.22.26371247)
+
+Report the software version and checkpoint you used. For the wheel above, report BYOD v1.0.0 and M1000 128D at epoch 775. [Citation notes](bring_your_own_data/CITATION.md) · [Redistribution notice](bring_your_own_data/REDISTRIBUTION_NOTICE.md)

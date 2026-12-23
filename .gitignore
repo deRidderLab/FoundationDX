@@ -3,6 +3,7 @@
 !*/
 !/.gitignore
 !/README.md
+!/CITATION.cff
 !/LICENSE.md
 !/paper_release/FoundationDx_EULA.docx
 !/.githooks/pre-commit

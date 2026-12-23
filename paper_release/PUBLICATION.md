@@ -5,8 +5,9 @@ The BYOD wheel and checksum are published in GitHub v1.0.0. Use the [BYOD guide]
 ## Before making the repository public
 
 - Check that the [Evaluation Software License Agreement](../LICENSE.md) and its [Word copy](FoundationDx_EULA.docx) match, including the dependency table in Article 4.
-- Confirm checkpoint and artwork redistribution permissions, applicable source-data terms, and the final author and paper citation. Preserve the [BulkFormer](../Pretraining/bulkformer/LICENSE) and [BulkRNABERT](../Pretraining/bulkrnabert/LICENSE.md) notices. [Redistribution notice](../bring_your_own_data/REDISTRIBUTION_NOTICE.md)
-- Confirm the attribution for the supplied figures. Use version-specific links when the study asset deposit and paper citation are finalized.
+- Confirm checkpoint and artwork redistribution permissions and applicable source-data terms. Preserve the [BulkFormer](../Pretraining/bulkformer/LICENSE) and [BulkRNABERT](../Pretraining/bulkrnabert/LICENSE.md) notices. [Redistribution notice](../bring_your_own_data/REDISTRIBUTION_NOTICE.md)
+- Keep the [preferred citation](../CITATION.cff), [README](../README.md#citation-and-reuse) and [BYOD citation](../bring_your_own_data/CITATION.md) aligned with the [medRxiv preprint](https://www.medrxiv.org/content/10.64898/2026.12.22.26371247v1).
+- Confirm the attribution for the supplied figures. Add version-specific links for the study assets and model deposit when available.
 - Keep participant outcomes, individual predictions and user-submitted expression on their authorized access routes. The optional Ensembl mapping is supplied separately. [Dataset access and checksums](../Datasets/README.md#finding-and-verifying-files)
 
 ## Audit the Git index

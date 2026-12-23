@@ -3,7 +3,6 @@
     "full_model_training": "not rerun",
     "license_sha256": "403525f9fe7cfe1e081389bedf7391fc39053767943ca80ebb867b4661e54502",
     "open_panel_sources": [
-      "4f",
       "Figure3_v2",
       "Figure3_v3 (1)",
       "figure2C_new",
@@ -105,7 +104,7 @@
         "sha256": "2e3e1786f98dbd39695b8d9f30c049290263b632a8b99c2a441e7a12f8d1831f"
       }
     },
-    "indexed_pdfs": 39,
+    "indexed_pdfs": 36,
     "panels": {
       "1a": {
         "fraction_luminance_difference_over_20": 0.0,
@@ -182,10 +181,6 @@
         "mean_absolute_rgb": 0.0,
         "text_spans": 69
       },
-      "4f": {
-        "sha256": "3a4ab11943dd61ffaf8a96ad1e0f763475cee15d7a6f841861cd372d4c8db665",
-        "status": "supplied_artwork"
-      },
       "Figure1": {
         "fraction_luminance_difference_over_20": 0.0,
         "mean_absolute_rgb": 0.0,
@@ -256,16 +251,6 @@
         "mean_absolute_rgb": 0.0,
         "text_spans": 141
       },
-      "supp1_compact_new": {
-        "fraction_luminance_difference_over_20": 0.0,
-        "mean_absolute_rgb": 0.0,
-        "text_spans": 137
-      },
-      "supp1_new": {
-        "fraction_luminance_difference_over_20": 0.0,
-        "mean_absolute_rgb": 0.0,
-        "text_spans": 1075
-      },
       "supp2": {
         "fraction_luminance_difference_over_20": 0.0,
         "mean_absolute_rgb": 0.0,
@@ -297,9 +282,9 @@
         "text_spans": 273
       }
     },
-    "plot_input_bytes": 4109746,
-    "public_input_manifest_sha256": "aa70e8f029250c872421fc2725d92440bf9c5c510875c741ce923cd595d0e37d",
-    "public_plot_inputs": 57
+    "plot_input_bytes": 4072922,
+    "public_input_manifest_sha256": "21c61a2e2484b3942a5ccbcdec11de29143063327b27db8025cbe3d4aee9f78e",
+    "public_plot_inputs": 56
   },
   "pretraining_comparisons_replay": {
     "arm": "M1000",

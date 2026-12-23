@@ -95,4 +95,4 @@ python run_byod.py --preflight-only
 python run_byod.py
 ```
 
-See the [maintainer guide](../paper_release/PUBLICATION.md#verify-the-byod-assets) for package verification, and the [citation notes](CITATION.md) and [redistribution notice](REDISTRIBUTION_NOTICE.md) for reuse.
+Run `python install_assets.py` from this directory to verify the 13 bundled inference files against the [asset manifest](assets/release.json). See the [citation notes](CITATION.md) and [redistribution notice](REDISTRIBUTION_NOTICE.md) for reuse.

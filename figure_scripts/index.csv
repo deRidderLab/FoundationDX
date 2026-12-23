@@ -14,11 +14,8 @@ panel,status,description,script,reference_pdf,source_workflow,plot_inputs
 4b,available,One-model bilinear versus Coxnet,scripts/4b.R,figures/4b.pdf,survival_complete,plot_data/4b_axes.csv;plot_data/4b_cohorts.csv;plot_data/4b_rows.csv
 4c,available,One-model bilinear versus BulkRNABERT,scripts/4c.R,figures/4c.pdf,survival_complete,plot_data/4c_axes.csv;plot_data/4c_cohorts.csv;plot_data/4c_rows.csv
 4d,available,One-model bilinear versus BulkFormer,scripts/4d.R,figures/4d.pdf,survival_complete,plot_data/4d_axes.csv;plot_data/4d_cohorts.csv;plot_data/4d_rows.csv
-4f,supplied_artwork,Likelihood-ratio comparison against stage and mismatch-repair status,,figures/4f.pdf,,
 supp1,available,Pretraining trajectory and nine design comparisons across two probes,scripts/supp1.py,figures/supp1.pdf,probes,plot_data/supp1.json;plot_data/supp1_values.csv;plot_data/supp1_layout.json
 supp1_compact,available,Pretraining choices and patient ordering at 36000 updates,scripts/supp1_compact.py,figures/supp1_compact.pdf,probes,plot_data/supp1_values.csv;plot_data/supp1_layout.json;plot_data/supp1_compact_ordering.csv
-supp1_new,available,Pretraining trajectory and design comparisons with standardized patient and cancer gaps,scripts/supp1_new.py,figures/supp1_new.pdf,probes,plot_data/supp1.json;plot_data/supp1_values.csv;plot_data/supp1_layout.json;plot_data/supp1_new_gaps.csv
-supp1_compact_new,available,Pretraining choices and standardized gap contrasts at 36000 updates,scripts/supp1_compact_new.py,figures/supp1_compact_new.pdf,probes,plot_data/supp1.json;plot_data/supp1_values.csv;plot_data/supp1_layout.json;plot_data/supp1_new_gaps.csv
 supp2,available,Cancer–pathway gain heatmap,scripts/supp2.py,figures/supp2.pdf,probes/m1000_trajectory,plot_data/supp2.json
 supp3,available,Reactome and KEGG partner retrieval,scripts/supp3.py,figures/supp3.pdf,probes/m1000_trajectory,plot_data/supp3.json
 supp4,available,"TCGA PFS across 25 cancers, TD-AUC on page 1 and Harrell’s C-index on page 2",scripts/supp4.R,figures/supp4.pdf,survival_complete,plot_data/2c_axes.csv;plot_data/2c_folds.csv;plot_data/2c_pairs.csv;plot_data/supp4_axes.csv;plot_data/supp4_folds.csv;plot_data/supp4_pairs.csv

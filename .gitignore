@@ -235,3 +235,12 @@ archive/
 !/probes/pretraining_comparisons/original_probes/code/docs/probe_01_pathway_neighbors.md
 !/probes/pretraining_comparisons/extended_probes/code/docs/probe_04_pan_cancer_energy_gaps.md
 !/probes/pretraining_comparisons/extended_probes/code/docs/probe_04_pan_cancer_native_energy.md
+
+# Exclude earlier figure variants and the internal publication checklist.
+/figure_scripts/figures/supp1_new.pdf
+/figure_scripts/figures/supp1_compact_new.pdf
+/figure_scripts/figures/4f.pdf
+/figure_scripts/scripts/supp1_new.py
+/figure_scripts/scripts/supp1_compact_new.py
+/figure_scripts/plot_data/supp1_new_gaps.csv
+/paper_release/PUBLICATION.md

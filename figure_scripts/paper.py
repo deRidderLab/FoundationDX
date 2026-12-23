@@ -30,7 +30,6 @@ TCGA_MODEL_COLUMNS = {
 }
 PANEL_PAGE_COUNTS = {
     "supp1": 10,
-    "supp1_new": 10,
     "supp4": 2,
 }
 

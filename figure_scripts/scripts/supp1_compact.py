@@ -55,9 +55,9 @@ class Comparison:
     setting: str
     alternative: str
     background: str
-    differences: tuple[float, ...]
+    differences: tuple[float, float, float]
     representative: bool
-    energy: str | None
+    energy: str
 
 
 def geometry(m):
@@ -224,10 +224,8 @@ def ordered_counts(table, models):
     return {key: sum(group.values()) for key, group in counts.items()}
 
 
-def comparisons(axes, models, groups, ordering=None, *, gaps=None):
-    """Orient differences toward the adopted setting, retaining the separate gap analysis."""
-    if (ordering is None) == (gaps is None):
-        raise ValueError("Supply either patient orderings or paired standardized gaps")
+def comparisons(axes, models, groups, ordering):
+    """Compare pathway retrieval and patient ordering for the adopted setting in each pair."""
     adopted = models["M1000_128d"]
     expected = {
         "embedding_dim": 128, "encoders": "shared", "pma_slots": "1", "alignment": "centroid",
@@ -236,14 +234,14 @@ def comparisons(axes, models, groups, ordering=None, *, gaps=None):
     }
     if any(adopted[k] != v for k, v in expected.items()):
         raise ValueError("The encoder configuration differs from the figure description")
-    counts = ordered_counts(ordering, models) if ordering is not None else None
+    counts = ordered_counts(ordering, models)
     result = {}
     for spec in axes:
         axis = spec["axis"]
         fields = CHOICES[axis][1]
         pairs = [(a, b, fields) for a, b in spec["pairs"]]
         selected_pairs = {REPRESENTATIVES[axis]} if axis in REPRESENTATIVES else None
-        if axis == "loss" and counts is not None:
+        if axis == "loss":
             selected_pairs.add(("B", "J"))
         if axis == "view_geometry":
             # S1 page 4 also shows the 64D eight-target reference. Compare it
@@ -261,17 +259,12 @@ def comparisons(axes, models, groups, ordering=None, *, gaps=None):
                 raise ValueError(f"Unmatched or incorrectly oriented pair for {axis}: {a}, {b}")
             pathways = tuple(endpoint(groups, a, p, "excess_hits") - endpoint(groups, b, p, "excess_hits")
                              for p in ("A", "B"))
-            energy = None
-            if counts is not None:
-                # Choose the energy once per pair. Missing data for an expected
-                # centroid model is an error, never a reason to switch metrics.
-                energy = CENTROID if has_centroid(left) and has_centroid(right) else NATIVE
-                matching = (100 * (counts[a, energy] - counts[b, energy]) / N_PATIENTS,)
-            else:
-                matching = tuple(gaps[a, STEP, k] - gaps[b, STEP, k] for k in ("patient_gap", "cancer_gap"))
+            # Use centroid alignment when both models have an isolated centroid term.
+            energy = CENTROID if has_centroid(left) and has_centroid(right) else NATIVE
+            matching = 100 * (counts[a, energy] - counts[b, energy]) / N_PATIENTS
             display = "view_geometry" if (a, b) == ("M1000", "B") else axis
             rows.append(Comparison(setting(display, left), setting(display, right), background(display, left),
-                                   (*pathways, *matching),
+                                   (*pathways, matching),
                                    selected_pairs is None or (a, b) in selected_pairs, energy))
         if sum(r.representative for r in rows) != (len(selected_pairs) if selected_pairs else 1):
             raise ValueError(f"Unexpected comparison coverage for {axis}")
@@ -287,7 +280,7 @@ def comparisons(axes, models, groups, ordering=None, *, gaps=None):
     return {axis: [r for r in group if r.representative] for axis, group in result.items()}
 
 
-def draw(plt, rows, *, standardized=False):
+def draw(plt, rows):
     from matplotlib.patches import Rectangle
 
     fig = plt.figure(figsize=(WIDTH / 72, HEIGHT / 72))
@@ -305,16 +298,10 @@ def draw(plt, rows, *, standardized=False):
         ax.plot([x1, x2], [y1, y2], color=color, lw=lw, solid_capstyle="butt", zorder=1)
 
     x0, x1, x2, x3, x4, x5, x6, end = 24, 114, 208, 306, 428, 531, 634, WIDTH - 24
-    top, bottom = 87, (536 if standardized else 512)
+    top, bottom = 87, 512
     dy = (bottom - top) / sum(map(len, rows.values()))
-    metrics = ((x4, x5, "Reactome", .30, 3), (x5, x6, "KEGG", .30, 3))
-    if standardized:
-        x7 = (x6 + end) / 2
-        group_title = "Δ standardized energy gap"
-        metrics += ((x6, x7, "Patient gap", 1.10, 3), (x7, end, "Cancer gap", 1.10, 3))
-    else:
-        group_title = "Patient matching"
-        metrics += ((x6, end, "Δ ordered (pp)", 12, 2),)
+    metrics = ((x4, x5, "Reactome", .30, 3), (x5, x6, "KEGG", .30, 3),
+               (x6, end, "Δ ordered (pp)", 12, 2))
 
     label(x0, 28, "Pretraining choices for the FoundationDX encoder", 17, bold=True)
     label(end, 29, f"{STEP:,} updates", 10, PLUM, True, "right")
@@ -324,7 +311,7 @@ def draw(plt, rows, *, standardized=False):
     label(x1 + 7, top - 12, "Tested setting", 8.6, PLUM, True)
     label(x2 + 7, top - 12, "Alternative", 8.6, bold=True)
     label(x3 + 5, top - 12, "Settings held fixed", 8.6, bold=True)
-    for start, stop, text in ((x4, x6, "Δ excess pathway matches (top 20)"), (x6, end, group_title)):
+    for start, stop, text in ((x4, x6, "Δ excess pathway matches (top 20)"), (x6, end, "Patient matching")):
         label((start + stop) / 2, top - 31, text, 9.2, INK, True, "center")
         line(start + 5, top - 22, stop - 5, top - 22)
     for start, stop, name, scale, _ in metrics:
@@ -379,30 +366,28 @@ def draw(plt, rows, *, standardized=False):
                 if value:
                     box(center, mid - h / 2, bar, h, TEAL if value > 0 else ORANGE)
                 text = f"{value:+.{precision}f}" if value else f"{value:.{precision}f}"
-                if not standardized and start == x6 and row.energy == NATIVE:
+                if start == x6 and row.energy == NATIVE:
                     text += "*"
                 label(center - 5 if value >= 0 else center + 5, mid, text.replace("-", "−"),
                       8.4, INK, align="right" if value >= 0 else "left")
             y += dy
     line(x0, bottom, end, bottom, "#B9C9D6", 0.7)
     line(x6, top - 37, x6, bottom)
-    legend_y = bottom + (35 if standardized else 32)
+    legend_y = bottom + 32
     for x, color, desc in ((x0, LAVENDER, "FoundationDX setting"),
                            (153, TEAL, "Higher with tested setting"),
                            (304, ORANGE, "Higher with alternative")):
         box(x, legend_y - 4, 10, 8, color)
         label(x + 15, legend_y, desc, 8.5)
-    label(end if standardized else x5, legend_y, "Δ = tested setting − alternative",
-          8.5, PLUM, True, "right" if standardized else "center")
-    if not standardized:
-        label(x0, bottom + 53, "* Starred values use each model’s original matching energy. All other values use centroid alignment alone.",
-              8.2, MUTED)
-        label(x6 + 20, bottom + 25, "Energy order", 8.5, PLUM, True)
-        for i, term in enumerate(("Same patient", "other patients with the same cancer", "patients with other cancers")):
-            y = bottom + 38 + i * 11
-            if i:
-                label(x6 + 8, y, "<", 8.5, PLUM, True)
-            label(x6 + 20, y, term, 8.5)
+    label(x5, legend_y, "Δ = tested setting − alternative", 8.5, PLUM, True, "center")
+    label(x0, bottom + 53, "* Starred values use each model’s original matching energy. All other values use centroid alignment alone.",
+          8.2, MUTED)
+    label(x6 + 20, bottom + 25, "Energy order", 8.5, PLUM, True)
+    for i, term in enumerate(("Same patient", "other patients with the same cancer", "patients with other cancers")):
+        y = bottom + 38 + i * 11
+        if i:
+            label(x6 + 8, y, "<", 8.5, PLUM, True)
+        label(x6 + 20, y, term, 8.5)
     return fig
 
 
